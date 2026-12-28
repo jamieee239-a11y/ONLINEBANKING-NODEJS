@@ -515,6 +515,144 @@
             text-underline-offset: 2px;
         }
 
+        /* 4-Step Sign Up Wizard */
+        .wizard-progress {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 0.4rem;
+            margin-bottom: 0.65rem;
+        }
+        .wizard-step-bar {
+            height: 0.28rem;
+            border-radius: 9999px;
+            background: rgba(220, 225, 217, 0.9);
+            overflow: hidden;
+            transition: background-color 0.25s ease;
+        }
+        .wizard-step-bar.is-done,
+        .wizard-step-bar.is-active {
+            background: var(--crest-forest);
+        }
+        .wizard-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            font-size: 0.76rem;
+            color: var(--crest-muted);
+            margin-bottom: 0.35rem;
+        }
+        .wizard-step-title {
+            font-weight: 500;
+            color: var(--crest-forest);
+        }
+        .wizard-pane {
+            display: flex;
+            flex-direction: column;
+            gap: 0.65rem;
+        }
+        .auth-select {
+            width: 100%;
+            height: 3.25rem;
+            padding: 0 1.15rem;
+            border-radius: 9999px;
+            border: 1px solid rgba(220, 225, 217, 0.9);
+            background: rgba(242, 243, 240, 0.8);
+            color: var(--crest-ink);
+            font-family: inherit;
+            font-size: 0.86rem;
+            font-weight: 300;
+            outline: none;
+            box-sizing: border-box;
+        }
+        .auth-select:focus {
+            background: #FFFFFF;
+            border-color: rgba(18, 59, 29, 0.55);
+        }
+        .phone-row {
+            display: grid;
+            grid-template-columns: 6.4rem 1fr;
+            gap: 0.5rem;
+        }
+        .account-type-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 0.45rem;
+        }
+        .type-chip {
+            padding: 0.65rem 0.75rem;
+            border-radius: 1rem;
+            border: 1px solid rgba(220, 225, 217, 0.95);
+            background: rgba(242, 243, 240, 0.75);
+            color: var(--crest-ink);
+            font-family: inherit;
+            font-size: 0.78rem;
+            font-weight: 400;
+            cursor: pointer;
+            text-align: left;
+            transition: all 0.16s ease;
+        }
+        .type-chip.is-selected {
+            background: var(--crest-forest);
+            color: #FFFFFF;
+            border-color: var(--crest-forest);
+        }
+        .pin-row {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 0.5rem;
+        }
+        .pin-input {
+            width: 100%;
+            height: 3.15rem;
+            text-align: center;
+            border-radius: 1rem;
+            border: 1px solid rgba(220, 225, 217, 0.95);
+            background: rgba(242, 243, 240, 0.85);
+            color: var(--crest-ink);
+            font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+            font-size: 1.05rem;
+            outline: none;
+            box-sizing: border-box;
+        }
+        .pin-input:focus {
+            background: #FFFFFF;
+            border-color: rgba(18, 59, 29, 0.65);
+        }
+        .password-wrap {
+            position: relative;
+            display: flex;
+            align-items: center;
+        }
+        .password-toggle {
+            position: absolute;
+            right: 1rem;
+            background: transparent;
+            border: none;
+            color: var(--crest-muted);
+            font-size: 0.74rem;
+            cursor: pointer;
+            padding: 0.25rem 0.35rem;
+        }
+        .password-hint {
+            font-size: 0.73rem;
+            color: var(--crest-muted);
+            padding: 0 0.4rem;
+            margin: 0;
+        }
+        .wizard-error {
+            font-size: 0.76rem;
+            color: #8A1C1C;
+            background: rgba(138, 28, 28, 0.08);
+            border: 1px solid rgba(138, 28, 28, 0.2);
+            border-radius: 0.9rem;
+            padding: 0.5rem 0.8rem;
+        }
+        .wizard-actions {
+            display: flex;
+            gap: 0.55rem;
+            margin-top: 0.2rem;
+        }
+
         /* Dashboard View */
         .dashboard-view {
             width: 100%;
@@ -782,26 +920,114 @@
             </div>
 
             <!-- Inline Log In / Sign Up Form -->
-            <form id="auth-form" class="auth-form hidden" onsubmit="handleAuthSubmit(event)">
-                <div id="name-field-wrap" class="hidden">
-                    <label for="name-input" class="sr-only">Full name</label>
-                    <input id="name-input" class="auth-input" type="text" placeholder="Full name">
+            <form id="auth-form" class="auth-form hidden" onsubmit="handleAuthSubmit(event)" novalidate>
+                <!-- Streamlined Log In Pane -->
+                <div id="login-pane" class="wizard-pane">
+                    <div>
+                        <label for="login-email-input" class="sr-only">Email address</label>
+                        <input id="login-email-input" class="auth-input" type="email" placeholder="alex@crestbanking.com">
+                    </div>
+
+                    <div class="password-wrap">
+                        <label for="login-password-input" class="sr-only">Password</label>
+                        <input id="login-password-input" class="auth-input" type="password" placeholder="Password" style="padding-right:4.2rem;">
+                        <button type="button" class="password-toggle" onclick="togglePasswordVisibility('login-password-input', this)">Show</button>
+                    </div>
+
+                    <button id="login-submit-btn" type="submit" class="pill-btn btn-primary">Log In</button>
                 </div>
 
-                <div>
-                    <label for="email-input" class="sr-only">Email address</label>
-                    <input id="email-input" class="auth-input" type="email" required placeholder="alex@crestbanking.com">
-                </div>
+                <!-- 4-Step Sign Up Wizard -->
+                <div id="signup-wizard" class="wizard-pane hidden">
+                    <div class="wizard-header">
+                        <span id="wizard-step-label" class="wizard-step-title">1. Personal</span>
+                        <span id="wizard-step-count">Step 1 of 4</span>
+                    </div>
+                    <div class="wizard-progress" aria-hidden="true">
+                        <div class="wizard-step-bar is-active" data-bar="0"></div>
+                        <div class="wizard-step-bar" data-bar="1"></div>
+                        <div class="wizard-step-bar" data-bar="2"></div>
+                        <div class="wizard-step-bar" data-bar="3"></div>
+                    </div>
 
-                <div>
-                    <label for="password-input" class="sr-only">Password</label>
-                    <input id="password-input" class="auth-input" type="password" required placeholder="Password">
-                </div>
+                    <!-- Step 1: Personal -->
+                    <div class="wizard-pane" data-step="0">
+                        <input id="first-name-input" class="auth-input" type="text" placeholder="First name">
+                        <input id="second-name-input" class="auth-input" type="text" placeholder="Second name (last name)">
+                        <input id="middle-name-input" class="auth-input" type="text" placeholder="Middle name (optional)">
+                        <input id="username-input" class="auth-input" type="text" placeholder="Username (e.g. alex_crest)">
+                    </div>
 
-                <button id="auth-submit-btn" type="submit" class="pill-btn btn-primary">Log In</button>
+                    <!-- Step 2: Contact -->
+                    <div class="wizard-pane hidden" data-step="1">
+                        <input id="signup-email-input" class="auth-input" type="email" placeholder="Email address">
+                        <select id="country-select" class="auth-select" aria-label="Country" onchange="syncDialCode()">
+                            <option value="United States" data-dial="+1" selected>United States (+1)</option>
+                            <option value="United Kingdom" data-dial="+44">United Kingdom (+44)</option>
+                            <option value="Canada" data-dial="+1">Canada (+1)</option>
+                            <option value="Nigeria" data-dial="+234">Nigeria (+234)</option>
+                            <option value="Germany" data-dial="+49">Germany (+49)</option>
+                            <option value="France" data-dial="+33">France (+33)</option>
+                            <option value="Japan" data-dial="+81">Japan (+81)</option>
+                        </select>
+                        <div class="phone-row">
+                            <input id="dial-code-input" class="auth-input" type="text" value="+1" readonly aria-label="Dial code" style="text-align:center;padding:0 0.6rem;">
+                            <input id="phone-input" class="auth-input" type="tel" inputmode="tel" placeholder="Phone number">
+                        </div>
+                    </div>
+
+                    <!-- Step 3: Account -->
+                    <div class="wizard-pane hidden" data-step="2">
+                        <select id="currency-select" class="auth-select" aria-label="Currency">
+                            <option value="USD" selected>USD — US Dollar ($)</option>
+                            <option value="EUR">EUR — Euro (€)</option>
+                            <option value="GBP">GBP — British Pound (£)</option>
+                            <option value="CAD">CAD — Canadian Dollar (CA$)</option>
+                            <option value="NGN">NGN — Nigerian Naira (₦)</option>
+                            <option value="JPY">JPY — Japanese Yen (¥)</option>
+                        </select>
+
+                        <div class="account-type-grid" role="group" aria-label="Account type">
+                            <button type="button" class="type-chip is-selected" data-type="Checking" onclick="selectAccountType('Checking', this)">Checking</button>
+                            <button type="button" class="type-chip" data-type="High-Yield Savings" onclick="selectAccountType('High-Yield Savings', this)">High-Yield Savings</button>
+                            <button type="button" class="type-chip" data-type="Joint Account" onclick="selectAccountType('Joint Account', this)">Joint Account</button>
+                            <button type="button" class="type-chip" data-type="Business Account" onclick="selectAccountType('Business Account', this)">Business Account</button>
+                        </div>
+
+                        <div class="pin-row" aria-label="4-digit transaction PIN">
+                            <input class="pin-input" type="password" inputmode="numeric" maxlength="1" aria-label="PIN digit 1" oninput="handlePinInput(0)" onkeydown="handlePinKeydown(0, event)">
+                            <input class="pin-input" type="password" inputmode="numeric" maxlength="1" aria-label="PIN digit 2" oninput="handlePinInput(1)" onkeydown="handlePinKeydown(1, event)">
+                            <input class="pin-input" type="password" inputmode="numeric" maxlength="1" aria-label="PIN digit 3" oninput="handlePinInput(2)" onkeydown="handlePinKeydown(2, event)">
+                            <input class="pin-input" type="password" inputmode="numeric" maxlength="1" aria-label="PIN digit 4" oninput="handlePinInput(3)" onkeydown="handlePinKeydown(3, event)">
+                        </div>
+                    </div>
+
+                    <!-- Step 4: Security -->
+                    <div class="wizard-pane hidden" data-step="3">
+                        <div class="password-wrap">
+                            <label for="signup-password-input" class="sr-only">Password</label>
+                            <input id="signup-password-input" class="auth-input" type="password" placeholder="Create password (8+ chars)" style="padding-right:4.2rem;" oninput="updatePasswordHint()">
+                            <button type="button" class="password-toggle" onclick="togglePasswordVisibility('signup-password-input', this)">Show</button>
+                        </div>
+                        <div class="password-wrap">
+                            <label for="confirm-password-input" class="sr-only">Confirm password</label>
+                            <input id="confirm-password-input" class="auth-input" type="password" placeholder="Confirm password" style="padding-right:4.2rem;" oninput="updatePasswordHint()">
+                            <button type="button" class="password-toggle" onclick="togglePasswordVisibility('confirm-password-input', this)">Show</button>
+                        </div>
+                        <p id="password-hint" class="password-hint">Use at least 8 characters with a number.</p>
+                    </div>
+
+                    <div id="wizard-error" class="wizard-error hidden" role="alert"></div>
+
+                    <div class="wizard-actions">
+                        <button id="wizard-prev-btn" type="button" class="pill-btn btn-secondary" onclick="prevWizardStep()">Back</button>
+                        <button id="wizard-next-btn" type="button" class="pill-btn btn-primary" onclick="nextWizardStep()">Continue</button>
+                        <button id="wizard-submit-btn" type="submit" class="pill-btn btn-primary hidden">Create Account</button>
+                    </div>
+                </div>
 
                 <div class="auth-meta">
-                    <button type="button" onclick="closeAuthForm()">← Back</button>
+                    <button type="button" onclick="closeAuthForm()">← Cancel</button>
                     <button id="auth-switch-btn" type="button" class="auth-switch" onclick="toggleAuthMode()">Create an account</button>
                 </div>
             </form>
@@ -812,7 +1038,7 @@
             <div class="dash-header">
                 <div>
                     <p id="welcome-greeting" style="margin:0;font-size:0.84rem;color:var(--crest-muted);">Welcome back · Total Balance</p>
-                    <p class="balance-amount">$42,850<span class="balance-cents">.40</span></p>
+                    <p id="dashboard-total-balance" class="balance-amount">$42,850<span class="balance-cents">.40</span></p>
                     <div class="apy-pill">
                         <span>+$1,420.15 this month</span>
                         <span>•</span>
@@ -830,70 +1056,60 @@
             <div class="dash-grid">
                 <div>
                     <p class="section-label">Accounts</p>
-                    <div class="account-card" onclick="showToast('Checking account •• 4019')">
+                    <div id="primary-account-card" class="account-card" onclick="showToast('Primary account •• 4019')">
                         <div style="display:flex;justify-content:space-between;margin-bottom:0.85rem;">
-                            <span style="font-size:0.92rem;font-weight:500;">Checking</span>
-                            <span style="font-size:0.78rem;color:var(--crest-muted);font-family:monospace;">•• 4019</span>
+                            <span id="primary-account-title" style="font-size:0.92rem;font-weight:500;">Checking</span>
+                            <span id="primary-account-meta" style="font-size:0.78rem;color:var(--crest-muted);font-family:monospace;">USD · •• 4019</span>
                         </div>
-                        <p style="font-family:'Playfair Display',Georgia,serif;font-size:1.95rem;margin:0;">$14,250.40</p>
-                        <p style="font-size:0.78rem;color:var(--crest-muted);margin:0.25rem 0 0;">Available balance</p>
+                        <p id="primary-account-balance" style="font-family:'Playfair Display',Georgia,serif;font-size:1.95rem;margin:0;">$14,250.40</p>
+                        <p id="primary-account-sub" style="font-size:0.78rem;color:var(--crest-muted);margin:0.25rem 0 0;">@alex_crest · Available balance</p>
                     </div>
 
                     <div class="account-card is-vault" onclick="showToast('Savings Vault earning 4.65% APY')">
                         <div style="display:flex;justify-content:space-between;margin-bottom:0.85rem;">
-                            <span style="font-size:0.92rem;font-weight:400;">Savings Vault</span>
-                            <span style="font-size:0.78rem;color:var(--crest-forest);font-weight:400;">4.65% APY</span>
+                            <span style="font-size:0.92rem;font-weight:500;">Savings Vault</span>
+                            <span style="font-size:0.78rem;color:var(--crest-forest);">4.65% APY</span>
                         </div>
-                        <p style="font-family:'Playfair Display',Georgia,serif;font-weight:400;font-size:1.95rem;margin:0;">$28,600.00</p>
+                        <p style="font-family:'Playfair Display',Georgia,serif;font-size:1.95rem;margin:0;">$28,600.00</p>
                         <p style="font-size:0.78rem;color:var(--crest-muted);margin:0.25rem 0 0;">+$110.42 interest this month</p>
                     </div>
                 </div>
 
                 <div>
-                    <p class="section-label">Recent Activity</p>
+                    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.75rem;">
+                        <p class="section-label" style="margin:0;">Recent Activity</p>
+                        <button type="button" onclick="showToast('Statement exported (demo)')" style="background:none;border:none;color:var(--crest-forest);font-size:0.78rem;cursor:pointer;text-decoration:underline;">Export</button>
+                    </div>
                     <div class="activity-list">
                         <div class="activity-row">
                             <div style="display:flex;align-items:center;gap:0.85rem;">
                                 <div class="activity-badge">B</div>
                                 <div>
-                                    <p style="margin:0;font-size:0.9rem;font-weight:400;">Blue Bottle Coffee</p>
-                                    <p style="margin:0.1rem 0 0;font-size:0.76rem;color:var(--crest-muted);">Today, 9:14 AM · Dining</p>
+                                    <div style="font-size:0.9rem;">Blue Bottle Coffee</div>
+                                    <div style="font-size:0.75rem;color:var(--crest-muted);">Today · Dining</div>
                                 </div>
                             </div>
-                            <span style="font-size:0.9rem;font-weight:300;">-$6.75</span>
+                            <span style="font-size:0.9rem;">-$6.75</span>
                         </div>
-
                         <div class="activity-row">
                             <div style="display:flex;align-items:center;gap:0.85rem;">
                                 <div class="activity-badge is-deposit">+</div>
                                 <div>
-                                    <p style="margin:0;font-size:0.9rem;font-weight:400;">Direct Deposit</p>
-                                    <p style="margin:0.1rem 0 0;font-size:0.76rem;color:var(--crest-muted);">Dec 26 · Payroll</p>
+                                    <div style="font-size:0.9rem;">Direct Deposit</div>
+                                    <div style="font-size:0.75rem;color:var(--crest-muted);">Dec 26 · Payroll</div>
                                 </div>
                             </div>
-                            <span style="font-size:0.9rem;font-weight:400;color:var(--crest-forest);">+$3,850.00</span>
+                            <span style="font-size:0.9rem;color:var(--crest-forest);">+$3,850.00</span>
                         </div>
-
                         <div class="activity-row">
                             <div style="display:flex;align-items:center;gap:0.85rem;">
                                 <div class="activity-badge">W</div>
                                 <div>
-                                    <p style="margin:0;font-size:0.9rem;font-weight:400;">Whole Foods Market</p>
-                                    <p style="margin:0.1rem 0 0;font-size:0.76rem;color:var(--crest-muted);">Dec 24 · Groceries</p>
+                                    <div style="font-size:0.9rem;">Whole Foods Market</div>
+                                    <div style="font-size:0.75rem;color:var(--crest-muted);">Dec 24 · Groceries</div>
                                 </div>
                             </div>
-                            <span style="font-size:0.9rem;font-weight:300;">-$124.30</span>
-                        </div>
-
-                        <div class="activity-row">
-                            <div style="display:flex;align-items:center;gap:0.85rem;">
-                                <div class="activity-badge">A</div>
-                                <div>
-                                    <p style="margin:0;font-size:0.9rem;font-weight:400;">Apple Services</p>
-                                    <p style="margin:0.1rem 0 0;font-size:0.76rem;color:var(--crest-muted);">Dec 21 · Subscription</p>
-                                </div>
-                            </div>
-                            <span style="font-size:0.9rem;font-weight:300;">-$14.99</span>
+                            <span style="font-size:0.9rem;">-$124.30</span>
                         </div>
                     </div>
                 </div>
@@ -910,158 +1126,438 @@
     </div>
 
     <script>
-        // Prevent pinch-zoom & double-tap zoom while allowing scroll and horizontal swipe
-        (function guardTouchZoom() {
+        (function () {
+            // Prevent pinch-to-zoom and double-tap zoom while preserving vertical scroll & swipe
             let lastTouchEnd = 0;
-            document.addEventListener('gesturestart', (e) => e.preventDefault(), { passive: false });
-            document.addEventListener('touchmove', (e) => {
-                if (e.touches && e.touches.length > 1) e.preventDefault();
-            }, { passive: false });
-            document.addEventListener('touchend', (e) => {
+            document.addEventListener('touchend', function (e) {
                 const now = Date.now();
-                if (now - lastTouchEnd <= 300) e.preventDefault();
+                if (now - lastTouchEnd <= 300) {
+                    e.preventDefault();
+                }
                 lastTouchEnd = now;
             }, { passive: false });
-        })();
 
-        // Slider state
-        let currentSlide = 0;
-        const totalSlides = 4;
-        let sliderTimer = null;
-        let touchStartX = 0;
+            document.addEventListener('gesturestart', function (e) {
+                e.preventDefault();
+            }, { passive: false });
 
-        function updateSlider() {
-            const track = document.getElementById('slider-track');
-            if (track) track.style.transform = `translateX(-${currentSlide * 100}%)`;
-            const dots = document.querySelectorAll('#slider-dots .slider-dot');
-            dots.forEach((dot, i) => dot.classList.toggle('is-active', i === currentSlide));
-        }
-
-        function goToSlide(index) {
-            currentSlide = ((index % totalSlides) + totalSlides) % totalSlides;
-            updateSlider();
-            restartSlider();
-        }
-
-        function startSlider() {
-            clearInterval(sliderTimer);
-            sliderTimer = setInterval(() => {
-                currentSlide = (currentSlide + 1) % totalSlides;
-                updateSlider();
-            }, 4200);
-        }
-
-        function pauseSlider() { clearInterval(sliderTimer); }
-        function resumeSlider() { startSlider(); }
-        function restartSlider() { pauseSlider(); startSlider(); }
-
-        function handleSlideClick(index, message) {
-            goToSlide(index);
-            showToast(message);
-        }
-
-        const sliderEl = document.getElementById('feature-slider');
-        if (sliderEl) {
-            sliderEl.addEventListener('touchstart', (e) => {
-                touchStartX = e.changedTouches[0].screenX;
-                pauseSlider();
-            }, { passive: true });
-            sliderEl.addEventListener('touchend', (e) => {
-                const diff = touchStartX - e.changedTouches[0].screenX;
-                if (Math.abs(diff) > 36) goToSlide(currentSlide + (diff > 0 ? 1 : -1));
-                else resumeSlider();
-            }, { passive: true });
-        }
-
-        startSlider();
-
-        // Toast helper
-        let toastTimer = null;
-        function showToast(message) {
-            const toast = document.getElementById('toast');
-            document.getElementById('toast-message').textContent = message;
-            toast.classList.add('is-visible');
-            clearTimeout(toastTimer);
-            toastTimer = setTimeout(() => toast.classList.remove('is-visible'), 3000);
-        }
-
-        // Auth state transitions
-        let currentMode = 'login';
-        function setAuthMode(mode) {
-            currentMode = mode;
-            const nameWrap = document.getElementById('name-field-wrap');
-            const nameInput = document.getElementById('name-input');
-            const submitBtn = document.getElementById('auth-submit-btn');
-            const switchBtn = document.getElementById('auth-switch-btn');
-
-            if (mode === 'signup') {
-                nameWrap.classList.remove('hidden');
-                nameInput.required = true;
-                submitBtn.textContent = 'Create Account';
-                switchBtn.textContent = 'Already have an account? Log In';
-            } else {
-                nameWrap.classList.add('hidden');
-                nameInput.required = false;
-                submitBtn.textContent = 'Log In';
-                switchBtn.textContent = 'Create an account';
+            // Toast notification state
+            let toastTimer = null;
+            function showToast(message) {
+                const toast = document.getElementById('toast');
+                const msg = document.getElementById('toast-message');
+                if (!toast || !msg) return;
+                msg.textContent = message;
+                toast.classList.add('is-visible');
+                clearTimeout(toastTimer);
+                toastTimer = setTimeout(function () {
+                    toast.classList.remove('is-visible');
+                }, 2800);
             }
-        }
 
-        function openAuthForm(mode) {
-            setAuthMode(mode);
-            document.getElementById('auth-buttons').classList.add('hidden');
-            const form = document.getElementById('auth-form');
-            form.classList.remove('hidden');
-            form.classList.add('flex');
-        }
+            // Arrow-free interactive feature slider state
+            let currentSlide = 0;
+            const totalSlides = 4;
+            let sliderTimer = null;
+            let touchStartX = 0;
 
-        function closeAuthForm() {
-            const form = document.getElementById('auth-form');
-            form.classList.add('hidden');
-            form.classList.remove('flex');
-            document.getElementById('auth-buttons').classList.remove('hidden');
-        }
+            function updateSlider() {
+                const track = document.getElementById('slider-track');
+                if (track) {
+                    track.style.transform = 'translate3d(-' + (currentSlide * 100) + '%, 0, 0)';
+                }
+                const dots = document.querySelectorAll('#slider-dots .slider-dot');
+                dots.forEach(function (dot, idx) {
+                    dot.classList.toggle('is-active', idx === currentSlide);
+                });
+            }
 
-        function toggleAuthMode() {
-            setAuthMode(currentMode === 'login' ? 'signup' : 'login');
-        }
+            function startSlider() {
+                clearInterval(sliderTimer);
+                sliderTimer = setInterval(function () {
+                    currentSlide = (currentSlide + 1) % totalSlides;
+                    updateSlider();
+                }, 4200);
+            }
 
-        function handleAuthSubmit(e) {
-            e.preventDefault();
-            const email = document.getElementById('email-input').value.trim() || 'alex@crestbanking.com';
-            const name = document.getElementById('name-input').value.trim();
-            const greeting = name ? `Welcome, ${name} · Total Balance` : 'Welcome back · Total Balance';
-            const msg = currentMode === 'signup' ? 'Your Crest Banking account is ready' : 'Signed in to Crest Banking';
-            enterDashboard(email, greeting, msg);
-        }
+            function pauseSlider() {
+                clearInterval(sliderTimer);
+            }
 
-        function enterDashboard(email, greeting, msg) {
-            pauseSlider();
-            document.getElementById('user-email-display').textContent = email;
-            document.getElementById('welcome-greeting').textContent = greeting;
+            function resumeSlider() {
+                startSlider();
+            }
 
-            document.getElementById('view-onboarding').classList.add('hidden');
-            document.getElementById('landing-nav').classList.remove('is-visible');
-            document.getElementById('dashboard-nav').classList.add('is-visible');
-            document.getElementById('view-dashboard').classList.remove('hidden');
-            showToast(msg);
-        }
+            function goToSlide(index) {
+                currentSlide = ((index % totalSlides) + totalSlides) % totalSlides;
+                updateSlider();
+                startSlider();
+            }
 
-        function signOut() {
-            document.getElementById('view-dashboard').classList.add('hidden');
-            document.getElementById('dashboard-nav').classList.remove('is-visible');
-            document.getElementById('landing-nav').classList.add('is-visible');
-            document.getElementById('auth-form').reset();
-            closeAuthForm();
-            document.getElementById('view-onboarding').classList.remove('hidden');
+            function handleSlideClick(index, message) {
+                goToSlide(index);
+                showToast(message);
+            }
+
+            // Auth & 4-step Sign Up wizard state
+            let currentMode = 'login';
+            let signupStep = 0;
+            const stepMeta = [
+                { title: '1. Personal', count: 'Step 1 of 4' },
+                { title: '2. Contact', count: 'Step 2 of 4' },
+                { title: '3. Account', count: 'Step 3 of 4' },
+                { title: '4. Security', count: 'Step 4 of 4' }
+            ];
+            let selectedAccountType = 'Checking';
+            const currencySymbols = { USD: '$', EUR: '€', GBP: '£', CAD: 'CA$', NGN: '₦', JPY: '¥' };
+
+            function setWizardError(message) {
+                const err = document.getElementById('wizard-error');
+                if (!err) return;
+                if (!message) {
+                    err.textContent = '';
+                    err.classList.add('hidden');
+                } else {
+                    err.textContent = message;
+                    err.classList.remove('hidden');
+                }
+            }
+
+            function renderSignupStep() {
+                document.querySelectorAll('#signup-wizard .wizard-pane[data-step]').forEach(function (pane) {
+                    const idx = Number(pane.getAttribute('data-step'));
+                    pane.classList.toggle('hidden', idx !== signupStep);
+                });
+                document.querySelectorAll('.wizard-step-bar').forEach(function (bar) {
+                    const idx = Number(bar.getAttribute('data-bar'));
+                    bar.classList.toggle('is-active', idx === signupStep);
+                    bar.classList.toggle('is-done', idx < signupStep);
+                });
+                const label = document.getElementById('wizard-step-label');
+                const count = document.getElementById('wizard-step-count');
+                if (label) label.textContent = stepMeta[signupStep].title;
+                if (count) count.textContent = stepMeta[signupStep].count;
+
+                const prevBtn = document.getElementById('wizard-prev-btn');
+                const nextBtn = document.getElementById('wizard-next-btn');
+                const submitBtn = document.getElementById('wizard-submit-btn');
+                if (prevBtn) prevBtn.textContent = signupStep === 0 ? 'Cancel' : 'Back';
+                const isLast = signupStep === stepMeta.length - 1;
+                if (nextBtn) nextBtn.classList.toggle('hidden', isLast);
+                if (submitBtn) submitBtn.classList.toggle('hidden', !isLast);
+                setWizardError('');
+            }
+
+            function validateSignupStep(step) {
+                if (step === 0) {
+                    const first = (document.getElementById('first-name-input') || {}).value || '';
+                    const second = (document.getElementById('second-name-input') || {}).value || '';
+                    const username = (document.getElementById('username-input') || {}).value || '';
+                    if (!first.trim() || !second.trim() || !username.trim()) {
+                        setWizardError('Enter first name, second name, and username.');
+                        return false;
+                    }
+                } else if (step === 1) {
+                    const email = (document.getElementById('signup-email-input') || {}).value || '';
+                    const phone = (document.getElementById('phone-input') || {}).value || '';
+                    if (!email.trim() || email.indexOf('@') === -1 || phone.replace(/\D/g, '').length < 6) {
+                        setWizardError('Enter a valid email address and phone number.');
+                        return false;
+                    }
+                } else if (step === 2) {
+                    const pin = Array.from(document.querySelectorAll('.pin-input')).map(function (el) { return el.value; }).join('');
+                    if (!/^\d{4}$/.test(pin)) {
+                        setWizardError('Enter a 4-digit numeric transaction PIN.');
+                        return false;
+                    }
+                }
+                return true;
+            }
+
+            function goSignupStep(delta) {
+                if (delta > 0) {
+                    if (!validateSignupStep(signupStep)) return;
+                    if (signupStep < stepMeta.length - 1) {
+                        signupStep += 1;
+                        renderSignupStep();
+                    }
+                    return;
+                }
+                if (signupStep === 0) {
+                    closeAuthForm();
+                    return;
+                }
+                signupStep -= 1;
+                renderSignupStep();
+            }
+
+            function syncDialCode() {
+                const select = document.getElementById('country-select');
+                const dialInput = document.getElementById('dial-code-input');
+                if (!select || !dialInput) return;
+                const opt = select.options[select.selectedIndex];
+                dialInput.value = (opt && opt.getAttribute('data-dial')) || '+1';
+            }
+
+            function selectAccountType(type, btn) {
+                selectedAccountType = type;
+                document.querySelectorAll('.type-chip').forEach(function (chip) {
+                    chip.classList.toggle('is-selected', chip === btn || chip.getAttribute('data-type') === type);
+                });
+            }
+
+            function handlePinInput(index) {
+                const inputs = Array.from(document.querySelectorAll('.pin-input'));
+                if (!inputs[index]) return;
+                inputs[index].value = inputs[index].value.replace(/\D/g, '').slice(0, 1);
+                if (inputs[index].value && index < inputs.length - 1) {
+                    inputs[index + 1].focus();
+                }
+            }
+
+            function handlePinKeydown(index, e) {
+                const inputs = Array.from(document.querySelectorAll('.pin-input'));
+                if (e.key === 'Backspace' && inputs[index] && !inputs[index].value && index > 0) {
+                    inputs[index - 1].focus();
+                }
+            }
+
+            function togglePasswordVisibility(inputId, btn) {
+                const input = document.getElementById(inputId);
+                if (!input) return;
+                const hidden = input.type === 'password';
+                input.type = hidden ? 'text' : 'password';
+                if (btn) btn.textContent = hidden ? 'Hide' : 'Show';
+            }
+
+            function updatePasswordHint() {
+                const pwEl = document.getElementById('signup-password-input');
+                const confirmEl = document.getElementById('confirm-password-input');
+                const hint = document.getElementById('password-hint');
+                if (!pwEl || !confirmEl || !hint) return;
+                const pw = pwEl.value;
+                const confirmPw = confirmEl.value;
+                if (!pw) {
+                    hint.textContent = 'Use at least 8 characters with a number.';
+                    return;
+                }
+                if (pw.length < 8 || !/\d/.test(pw)) {
+                    hint.textContent = 'Needs 8+ characters and at least one number.';
+                    return;
+                }
+                if (confirmPw && pw !== confirmPw) {
+                    hint.textContent = 'Passwords do not match yet.';
+                    return;
+                }
+                hint.textContent = 'Strong password ready.';
+            }
+
+            function setAuthMode(mode) {
+                currentMode = mode;
+                const loginPane = document.getElementById('login-pane');
+                const wizardPane = document.getElementById('signup-wizard');
+                const switchBtn = document.getElementById('auth-switch-btn');
+
+                if (mode === 'signup') {
+                    if (loginPane) loginPane.classList.add('hidden');
+                    if (wizardPane) wizardPane.classList.remove('hidden');
+                    signupStep = 0;
+                    renderSignupStep();
+                    if (switchBtn) switchBtn.textContent = 'Already have an account? Log In';
+                } else {
+                    if (wizardPane) wizardPane.classList.add('hidden');
+                    if (loginPane) loginPane.classList.remove('hidden');
+                    setWizardError('');
+                    if (switchBtn) switchBtn.textContent = 'Create an account';
+                }
+            }
+
+            function openAuthForm(mode) {
+                setAuthMode(mode || 'login');
+                const buttons = document.getElementById('auth-buttons');
+                const form = document.getElementById('auth-form');
+                if (buttons) buttons.classList.add('hidden');
+                if (form) {
+                    form.classList.remove('hidden');
+                    form.classList.add('flex');
+                }
+            }
+
+            function closeAuthForm() {
+                const buttons = document.getElementById('auth-buttons');
+                const form = document.getElementById('auth-form');
+                if (form) {
+                    form.classList.add('hidden');
+                    form.classList.remove('flex');
+                }
+                if (buttons) buttons.classList.remove('hidden');
+                setWizardError('');
+            }
+
+            function toggleAuthMode() {
+                setAuthMode(currentMode === 'login' ? 'signup' : 'login');
+            }
+
+            function applyDashboardProfile(profile) {
+                const sym = currencySymbols[profile.currency] || '$';
+                document.getElementById('welcome-greeting').textContent = profile.greeting;
+                document.getElementById('dashboard-total-balance').innerHTML = sym + '42,850<span class="balance-cents">.40</span>';
+                document.getElementById('primary-account-title').textContent = profile.accountType;
+                document.getElementById('primary-account-meta').textContent = profile.currency + ' · •• 4019';
+                document.getElementById('primary-account-balance').textContent = sym + '14,250.40';
+                document.getElementById('primary-account-sub').textContent = '@' + profile.username + ' · Available balance';
+            }
+
+            function enterDashboard(email, msg) {
+                pauseSlider();
+                document.getElementById('user-email-display').textContent = email;
+                document.getElementById('view-onboarding').classList.add('hidden');
+                document.getElementById('landing-nav').classList.remove('is-visible');
+                document.getElementById('dashboard-nav').classList.add('is-visible');
+                document.getElementById('view-dashboard').classList.remove('hidden');
+                showToast(msg);
+            }
+
+            function handleLoginSubmit(e) {
+                if (e && e.preventDefault) e.preventDefault();
+                const email = ((document.getElementById('login-email-input') || {}).value || '').trim() || 'alex@crestbanking.com';
+                const pw = ((document.getElementById('login-password-input') || {}).value || '');
+                if (!pw) {
+                    showToast('Enter your password to sign in');
+                    return;
+                }
+                applyDashboardProfile({
+                    email: email,
+                    greeting: 'Welcome back · Total Balance',
+                    currency: 'USD',
+                    accountType: 'Checking',
+                    username: 'alex_crest'
+                });
+                enterDashboard(email, 'Signed in to Crest Banking');
+            }
+
+            function handleSignupSubmit(e) {
+                if (e && e.preventDefault) e.preventDefault();
+                if (!validateSignupStep(0) || !validateSignupStep(1) || !validateSignupStep(2)) return;
+                const pw = ((document.getElementById('signup-password-input') || {}).value || '');
+                const confirmPw = ((document.getElementById('confirm-password-input') || {}).value || '');
+                if (pw.length < 8 || !/\d/.test(pw)) {
+                    setWizardError('Password must be 8+ characters and include a number.');
+                    return;
+                }
+                if (pw !== confirmPw) {
+                    setWizardError('Passwords do not match.');
+                    return;
+                }
+                const first = ((document.getElementById('first-name-input') || {}).value || '').trim();
+                const second = ((document.getElementById('second-name-input') || {}).value || '').trim();
+                const username = (((document.getElementById('username-input') || {}).value || '').trim() || 'crest_user').replace(/^@/, '');
+                const email = ((document.getElementById('signup-email-input') || {}).value || '').trim();
+                const currency = (document.getElementById('currency-select') || {}).value || 'USD';
+
+                applyDashboardProfile({
+                    email: email,
+                    greeting: 'Welcome, ' + first + ' ' + second + ' · Total Balance',
+                    currency: currency,
+                    accountType: selectedAccountType,
+                    username: username
+                });
+                enterDashboard(email, 'Your ' + selectedAccountType + ' account (' + currency + ') is ready');
+            }
+
+            function handleAuthSubmit(e) {
+                if (e && e.preventDefault) e.preventDefault();
+                if (currentMode === 'signup') {
+                    handleSignupSubmit(e);
+                } else {
+                    handleLoginSubmit(e);
+                }
+            }
+
+            function signOut() {
+                document.getElementById('view-dashboard').classList.add('hidden');
+                document.getElementById('dashboard-nav').classList.remove('is-visible');
+                document.getElementById('landing-nav').classList.add('is-visible');
+                const form = document.getElementById('auth-form');
+                if (form) form.reset();
+                document.querySelectorAll('.pin-input').forEach(function (el) { el.value = ''; });
+                selectedAccountType = 'Checking';
+                document.querySelectorAll('.type-chip').forEach(function (chip) {
+                    chip.classList.toggle('is-selected', chip.getAttribute('data-type') === 'Checking');
+                });
+                syncDialCode();
+                updatePasswordHint();
+                applyDashboardProfile({
+                    email: 'alex@crestbanking.com',
+                    greeting: 'Welcome back · Total Balance',
+                    currency: 'USD',
+                    accountType: 'Checking',
+                    username: 'alex_crest'
+                });
+                closeAuthForm();
+                document.getElementById('view-onboarding').classList.remove('hidden');
+                startSlider();
+                showToast('Signed out safely');
+            }
+
+            function navigateTo(view) {
+                if (view === 'onboarding' && !document.getElementById('view-dashboard').classList.contains('hidden')) {
+                    return;
+                }
+                closeAuthForm();
+            }
+
+            // Expose globals on window before inline handlers can fire
+            window.openAuthForm = openAuthForm;
+            window.closeAuthForm = closeAuthForm;
+            window.setAuthMode = setAuthMode;
+            window.toggleAuthMode = toggleAuthMode;
+            window.goSignupStep = goSignupStep;
+            window.selectAccountType = selectAccountType;
+            window.syncDialCode = syncDialCode;
+            window.handlePinInput = handlePinInput;
+            window.handlePinKeydown = handlePinKeydown;
+            window.togglePasswordVisibility = togglePasswordVisibility;
+            window.updatePasswordHint = updatePasswordHint;
+            window.handleLoginSubmit = handleLoginSubmit;
+            window.handleSignupSubmit = handleSignupSubmit;
+            window.handleAuthSubmit = handleAuthSubmit;
+            window.signOut = signOut;
+            window.navigateTo = navigateTo;
+            window.showToast = showToast;
+            window.goToSlide = goToSlide;
+            window.handleSlideClick = handleSlideClick;
+            window.pauseSlider = pauseSlider;
+            window.resumeSlider = resumeSlider;
+
+            // Safe DOM listener bindings for wizard navigation and swipe gestures
+            const prevBtn = document.getElementById('wizard-prev-btn');
+            const nextBtn = document.getElementById('wizard-next-btn');
+            const submitBtn = document.getElementById('wizard-submit-btn');
+            if (prevBtn) prevBtn.addEventListener('click', function () { goSignupStep(-1); });
+            if (nextBtn) nextBtn.addEventListener('click', function () { goSignupStep(1); });
+            if (submitBtn) submitBtn.addEventListener('click', handleSignupSubmit);
+
+            const sliderEl = document.getElementById('feature-slider');
+            if (sliderEl) {
+                sliderEl.addEventListener('touchstart', function (e) {
+                    touchStartX = e.changedTouches[0].screenX;
+                    pauseSlider();
+                }, { passive: true });
+                sliderEl.addEventListener('touchend', function (e) {
+                    const diff = touchStartX - e.changedTouches[0].screenX;
+                    if (Math.abs(diff) > 40) {
+                        goToSlide(diff > 0 ? currentSlide + 1 : currentSlide - 1);
+                    } else {
+                        resumeSlider();
+                    }
+                }, { passive: true });
+            }
+
+            syncDialCode();
+            updateSlider();
             startSlider();
-            showToast('Signed out safely');
-        }
-
-        function navigateTo(view) {
-            if (view === 'onboarding' && !document.getElementById('view-dashboard').classList.contains('hidden')) return;
-            closeAuthForm();
-        }
+        })();
     </script>
 </body>
 </html>

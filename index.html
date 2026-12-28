@@ -265,50 +265,6 @@
             box-shadow: 0 3px 10px rgba(18, 59, 29, 0.1);
             border: 1px solid rgba(182, 240, 56, 0.25);
         }
-        .landing-nav {
-            display: none;
-            align-items: center;
-            gap: 2rem;
-            font-size: 0.84rem;
-            font-weight: 400;
-            color: var(--crest-muted);
-        }
-        @media (min-width: 640px) {
-            .landing-nav.is-visible { display: flex; }
-        }
-        .landing-nav button {
-            background: transparent;
-            border: none;
-            color: inherit;
-            cursor: pointer;
-            font: inherit;
-            padding: 0.25rem 0;
-        }
-        .landing-nav button:hover { color: var(--crest-ink); }
-
-        .dashboard-nav {
-            display: none;
-            align-items: center;
-            gap: 0.65rem;
-        }
-        .dashboard-nav.is-visible { display: flex; }
-        .email-pill {
-            display: inline-flex;
-            align-items: center;
-            gap: 0.45rem;
-            font-size: 0.78rem;
-            font-weight: 400;
-            background: var(--crest-stone);
-            color: var(--crest-ink);
-            padding: 0.5rem 0.9rem;
-            border-radius: 9999px;
-        }
-        .email-dot {
-            width: 0.4rem;
-            height: 0.4rem;
-            border-radius: 9999px;
-            background: var(--crest-forest);
-        }
 
         /* Main container */
         .site-main {
@@ -652,155 +608,14 @@
             gap: 0.55rem;
             margin-top: 0.2rem;
         }
-
-        /* Dashboard View */
-        .dashboard-view {
-            width: 100%;
-            max-width: 56rem;
-            margin: auto;
-            padding: 1.25rem 0 2.5rem;
-            animation: fadeUp 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-        }
-        .dash-header {
-            display: flex;
-            flex-wrap: wrap;
-            align-items: flex-end;
-            justify-content: space-between;
-            gap: 1.5rem;
-            padding-bottom: 2rem;
-            border-bottom: 1px solid rgba(220, 225, 217, 0.85);
-        }
-        .balance-amount {
-            font-family: 'Playfair Display', Georgia, serif;
-            font-weight: 400;
-            font-size: clamp(3rem, 7vw, 3.85rem);
-            line-height: 1;
-            margin: 0.25rem 0 0;
-            color: var(--crest-ink);
-        }
-        .balance-cents { color: rgba(90, 99, 93, 0.65); }
-        .apy-pill {
-            display: inline-flex;
-            align-items: center;
-            gap: 0.45rem;
-            margin-top: 0.75rem;
-            padding: 0.35rem 0.85rem;
-            border-radius: 9999px;
-            font-size: 0.75rem;
-            font-weight: 400;
-            background: rgba(182, 240, 56, 0.25);
-            border: 1px solid rgba(182, 240, 56, 0.5);
-            color: var(--crest-forest);
-        }
-        .quick-actions {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 0.6rem;
-        }
-        .quick-btn {
-            height: 2.75rem;
-            padding: 0 1.35rem;
-            border-radius: 9999px;
-            border: none;
-            font-family: inherit;
-            font-size: 0.86rem;
-            font-weight: 400;
-            cursor: pointer;
-            display: inline-flex;
-            align-items: center;
-            gap: 0.45rem;
-        }
-        .dash-grid {
-            display: grid;
-            grid-template-columns: 1fr;
-            gap: 2rem;
-            margin-top: 2rem;
-        }
-        @media (min-width: 1024px) {
-            .dash-grid { grid-template-columns: 5fr 7fr; }
-        }
-        .section-label {
-            font-size: 0.72rem;
-            font-weight: 400;
-            text-transform: uppercase;
-            letter-spacing: 0.08em;
-            color: var(--crest-muted);
-            margin: 0 0 0.75rem 0.25rem;
-        }
-        .account-card {
-            padding: 1.35rem;
-            border-radius: 1.5rem;
-            border: 1px solid rgba(220, 225, 217, 0.85);
-            background: #FFFFFF;
-            cursor: pointer;
-            margin-bottom: 0.85rem;
-        }
-        .account-card.is-vault { background: rgba(242, 243, 240, 0.72); }
-        .activity-list {
-            border-radius: 1.5rem;
-            border: 1px solid rgba(220, 225, 217, 0.85);
-            background: #FFFFFF;
-            overflow: hidden;
-        }
-        .activity-row {
-            padding: 1rem 1.25rem;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            border-bottom: 1px solid rgba(220, 225, 217, 0.75);
-        }
-        .activity-row:last-child { border-bottom: none; }
-        .activity-badge {
-            width: 2.5rem;
-            height: 2.5rem;
-            border-radius: 9999px;
-            background: var(--crest-stone);
-            color: var(--crest-forest);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-family: 'Playfair Display', Georgia, serif;
-            font-style: italic;
-            font-weight: 400;
-        }
-        .activity-badge.is-deposit {
-            background: var(--crest-lime);
-            color: var(--crest-ink);
-        }
-
-        /* Toast */
-        .toast {
-            position: fixed;
-            bottom: 1.5rem;
-            left: 50%;
-            transform: translate(-50%, 0.75rem);
-            z-index: 50;
-            pointer-events: none;
-            opacity: 0;
-            transition: opacity 0.25s ease, transform 0.25s ease;
-        }
-        .toast.is-visible {
-            opacity: 1;
-            transform: translate(-50%, 0);
-        }
-        .toast-inner {
-            background: var(--crest-ink);
-            color: #FFFFFF;
+        .auth-status {
             font-size: 0.8rem;
-            font-weight: 300;
-            padding: 0.7rem 1.25rem;
-            border-radius: 9999px;
-            display: inline-flex;
-            align-items: center;
-            gap: 0.55rem;
-            box-shadow: 0 6px 18px rgba(17, 22, 19, 0.14);
-            white-space: nowrap;
-        }
-        .toast-dot {
-            width: 0.42rem;
-            height: 0.42rem;
-            border-radius: 9999px;
-            background: var(--crest-lime);
+            color: var(--crest-forest);
+            background: rgba(182, 240, 56, 0.22);
+            border: 1px solid rgba(182, 240, 56, 0.55);
+            border-radius: 1rem;
+            padding: 0.65rem 0.9rem;
+            text-align: center;
         }
 
         @keyframes fadeUp {
@@ -833,84 +648,12 @@
             </span>
             <span>crest</span>
         </button>
-
-        <nav id="landing-nav" class="landing-nav is-visible" aria-label="Primary">
-            <button type="button" data-toast="Crest Banking accounts are FDIC-insured up to $250,000.">Personal</button>
-            <button type="button" data-toast="High-Yield Vaults earn 4.65% APY compounded daily.">Savings</button>
-            <button type="button" data-toast="Zero foreign transaction fees worldwide.">Cards</button>
-            <button type="button" data-toast="256-bit encryption and biometric sign-in included.">Security</button>
-        </nav>
-
-        <div id="dashboard-nav" class="dashboard-nav">
-            <span class="email-pill">
-                <span class="email-dot"></span>
-                <span id="user-email-display">alex@crestbanking.com</span>
-            </span>
-            <button type="button" class="quick-btn btn-secondary" data-action="sign-out">Sign out</button>
-        </div>
     </header>
 
     <!-- Main -->
     <main class="site-main">
         <!-- Onboarding View -->
         <section id="view-onboarding" class="onboarding-view" aria-label="Onboarding">
-            <!-- Arrow-free icon slider -->
-            <div id="feature-slider" class="slider-wrap">
-                <div class="slider-viewport">
-                    <div id="slider-track" class="slider-track">
-                        <div class="slide-card" data-slide="0" data-toast="Instant Transfers: Move money in seconds with $0 fees.">
-                            <div class="slide-icon" aria-hidden="true">
-                                <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.35" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/>
-                                </svg>
-                            </div>
-                            <h3 class="slide-title">Instant Transfers</h3>
-                            <p class="slide-desc">Move money in seconds with zero fees.</p>
-                        </div>
-
-                        <div class="slide-card" data-slide="1" data-toast="High-Yield Vaults: Earn 4.65% APY with no minimums.">
-                            <div class="slide-icon" aria-hidden="true">
-                                <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.35" viewBox="0 0 24 24">
-                                    <circle cx="12" cy="12" r="9"/>
-                                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 7v10m-2.5-7.5C9.5 8.67 10.62 8 12 8s2.5.67 2.5 1.5S13.38 11 12 11s-2.5.67-2.5 1.5S10.62 14 12 14s2.5-.67 2.5-1.5"/>
-                                </svg>
-                            </div>
-                            <h3 class="slide-title">High-Yield Vaults</h3>
-                            <p class="slide-desc">Earn 4.65% APY automatically.</p>
-                        </div>
-
-                        <div class="slide-card" data-slide="2" data-toast="Global Card: Spend worldwide with 0% foreign exchange fees.">
-                            <div class="slide-icon" aria-hidden="true">
-                                <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.35" viewBox="0 0 24 24">
-                                    <rect x="2" y="5" width="20" height="14" rx="2.5"/>
-                                    <path stroke-linecap="round" d="M2 10h20M6 15h4"/>
-                                </svg>
-                            </div>
-                            <h3 class="slide-title">Global Card</h3>
-                            <p class="slide-desc">Spend worldwide with 0% FX fees.</p>
-                        </div>
-
-                        <div class="slide-card" data-slide="3" data-toast="Biometric Shield: 256-bit encryption & FDIC protection.">
-                            <div class="slide-icon" aria-hidden="true">
-                                <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.35" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 3l7 4v5c0 5-3.5 8.5-7 9-3.5-.5-7-4-7-9V7l7-4z"/>
-                                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4"/>
-                                </svg>
-                            </div>
-                            <h3 class="slide-title">Biometric Shield</h3>
-                            <p class="slide-desc">256-bit encryption &amp; FDIC insured.</p>
-                        </div>
-                    </div>
-                </div>
-
-                <div id="slider-dots" class="slider-dots" role="tablist" aria-label="Feature slides">
-                    <button type="button" class="slider-dot is-active" data-slide="0" aria-label="Slide 1"></button>
-                    <button type="button" class="slider-dot" data-slide="1" aria-label="Slide 2"></button>
-                    <button type="button" class="slider-dot" data-slide="2" aria-label="Slide 3"></button>
-                    <button type="button" class="slider-dot" data-slide="3" aria-label="Slide 4"></button>
-                </div>
-            </div>
-
             <h1 class="hero-headline">Your own<br>Personal Banker</h1>
 
             <!-- Bottom-anchored auth buttons (nothing underneath) -->
@@ -1029,327 +772,19 @@
                     </div>
                 </div>
 
+                <div id="auth-status" class="auth-status hidden" role="status" aria-live="polite"></div>
+
                 <div class="auth-meta">
                     <button type="button" data-action="cancel-auth">← Cancel</button>
                     <button id="auth-switch-btn" type="button" class="auth-switch" data-action="toggle-auth-mode">Create an account</button>
                 </div>
             </form>
         </section>
-
-        <!-- Dashboard View -->
-        <section id="view-dashboard" class="dashboard-view hidden" aria-label="Dashboard">
-            <div class="dash-header">
-                <div>
-                    <p id="welcome-greeting" style="margin:0;font-size:0.84rem;color:var(--crest-muted);">Welcome back · Total Balance</p>
-                    <p id="dashboard-total-balance" class="balance-amount">$42,850<span class="balance-cents">.40</span></p>
-                    <div class="apy-pill">
-                        <span>+$1,420.15 this month</span>
-                        <span>•</span>
-                        <span>4.65% APY</span>
-                    </div>
-                </div>
-
-                <div class="quick-actions">
-                    <button type="button" class="quick-btn btn-primary" data-toast="Send money modal ready (demo)">Send</button>
-                    <button type="button" class="quick-btn btn-secondary" data-toast="Deposit funds ready (demo)">Deposit</button>
-                    <button type="button" class="quick-btn btn-secondary" data-toast="Virtual card controls ready (demo)">Card</button>
-                </div>
-            </div>
-
-            <div class="dash-grid">
-                <div>
-                    <p class="section-label">Accounts</p>
-                    <div id="primary-account-card" class="account-card" data-toast="Primary account •• 4019">
-                        <div style="display:flex;justify-content:space-between;margin-bottom:0.85rem;">
-                            <span id="primary-account-title" style="font-size:0.92rem;font-weight:500;">Checking</span>
-                            <span id="primary-account-meta" style="font-size:0.78rem;color:var(--crest-muted);font-family:monospace;">USD · •• 4019</span>
-                        </div>
-                        <p id="primary-account-balance" style="font-family:'Playfair Display',Georgia,serif;font-size:1.95rem;margin:0;">$14,250.40</p>
-                        <p id="primary-account-sub" style="font-size:0.78rem;color:var(--crest-muted);margin:0.25rem 0 0;">@alex_crest · Available balance</p>
-                    </div>
-
-                    <div class="account-card is-vault" data-toast="Savings Vault earning 4.65% APY">
-                        <div style="display:flex;justify-content:space-between;margin-bottom:0.85rem;">
-                            <span style="font-size:0.92rem;font-weight:500;">Savings Vault</span>
-                            <span style="font-size:0.78rem;color:var(--crest-forest);">4.65% APY</span>
-                        </div>
-                        <p style="font-family:'Playfair Display',Georgia,serif;font-size:1.95rem;margin:0;">$28,600.00</p>
-                        <p style="font-size:0.78rem;color:var(--crest-muted);margin:0.25rem 0 0;">+$110.42 interest this month</p>
-                    </div>
-                </div>
-
-                <div>
-                    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.75rem;">
-                        <p class="section-label" style="margin:0;">Recent Activity</p>
-                        <button type="button" data-toast="Statement exported (demo)" style="background:none;border:none;color:var(--crest-forest);font-size:0.78rem;cursor:pointer;text-decoration:underline;">Export</button>
-                    </div>
-                            <h3 class="slide-title">Instant Transfers</h3>
-                            <p class="slide-desc">Move money in seconds with zero fees.</p>
-                        </div>
-
-                        <div class="slide-card" onclick="handleSlideClick(1, 'High-Yield Vaults: Earn 4.65% APY with no minimums.')">
-                            <div class="slide-icon" aria-hidden="true">
-                                <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.35" viewBox="0 0 24 24">
-                                    <circle cx="12" cy="12" r="9"/>
-                                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 7v10m-2.5-7.5C9.5 8.67 10.62 8 12 8s2.5.67 2.5 1.5S13.38 11 12 11s-2.5.67-2.5 1.5S10.62 14 12 14s2.5-.67 2.5-1.5"/>
-                                </svg>
-                            </div>
-                            <h3 class="slide-title">High-Yield Vaults</h3>
-                            <p class="slide-desc">Earn 4.65% APY automatically.</p>
-                        </div>
-
-                        <div class="slide-card" onclick="handleSlideClick(2, 'Global Card: Spend worldwide with 0% foreign exchange fees.')">
-                            <div class="slide-icon" aria-hidden="true">
-                                <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.35" viewBox="0 0 24 24">
-                                    <rect x="2" y="5" width="20" height="14" rx="2.5"/>
-                                    <path stroke-linecap="round" d="M2 10h20M6 15h4"/>
-                                </svg>
-                            </div>
-                            <h3 class="slide-title">Global Card</h3>
-                            <p class="slide-desc">Spend worldwide with 0% FX fees.</p>
-                        </div>
-
-                        <div class="slide-card" onclick="handleSlideClick(3, 'Biometric Shield: 256-bit encryption & FDIC protection.')">
-                            <div class="slide-icon" aria-hidden="true">
-                                <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.35" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 3l7 4v5c0 5-3.5 8.5-7 9-3.5-.5-7-4-7-9V7l7-4z"/>
-                                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4"/>
-                                </svg>
-                            </div>
-                            <h3 class="slide-title">Biometric Shield</h3>
-                            <p class="slide-desc">256-bit encryption &amp; FDIC insured.</p>
-                        </div>
-                    </div>
-                </div>
-
-                <div id="slider-dots" class="slider-dots" role="tablist" aria-label="Feature slides">
-                    <button type="button" class="slider-dot is-active" onclick="goToSlide(0)" aria-label="Slide 1"></button>
-                    <button type="button" class="slider-dot" onclick="goToSlide(1)" aria-label="Slide 2"></button>
-                    <button type="button" class="slider-dot" onclick="goToSlide(2)" aria-label="Slide 3"></button>
-                    <button type="button" class="slider-dot" onclick="goToSlide(3)" aria-label="Slide 4"></button>
-                </div>
-            </div>
-
-            <h1 class="hero-headline">Your own<br>Personal Banker</h1>
-
-            <!-- Bottom-anchored auth buttons (nothing underneath) -->
-            <div id="auth-buttons" class="auth-buttons">
-                <button type="button" class="pill-btn btn-primary" onclick="openAuthForm('login')">Log In</button>
-                <button type="button" class="pill-btn btn-secondary" onclick="openAuthForm('signup')">Sign Up</button>
-            </div>
-
-            <!-- Inline Log In / Sign Up Form -->
-            <form id="auth-form" class="auth-form hidden" onsubmit="handleAuthSubmit(event)" novalidate>
-                <!-- Streamlined Log In Pane -->
-                <div id="login-pane" class="wizard-pane">
-                    <div>
-                        <label for="login-email-input" class="sr-only">Email address</label>
-                        <input id="login-email-input" class="auth-input" type="email" placeholder="alex@crestbanking.com">
-                    </div>
-
-                    <div class="password-wrap">
-                        <label for="login-password-input" class="sr-only">Password</label>
-                        <input id="login-password-input" class="auth-input" type="password" placeholder="Password" style="padding-right:4.2rem;">
-                        <button type="button" class="password-toggle" onclick="togglePasswordVisibility('login-password-input', this)">Show</button>
-                    </div>
-
-                    <button id="login-submit-btn" type="submit" class="pill-btn btn-primary">Log In</button>
-                </div>
-
-                <!-- 4-Step Sign Up Wizard -->
-                <div id="signup-wizard" class="wizard-pane hidden">
-                    <div class="wizard-header">
-                        <span id="wizard-step-label" class="wizard-step-title">1. Personal</span>
-                        <span id="wizard-step-count">Step 1 of 4</span>
-                    </div>
-                    <div class="wizard-progress" aria-hidden="true">
-                        <div class="wizard-step-bar is-active" data-bar="0"></div>
-                        <div class="wizard-step-bar" data-bar="1"></div>
-                        <div class="wizard-step-bar" data-bar="2"></div>
-                        <div class="wizard-step-bar" data-bar="3"></div>
-                    </div>
-
-                    <!-- Step 1: Personal -->
-                    <div class="wizard-pane" data-step="0">
-                        <input id="first-name-input" class="auth-input" type="text" placeholder="First name">
-                        <input id="second-name-input" class="auth-input" type="text" placeholder="Second name (last name)">
-                        <input id="middle-name-input" class="auth-input" type="text" placeholder="Middle name (optional)">
-                        <input id="username-input" class="auth-input" type="text" placeholder="Username (e.g. alex_crest)">
-                    </div>
-
-                    <!-- Step 2: Contact -->
-                    <div class="wizard-pane hidden" data-step="1">
-                        <input id="signup-email-input" class="auth-input" type="email" placeholder="Email address">
-                        <select id="country-select" class="auth-select" aria-label="Country" onchange="syncDialCode()">
-                            <option value="United States" data-dial="+1" selected>United States (+1)</option>
-                            <option value="United Kingdom" data-dial="+44">United Kingdom (+44)</option>
-                            <option value="Canada" data-dial="+1">Canada (+1)</option>
-                            <option value="Nigeria" data-dial="+234">Nigeria (+234)</option>
-                            <option value="Germany" data-dial="+49">Germany (+49)</option>
-                            <option value="France" data-dial="+33">France (+33)</option>
-                            <option value="Japan" data-dial="+81">Japan (+81)</option>
-                        </select>
-                        <div class="phone-row">
-                            <input id="dial-code-input" class="auth-input" type="text" value="+1" readonly aria-label="Dial code" style="text-align:center;padding:0 0.6rem;">
-                            <input id="phone-input" class="auth-input" type="tel" inputmode="tel" placeholder="Phone number">
-                        </div>
-                    </div>
-
-                    <!-- Step 3: Account -->
-                    <div class="wizard-pane hidden" data-step="2">
-                        <label for="currency-select" class="sr-only">Currency</label>
-                        <select id="currency-select" class="auth-select" aria-label="Currency">
-                            <option value="USD" selected>USD — US Dollar ($)</option>
-                            <option value="EUR">EUR — Euro (€)</option>
-                            <option value="GBP">GBP — British Pound (£)</option>
-                            <option value="CAD">CAD — Canadian Dollar (CA$)</option>
-                            <option value="NGN">NGN — Nigerian Naira (₦)</option>
-                            <option value="JPY">JPY — Japanese Yen (¥)</option>
-                        </select>
-
-                        <label for="account-type-select" class="sr-only">Account type</label>
-                        <select id="account-type-select" class="auth-select" aria-label="Account type">
-                            <option value="Checking" selected>Checking</option>
-                            <option value="High-Yield Savings">High-Yield Savings</option>
-                            <option value="Joint Account">Joint Account</option>
-                            <option value="Business Account">Business Account</option>
-                        </select>
-
-                        <label for="pin-digit-1" style="font-size:0.78rem;font-weight:400;color:var(--crest-muted);padding:0.15rem 0.35rem 0;">Set transaction pin</label>
-                        <div class="pin-row" role="group" aria-label="Set transaction pin">
-                            <input id="pin-digit-1" class="pin-input" type="password" inputmode="numeric" maxlength="1" aria-label="Transaction PIN digit 1" oninput="handlePinInput(0)" onkeydown="handlePinKeydown(0, event)">
-                            <input id="pin-digit-2" class="pin-input" type="password" inputmode="numeric" maxlength="1" aria-label="Transaction PIN digit 2" oninput="handlePinInput(1)" onkeydown="handlePinKeydown(1, event)">
-                            <input id="pin-digit-3" class="pin-input" type="password" inputmode="numeric" maxlength="1" aria-label="Transaction PIN digit 3" oninput="handlePinInput(2)" onkeydown="handlePinKeydown(2, event)">
-                            <input id="pin-digit-4" class="pin-input" type="password" inputmode="numeric" maxlength="1" aria-label="Transaction PIN digit 4" oninput="handlePinInput(3)" onkeydown="handlePinKeydown(3, event)">
-                        </div>
-                    </div>
-
-                    <!-- Step 4: Security -->
-                    <div class="wizard-pane hidden" data-step="3">
-                        <div class="password-wrap">
-                            <label for="signup-password-input" class="sr-only">Password</label>
-                            <input id="signup-password-input" class="auth-input" type="password" placeholder="Create password (8+ chars)" style="padding-right:4.2rem;" oninput="updatePasswordHint()">
-                            <button type="button" class="password-toggle" onclick="togglePasswordVisibility('signup-password-input', this)">Show</button>
-                        </div>
-                        <div class="password-wrap">
-                            <label for="confirm-password-input" class="sr-only">Confirm password</label>
-                            <input id="confirm-password-input" class="auth-input" type="password" placeholder="Confirm password" style="padding-right:4.2rem;" oninput="updatePasswordHint()">
-                            <button type="button" class="password-toggle" onclick="togglePasswordVisibility('confirm-password-input', this)">Show</button>
-                        </div>
-                        <p id="password-hint" class="password-hint">Use at least 8 characters with a number.</p>
-                    </div>
-
-                    <div id="wizard-error" class="wizard-error hidden" role="alert"></div>
-
-                    <div class="wizard-actions">
-                        <button id="wizard-prev-btn" type="button" class="pill-btn btn-secondary" onclick="prevWizardStep()">Back</button>
-                        <button id="wizard-next-btn" type="button" class="pill-btn btn-primary" onclick="nextWizardStep()">Continue</button>
-                        <button id="wizard-submit-btn" type="submit" class="pill-btn btn-primary hidden">Create Account</button>
-                    </div>
-                </div>
-
-                <div class="auth-meta">
-                    <button type="button" onclick="closeAuthForm()">← Cancel</button>
-                    <button id="auth-switch-btn" type="button" class="auth-switch" onclick="toggleAuthMode()">Create an account</button>
-                </div>
-            </form>
-        </section>
-
-        <!-- Dashboard View -->
-        <section id="view-dashboard" class="dashboard-view hidden" aria-label="Dashboard">
-            <div class="dash-header">
-                <div>
-                    <p id="welcome-greeting" style="margin:0;font-size:0.84rem;color:var(--crest-muted);">Welcome back · Total Balance</p>
-                    <p id="dashboard-total-balance" class="balance-amount">$42,850<span class="balance-cents">.40</span></p>
-                    <div class="apy-pill">
-                        <span>+$1,420.15 this month</span>
-                        <span>•</span>
-                        <span>4.65% APY</span>
-                    </div>
-                </div>
-
-                <div class="quick-actions">
-                    <button type="button" class="quick-btn btn-primary" onclick="showToast('Send money modal ready (demo)')">Send</button>
-                    <button type="button" class="quick-btn btn-secondary" onclick="showToast('Deposit funds ready (demo)')">Deposit</button>
-                    <button type="button" class="quick-btn btn-secondary" onclick="showToast('Virtual card controls ready (demo)')">Card</button>
-                </div>
-            </div>
-
-            <div class="dash-grid">
-                <div>
-                    <p class="section-label">Accounts</p>
-                    <div id="primary-account-card" class="account-card" onclick="showToast('Primary account •• 4019')">
-                        <div style="display:flex;justify-content:space-between;margin-bottom:0.85rem;">
-                            <span id="primary-account-title" style="font-size:0.92rem;font-weight:500;">Checking</span>
-                            <span id="primary-account-meta" style="font-size:0.78rem;color:var(--crest-muted);font-family:monospace;">USD · •• 4019</span>
-                        </div>
-                        <p id="primary-account-balance" style="font-family:'Playfair Display',Georgia,serif;font-size:1.95rem;margin:0;">$14,250.40</p>
-                        <p id="primary-account-sub" style="font-size:0.78rem;color:var(--crest-muted);margin:0.25rem 0 0;">@alex_crest · Available balance</p>
-                    </div>
-
-                    <div class="account-card is-vault" onclick="showToast('Savings Vault earning 4.65% APY')">
-                        <div style="display:flex;justify-content:space-between;margin-bottom:0.85rem;">
-                            <span style="font-size:0.92rem;font-weight:500;">Savings Vault</span>
-                            <span style="font-size:0.78rem;color:var(--crest-forest);">4.65% APY</span>
-                        </div>
-                        <p style="font-family:'Playfair Display',Georgia,serif;font-size:1.95rem;margin:0;">$28,600.00</p>
-                        <p style="font-size:0.78rem;color:var(--crest-muted);margin:0.25rem 0 0;">+$110.42 interest this month</p>
-                    </div>
-                </div>
-
-                <div>
-                    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.75rem;">
-                        <p class="section-label" style="margin:0;">Recent Activity</p>
-                        <button type="button" onclick="showToast('Statement exported (demo)')" style="background:none;border:none;color:var(--crest-forest);font-size:0.78rem;cursor:pointer;text-decoration:underline;">Export</button>
-                    </div>
-                    <div class="activity-list">
-                        <div class="activity-row">
-                            <div style="display:flex;align-items:center;gap:0.85rem;">
-                                <div class="activity-badge">B</div>
-                                <div>
-                                    <div style="font-size:0.9rem;">Blue Bottle Coffee</div>
-                                    <div style="font-size:0.75rem;color:var(--crest-muted);">Today · Dining</div>
-                                </div>
-                            </div>
-                            <span style="font-size:0.9rem;">-$6.75</span>
-                        </div>
-                        <div class="activity-row">
-                            <div style="display:flex;align-items:center;gap:0.85rem;">
-                                <div class="activity-badge is-deposit">+</div>
-                                <div>
-                                    <div style="font-size:0.9rem;">Direct Deposit</div>
-                                    <div style="font-size:0.75rem;color:var(--crest-muted);">Dec 26 · Payroll</div>
-                                </div>
-                            </div>
-                            <span style="font-size:0.9rem;color:var(--crest-forest);">+$3,850.00</span>
-                        </div>
-                        <div class="activity-row">
-                            <div style="display:flex;align-items:center;gap:0.85rem;">
-                                <div class="activity-badge">W</div>
-                                <div>
-                                    <div style="font-size:0.9rem;">Whole Foods Market</div>
-                                    <div style="font-size:0.75rem;color:var(--crest-muted);">Dec 24 · Groceries</div>
-                                </div>
-                            </div>
-                            <span style="font-size:0.9rem;">-$124.30</span>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
     </main>
-
-    <!-- Toast -->
-    <div id="toast" class="toast" role="status" aria-live="polite">
-        <div class="toast-inner">
-            <span class="toast-dot"></span>
-            <span id="toast-message">Notification</span>
-        </div>
-    </div>
 
     <script>
         (function () {
-            // Prevent pinch-to-zoom and double-tap zoom while preserving vertical scroll & swipe
+            // Prevent pinch-to-zoom and double-tap zoom while preserving vertical scroll
             let lastTouchEnd = 0;
             document.addEventListener('touchend', function (e) {
                 const now = Date.now();
@@ -1363,59 +798,6 @@
                 e.preventDefault();
             }, { passive: false });
 
-            // Toast notification state
-            let toastTimer = null;
-            function showToast(message) {
-                const toast = document.getElementById('toast');
-                const msg = document.getElementById('toast-message');
-                if (!toast || !msg) return;
-                msg.textContent = message;
-                toast.classList.add('is-visible');
-                clearTimeout(toastTimer);
-                toastTimer = setTimeout(function () {
-                    toast.classList.remove('is-visible');
-                }, 2800);
-            }
-
-            // Arrow-free interactive feature slider state
-            let currentSlide = 0;
-            const totalSlides = 4;
-            let sliderTimer = null;
-            let touchStartX = 0;
-
-            function updateSlider() {
-                const track = document.getElementById('slider-track');
-                if (track) {
-                    track.style.transform = 'translate3d(-' + (currentSlide * 100) + '%, 0, 0)';
-                }
-                const dots = document.querySelectorAll('#slider-dots .slider-dot');
-                dots.forEach(function (dot, idx) {
-                    dot.classList.toggle('is-active', idx === currentSlide);
-                });
-            }
-
-            function startSlider() {
-                clearInterval(sliderTimer);
-                sliderTimer = setInterval(function () {
-                    currentSlide = (currentSlide + 1) % totalSlides;
-                    updateSlider();
-                }, 4200);
-            }
-
-            function pauseSlider() {
-                clearInterval(sliderTimer);
-            }
-
-            function resumeSlider() {
-                startSlider();
-            }
-
-            function goToSlide(index) {
-                currentSlide = ((index % totalSlides) + totalSlides) % totalSlides;
-                updateSlider();
-                startSlider();
-            }
-
             // Auth & 4-step Sign Up wizard state
             let currentMode = 'login';
             let signupStep = 0;
@@ -1425,8 +807,18 @@
                 { title: '3. Account', count: 'Step 3 of 4' },
                 { title: '4. Security', count: 'Step 4 of 4' }
             ];
-            let selectedAccountType = 'Checking';
-            const currencySymbols = { USD: '$', EUR: '€', GBP: '£', CAD: 'CA$', NGN: '₦', JPY: '¥' };
+
+            function setAuthStatus(message) {
+                const statusEl = document.getElementById('auth-status');
+                if (!statusEl) return;
+                if (message) {
+                    statusEl.textContent = message;
+                    statusEl.classList.remove('hidden');
+                } else {
+                    statusEl.textContent = '';
+                    statusEl.classList.add('hidden');
+                }
+            }
 
             function setWizardError(message) {
                 const errEl = document.getElementById('wizard-error');
@@ -1438,14 +830,6 @@
                     errEl.textContent = '';
                     errEl.classList.add('hidden');
                 }
-            }
-
-            function getSelectedAccountType() {
-                const select = document.getElementById('account-type-select');
-                if (select && select.value) {
-                    selectedAccountType = select.value;
-                }
-                return selectedAccountType;
             }
 
             function renderSignupStep() {
@@ -1501,6 +885,7 @@
             }
 
             function goSignupStep(delta) {
+                setAuthStatus('');
                 if (delta > 0) {
                     if (!validateSignupStep(signupStep)) return;
                     if (signupStep < stepMeta.length - 1) {
@@ -1557,6 +942,7 @@
 
             function setAuthMode(mode) {
                 currentMode = mode;
+                setAuthStatus('');
                 const loginPane = document.getElementById('login-pane');
                 const wizardPane = document.getElementById('signup-wizard');
                 const switchBtn = document.getElementById('auth-switch-btn');
@@ -1595,30 +981,11 @@
                 }
                 if (buttons) buttons.classList.remove('hidden');
                 setWizardError('');
+                setAuthStatus('');
             }
 
             function toggleAuthMode() {
                 setAuthMode(currentMode === 'login' ? 'signup' : 'login');
-            }
-
-            function applyDashboardProfile(profile) {
-                const sym = currencySymbols[profile.currency] || '$';
-                document.getElementById('welcome-greeting').textContent = profile.greeting;
-                document.getElementById('dashboard-total-balance').innerHTML = sym + '42,850<span class="balance-cents">.40</span>';
-                document.getElementById('primary-account-title').textContent = profile.accountType;
-                document.getElementById('primary-account-meta').textContent = profile.currency + ' · •• 4019';
-                document.getElementById('primary-account-balance').textContent = sym + '14,250.40';
-                document.getElementById('primary-account-sub').textContent = '@' + profile.username + ' · Available balance';
-            }
-
-            function enterDashboard(email, msg) {
-                pauseSlider();
-                document.getElementById('user-email-display').textContent = email;
-                document.getElementById('view-onboarding').classList.add('hidden');
-                document.getElementById('landing-nav').classList.remove('is-visible');
-                document.getElementById('dashboard-nav').classList.add('is-visible');
-                document.getElementById('view-dashboard').classList.remove('hidden');
-                showToast(msg);
             }
 
             function handleLoginSubmit(e) {
@@ -1626,17 +993,10 @@
                 const email = ((document.getElementById('login-email-input') || {}).value || '').trim() || 'alex@crestbanking.com';
                 const pw = ((document.getElementById('login-password-input') || {}).value || '');
                 if (!pw) {
-                    showToast('Enter your password to sign in');
+                    setAuthStatus('Enter your password to log in.');
                     return;
                 }
-                applyDashboardProfile({
-                    email: email,
-                    greeting: 'Welcome back · Total Balance',
-                    currency: 'USD',
-                    accountType: 'Checking',
-                    username: 'alex_crest'
-                });
-                enterDashboard(email, 'Signed in to Crest Banking');
+                setAuthStatus('Log in validated for ' + email + '.');
             }
 
             function handleSignupSubmit(e) {
@@ -1654,19 +1014,9 @@
                 }
                 const first = ((document.getElementById('first-name-input') || {}).value || '').trim();
                 const second = ((document.getElementById('second-name-input') || {}).value || '').trim();
-                const username = (((document.getElementById('username-input') || {}).value || '').trim() || 'crest_user').replace(/^@/, '');
-                const email = ((document.getElementById('signup-email-input') || {}).value || '').trim();
                 const currency = (document.getElementById('currency-select') || {}).value || 'USD';
-                const accountType = getSelectedAccountType();
-
-                applyDashboardProfile({
-                    email: email,
-                    greeting: 'Welcome, ' + first + ' ' + second + ' · Total Balance',
-                    currency: currency,
-                    accountType: accountType,
-                    username: username
-                });
-                enterDashboard(email, 'Your ' + accountType + ' account (' + currency + ') is ready');
+                const accountType = (document.getElementById('account-type-select') || {}).value || 'Checking';
+                setAuthStatus('Registration complete for ' + first + ' ' + second + ' (' + accountType + ', ' + currency + ').');
             }
 
             function handleAuthSubmit(e) {
@@ -1678,46 +1028,12 @@
                 }
             }
 
-            function signOut() {
-                document.getElementById('view-dashboard').classList.add('hidden');
-                document.getElementById('dashboard-nav').classList.remove('is-visible');
-                document.getElementById('landing-nav').classList.add('is-visible');
-                const form = document.getElementById('auth-form');
-                if (form) form.reset();
-                document.querySelectorAll('.pin-input').forEach(function (el) { el.value = ''; });
-                document.querySelectorAll('.password-toggle').forEach(function (btn) { btn.textContent = 'Show'; });
-                document.querySelectorAll('input[type="text"][id$="password-input"]').forEach(function (el) { el.type = 'password'; });
-                selectedAccountType = 'Checking';
-                const accountTypeSelect = document.getElementById('account-type-select');
-                if (accountTypeSelect) accountTypeSelect.value = 'Checking';
-                syncDialCode();
-                updatePasswordHint();
-                applyDashboardProfile({
-                    email: 'alex@crestbanking.com',
-                    greeting: 'Welcome back · Total Balance',
-                    currency: 'USD',
-                    accountType: 'Checking',
-                    username: 'alex_crest'
-                });
-                closeAuthForm();
-                document.getElementById('view-onboarding').classList.remove('hidden');
-                startSlider();
-                showToast('Signed out safely');
-            }
-
-            function navigateTo(view) {
-                if (view === 'onboarding' && !document.getElementById('view-dashboard').classList.contains('hidden')) {
-                    return;
-                }
-                closeAuthForm();
-            }
-
-            // Event delegation so every button, dot, slide, and toggle works reliably
+            // Event delegation & direct bindings
             document.addEventListener('click', function (e) {
                 const actionEl = e.target.closest('[data-action]');
                 if (actionEl) {
                     const action = actionEl.getAttribute('data-action');
-                    if (action === 'navigate-onboarding') navigateTo('onboarding');
+                    if (action === 'navigate-onboarding') closeAuthForm();
                     else if (action === 'open-login') openAuthForm('login');
                     else if (action === 'open-signup') openAuthForm('signup');
                     else if (action === 'cancel-auth') closeAuthForm();
@@ -1725,48 +1041,31 @@
                     else if (action === 'wizard-prev') goSignupStep(-1);
                     else if (action === 'wizard-next') goSignupStep(1);
                     else if (action === 'wizard-submit') handleSignupSubmit(e);
-                    else if (action === 'sign-out') signOut();
                     return;
                 }
 
                 const togglePwBtn = e.target.closest('[data-toggle-password]');
                 if (togglePwBtn) {
                     togglePasswordVisibility(togglePwBtn.getAttribute('data-toggle-password'), togglePwBtn);
-                    return;
-                }
-
-                const dotEl = e.target.closest('#slider-dots .slider-dot');
-                if (dotEl) {
-                    goToSlide(Number(dotEl.getAttribute('data-slide') || 0));
-                    return;
-                }
-
-                const slideCard = e.target.closest('.slide-card');
-                if (slideCard) {
-                    goToSlide(Number(slideCard.getAttribute('data-slide') || 0));
-                    const slideMsg = slideCard.getAttribute('data-toast');
-                    if (slideMsg) showToast(slideMsg);
-                    return;
-                }
-
-                const toastEl = e.target.closest('[data-toast]');
-                if (toastEl) {
-                    showToast(toastEl.getAttribute('data-toast'));
                 }
             });
+
+            const loginBtn = document.querySelector('[data-action="open-login"]');
+            const signupBtn = document.querySelector('[data-action="open-signup"]');
+            const prevBtn = document.getElementById('wizard-prev-btn');
+            const nextBtn = document.getElementById('wizard-next-btn');
+            const submitBtn = document.getElementById('wizard-submit-btn');
+            if (loginBtn) loginBtn.addEventListener('click', function () { openAuthForm('login'); });
+            if (signupBtn) signupBtn.addEventListener('click', function () { openAuthForm('signup'); });
+            if (prevBtn) prevBtn.addEventListener('click', function () { goSignupStep(-1); });
+            if (nextBtn) nextBtn.addEventListener('click', function () { goSignupStep(1); });
+            if (submitBtn) submitBtn.addEventListener('click', handleSignupSubmit);
 
             const authForm = document.getElementById('auth-form');
             if (authForm) authForm.addEventListener('submit', handleAuthSubmit);
 
             const countrySelect = document.getElementById('country-select');
             if (countrySelect) countrySelect.addEventListener('change', syncDialCode);
-
-            const accountTypeSelect = document.getElementById('account-type-select');
-            if (accountTypeSelect) {
-                accountTypeSelect.addEventListener('change', function () {
-                    selectedAccountType = accountTypeSelect.value;
-                });
-            }
 
             const signupPw = document.getElementById('signup-password-input');
             const confirmPw = document.getElementById('confirm-password-input');
@@ -1788,27 +1087,7 @@
                 });
             });
 
-            const sliderEl = document.getElementById('feature-slider');
-            if (sliderEl) {
-                sliderEl.addEventListener('mouseenter', pauseSlider);
-                sliderEl.addEventListener('mouseleave', resumeSlider);
-                sliderEl.addEventListener('touchstart', function (e) {
-                    touchStartX = e.changedTouches[0].screenX;
-                    pauseSlider();
-                }, { passive: true });
-                sliderEl.addEventListener('touchend', function (e) {
-                    const diff = touchStartX - e.changedTouches[0].screenX;
-                    if (Math.abs(diff) > 40) {
-                        goToSlide(diff > 0 ? currentSlide + 1 : currentSlide - 1);
-                    } else {
-                        resumeSlider();
-                    }
-                }, { passive: true });
-            }
-
             syncDialCode();
-            updateSlider();
-            startSlider();
         })();
     </script>
 </body>

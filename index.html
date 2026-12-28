@@ -978,6 +978,7 @@
 
                     <!-- Step 3: Account -->
                     <div class="wizard-pane hidden" data-step="2">
+                        <label for="currency-select" class="sr-only">Currency</label>
                         <select id="currency-select" class="auth-select" aria-label="Currency">
                             <option value="USD" selected>USD — US Dollar ($)</option>
                             <option value="EUR">EUR — Euro (€)</option>
@@ -987,18 +988,20 @@
                             <option value="JPY">JPY — Japanese Yen (¥)</option>
                         </select>
 
-                        <div class="account-type-grid" role="group" aria-label="Account type">
-                            <button type="button" class="type-chip is-selected" data-type="Checking" onclick="selectAccountType('Checking', this)">Checking</button>
-                            <button type="button" class="type-chip" data-type="High-Yield Savings" onclick="selectAccountType('High-Yield Savings', this)">High-Yield Savings</button>
-                            <button type="button" class="type-chip" data-type="Joint Account" onclick="selectAccountType('Joint Account', this)">Joint Account</button>
-                            <button type="button" class="type-chip" data-type="Business Account" onclick="selectAccountType('Business Account', this)">Business Account</button>
-                        </div>
+                        <label for="account-type-select" class="sr-only">Account type</label>
+                        <select id="account-type-select" class="auth-select" aria-label="Account type">
+                            <option value="Checking" selected>Checking</option>
+                            <option value="High-Yield Savings">High-Yield Savings</option>
+                            <option value="Joint Account">Joint Account</option>
+                            <option value="Business Account">Business Account</option>
+                        </select>
 
-                        <div class="pin-row" aria-label="4-digit transaction PIN">
-                            <input class="pin-input" type="password" inputmode="numeric" maxlength="1" aria-label="PIN digit 1" oninput="handlePinInput(0)" onkeydown="handlePinKeydown(0, event)">
-                            <input class="pin-input" type="password" inputmode="numeric" maxlength="1" aria-label="PIN digit 2" oninput="handlePinInput(1)" onkeydown="handlePinKeydown(1, event)">
-                            <input class="pin-input" type="password" inputmode="numeric" maxlength="1" aria-label="PIN digit 3" oninput="handlePinInput(2)" onkeydown="handlePinKeydown(2, event)">
-                            <input class="pin-input" type="password" inputmode="numeric" maxlength="1" aria-label="PIN digit 4" oninput="handlePinInput(3)" onkeydown="handlePinKeydown(3, event)">
+                        <label for="pin-digit-1" style="font-size:0.78rem;font-weight:400;color:var(--crest-muted);padding:0.15rem 0.35rem 0;">Set transaction pin</label>
+                        <div class="pin-row" role="group" aria-label="Set transaction pin">
+                            <input id="pin-digit-1" class="pin-input" type="password" inputmode="numeric" maxlength="1" aria-label="Transaction PIN digit 1" oninput="handlePinInput(0)" onkeydown="handlePinKeydown(0, event)">
+                            <input id="pin-digit-2" class="pin-input" type="password" inputmode="numeric" maxlength="1" aria-label="Transaction PIN digit 2" oninput="handlePinInput(1)" onkeydown="handlePinKeydown(1, event)">
+                            <input id="pin-digit-3" class="pin-input" type="password" inputmode="numeric" maxlength="1" aria-label="Transaction PIN digit 3" oninput="handlePinInput(2)" onkeydown="handlePinKeydown(2, event)">
+                            <input id="pin-digit-4" class="pin-input" type="password" inputmode="numeric" maxlength="1" aria-label="Transaction PIN digit 4" oninput="handlePinInput(3)" onkeydown="handlePinKeydown(3, event)">
                         </div>
                     </div>
 
@@ -1211,16 +1214,20 @@
             let selectedAccountType = 'Checking';
             const currencySymbols = { USD: '$', EUR: '€', GBP: '£', CAD: 'CA$', NGN: '₦', JPY: '¥' };
 
-            function setWizardError(message) {
-                const err = document.getElementById('wizard-error');
-                if (!err) return;
-                if (!message) {
-                    err.textContent = '';
-                    err.classList.add('hidden');
-                } else {
-                    err.textContent = message;
-                    err.classList.remove('hidden');
+            function getSelectedAccountType() {
+                const select = document.getElementById('account-type-select');
+                if (select && select.value) {
+                    selectedAccountType = select.value;
                 }
+                return selectedAccountType;
+            }
+            function selectAccountType(type) {
+                const select = document.getElementById('account-type-select');
+                if (type) {
+                    selectedAccountType = type;
+                    if (select) select.value = type;
+                }
+                return getSelectedAccountType();
             }
 
             function renderSignupStep() {
@@ -1240,12 +1247,12 @@
 
                 const prevBtn = document.getElementById('wizard-prev-btn');
                 const nextBtn = document.getElementById('wizard-next-btn');
-                const submitBtn = document.getElementById('wizard-submit-btn');
-                if (prevBtn) prevBtn.textContent = signupStep === 0 ? 'Cancel' : 'Back';
-                const isLast = signupStep === stepMeta.length - 1;
-                if (nextBtn) nextBtn.classList.toggle('hidden', isLast);
-                if (submitBtn) submitBtn.classList.toggle('hidden', !isLast);
-                setWizardError('');
+            function nextSignupStep() {
+                goSignupStep(1);
+            }
+
+            function prevSignupStep() {
+                goSignupStep(-1);
             }
 
             function validateSignupStep(step) {
@@ -1454,15 +1461,16 @@
                 const username = (((document.getElementById('username-input') || {}).value || '').trim() || 'crest_user').replace(/^@/, '');
                 const email = ((document.getElementById('signup-email-input') || {}).value || '').trim();
                 const currency = (document.getElementById('currency-select') || {}).value || 'USD';
+                const accountType = getSelectedAccountType();
 
                 applyDashboardProfile({
                     email: email,
                     greeting: 'Welcome, ' + first + ' ' + second + ' · Total Balance',
                     currency: currency,
-                    accountType: selectedAccountType,
+                    accountType: accountType,
                     username: username
                 });
-                enterDashboard(email, 'Your ' + selectedAccountType + ' account (' + currency + ') is ready');
+                enterDashboard(email, 'Your ' + accountType + ' account (' + currency + ') is ready');
             }
 
             function handleAuthSubmit(e) {
@@ -1482,9 +1490,8 @@
                 if (form) form.reset();
                 document.querySelectorAll('.pin-input').forEach(function (el) { el.value = ''; });
                 selectedAccountType = 'Checking';
-                document.querySelectorAll('.type-chip').forEach(function (chip) {
-                    chip.classList.toggle('is-selected', chip.getAttribute('data-type') === 'Checking');
-                });
+                const accountTypeSelect = document.getElementById('account-type-select');
+                if (accountTypeSelect) accountTypeSelect.value = 'Checking';
                 syncDialCode();
                 updatePasswordHint();
                 applyDashboardProfile({
@@ -1513,7 +1520,10 @@
             window.setAuthMode = setAuthMode;
             window.toggleAuthMode = toggleAuthMode;
             window.goSignupStep = goSignupStep;
+            window.nextSignupStep = nextSignupStep;
+            window.prevSignupStep = prevSignupStep;
             window.selectAccountType = selectAccountType;
+            window.getSelectedAccountType = getSelectedAccountType;
             window.syncDialCode = syncDialCode;
             window.handlePinInput = handlePinInput;
             window.handlePinKeydown = handlePinKeydown;

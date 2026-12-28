@@ -2,16 +2,17 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
     <title>Crest Banking — Your own Personal Banker</title>
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Google Fonts: Playfair Display (400–500) & Inter (300–500) -->
+    <!-- Google Fonts: Playfair Display (400/500) & Inter (300/400/500) -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&family=Playfair+Display:ital,wght@0,400;0,500;1,400;1,500&display=swap" rel="stylesheet">
 
     <script>
+        // Tailwind theme configuration for Crest Banking's minimal light-blue & white palette
         tailwind.config = {
             theme: {
                 extend: {
@@ -21,14 +22,16 @@
                     },
                     colors: {
                         crest: {
-                            blue: '#0A0A0A',
-                            blueHover: '#262626',
-                            soft: '#F4F4F5',
-                            softHover: '#E4E4E7',
-                            shape: '#F6F6F7',
-                            ink: '#0A0A0A',
-                            muted: '#52525B',
-                            border: '#E4E4E7',
+                            blue: '#3B82F6',
+                            blueHover: '#2563EB',
+                            sky: '#60A5FA',
+                            soft: '#EFF6FF',
+                            softHover: '#DBEAFE',
+                            shape: '#F0F7FF',
+                            shapeAlt: '#E0F0FE',
+                            ink: '#0F172A',
+                            muted: '#64748B',
+                            border: '#E2E8F0',
                         }
                     }
                 }
@@ -37,30 +40,30 @@
     </script>
 
     <style>
-        /* Soft drifting neutral gray rounded squares in the background */
+        /* Soft drifting sky-blue rounded squares in the background */
         @keyframes drift-one {
             0%, 100% { transform: translate(0px, 0px) rotate(16deg); }
-            50% { transform: translate(-16px, 20px) rotate(20deg); }
+            50% { transform: translate(-14px, 18px) rotate(20deg); }
         }
         @keyframes drift-two {
             0%, 100% { transform: translate(0px, 0px) rotate(-14deg); }
-            50% { transform: translate(18px, -16px) rotate(-10deg); }
+            50% { transform: translate(16px, -14px) rotate(-10deg); }
         }
         @keyframes drift-three {
             0%, 100% { transform: translate(0px, 0px) rotate(24deg); }
-            50% { transform: translate(-12px, -18px) rotate(19deg); }
+            50% { transform: translate(-10px, -16px) rotate(19deg); }
         }
         @keyframes drift-four {
             0%, 100% { transform: translate(0px, 0px) rotate(-18deg); }
-            50% { transform: translate(14px, 14px) rotate(-22deg); }
+            50% { transform: translate(12px, 12px) rotate(-22deg); }
         }
 
-        .shape-1 { animation: drift-one 19s ease-in-out infinite; }
-        .shape-2 { animation: drift-two 23s ease-in-out infinite; }
-        .shape-3 { animation: drift-three 21s ease-in-out infinite; }
-        .shape-4 { animation: drift-four 26s ease-in-out infinite; }
+        .shape-1 { animation: drift-one 20s ease-in-out infinite; }
+        .shape-2 { animation: drift-two 24s ease-in-out infinite; }
+        .shape-3 { animation: drift-three 22s ease-in-out infinite; }
+        .shape-4 { animation: drift-four 27s ease-in-out infinite; }
 
-        /* Smooth view transition */
+        /* Smooth fade-up transition between views */
         .view-fade-enter {
             animation: fadeUp 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
         }
@@ -69,56 +72,71 @@
             to { opacity: 1; transform: translateY(0); }
         }
 
+        /* Subtle pill button press feedback */
         .pill-btn {
             transition: transform 0.15s ease, background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
         }
         .pill-btn:active {
-            transform: scale(0.98);
+            transform: scale(0.985);
         }
 
-        /* Interactive slider track transition */
+        /* Smooth horizontal slide track for the feature carousel */
         .slider-track {
             transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
             will-change: transform;
         }
 
+        /* Minimal custom scrollbar */
         ::-webkit-scrollbar { width: 6px; }
         ::-webkit-scrollbar-track { background: transparent; }
-        ::-webkit-scrollbar-thumb { background: #D4D4D8; border-radius: 9999px; }
+        ::-webkit-scrollbar-thumb { background: #CBD5E1; border-radius: 9999px; }
+
+        /* Prevent double-tap-to-zoom and accidental pinch-zoom gestures while allowing normal scrolling */
+        html,
+        body,
+        button,
+        a,
+        input,
+        [role="button"],
+        .pill-btn,
+        #slider-dots .dot {
+            touch-action: manipulation;
+            -webkit-tap-highlight-color: transparent;
+        }
     </style>
 </head>
 <body class="bg-white text-crest-ink font-sans font-normal antialiased overflow-x-hidden min-h-screen flex flex-col relative selection:bg-crest-blue selection:text-white">
 
-    <!-- Background Floating Light Gray Rounded Squares -->
+    <!-- Background Floating Sky-Blue Rounded Squares -->
     <div class="fixed inset-0 overflow-hidden pointer-events-none z-0" aria-hidden="true">
-        <div class="shape-1 absolute -top-10 right-[6%] sm:right-[10%] md:right-[14%] w-40 h-40 sm:w-56 sm:h-56 md:w-72 md:h-72 bg-crest-shape rounded-[2.5rem] sm:rounded-[3.25rem]"></div>
-        <div class="shape-2 absolute top-[34%] -left-16 sm:-left-10 md:left-[6%] w-36 h-36 sm:w-48 sm:h-48 md:w-64 md:h-64 bg-crest-shape rounded-[2.25rem] sm:rounded-[3rem]"></div>
+        <div class="shape-1 absolute -top-12 right-[6%] sm:right-[10%] md:right-[14%] w-40 h-40 sm:w-56 sm:h-56 md:w-72 md:h-72 bg-crest-shape rounded-[2.5rem] sm:rounded-[3.25rem]"></div>
+        <div class="shape-2 absolute top-[34%] -left-16 sm:-left-10 md:left-[6%] w-36 h-36 sm:w-48 sm:h-48 md:w-64 md:h-64 bg-crest-shapeAlt/60 rounded-[2.25rem] sm:rounded-[3rem]"></div>
         <div class="shape-3 absolute bottom-[10%] -right-12 sm:right-[4%] md:right-[12%] w-44 h-44 sm:w-56 sm:h-56 md:w-64 md:h-64 bg-crest-shape rounded-[2.5rem] sm:rounded-[3rem]"></div>
-        <div class="shape-4 hidden lg:block absolute top-[14%] left-[18%] w-32 h-32 bg-crest-shape/70 rounded-[2rem]"></div>
+        <div class="shape-4 hidden lg:block absolute top-[14%] left-[18%] w-32 h-32 bg-crest-shapeAlt/45 rounded-[2rem]"></div>
     </div>
 
     <!-- Top Header Navigation -->
     <header class="relative z-20 w-full max-w-6xl mx-auto px-6 sm:px-10 py-6 sm:py-8 flex items-center justify-between">
-        <!-- Brand Wordmark: italic serif "Crest Banking" -->
+        <!-- Brand Wordmark: refined italic serif "Crest Banking" -->
         <button onclick="navigateTo('onboarding')" class="font-serif italic font-normal text-2xl sm:text-[2.1rem] tracking-tight text-crest-blue leading-none hover:opacity-80 transition-opacity focus:outline-none">
             Crest Banking
         </button>
 
-        <!-- Minimal desktop header navigation -->
+        <!-- Clean desktop header navigation (zero icons/arrows) -->
         <nav id="landing-nav" class="hidden sm:flex items-center gap-8 text-[13px] font-normal text-crest-muted">
-            <button onclick="showToast('Crest Banking Personal Accounts are FDIC-insured up to $250,000.')" class="hover:text-crest-ink transition-colors">Personal</button>
-            <button onclick="showToast('Crest Banking High-Yield Vaults currently earn 4.65% APY.')" class="hover:text-crest-ink transition-colors">Savings</button>
-            <button onclick="showToast('Zero foreign transaction fees worldwide with Crest Banking.')" class="hover:text-crest-ink transition-colors">Cards</button>
-            <button onclick="showToast('256-bit encryption and biometric protection built in.')" class="hover:text-crest-ink transition-colors">Security</button>
+            <button onclick="showToast('Crest Banking Personal Accounts are FDIC-insured up to $250,000.')" class="hover:text-crest-blue transition-colors">Personal</button>
+            <button onclick="showToast('High-Yield Savings Vaults currently earn 4.65% APY.')" class="hover:text-crest-blue transition-colors">Savings</button>
+            <button onclick="showToast('Zero foreign transaction fees worldwide with Crest Banking.')" class="hover:text-crest-blue transition-colors">Cards</button>
+            <button onclick="showToast('256-bit encryption and biometric protection built in.')" class="hover:text-crest-blue transition-colors">Security</button>
         </nav>
 
         <!-- Dashboard header actions (hidden on onboarding) -->
         <div id="dashboard-nav" class="hidden items-center gap-3">
-            <span class="hidden sm:inline-flex items-center gap-2 text-xs font-normal text-crest-ink bg-crest-soft px-3.5 py-2 rounded-full">
+            <span class="hidden sm:inline-flex items-center gap-2 text-xs font-normal text-crest-ink bg-crest-soft px-3.5 py-2 rounded-full border border-crest-border/60">
                 <span class="w-1.5 h-1.5 rounded-full bg-crest-blue"></span>
                 <span id="user-email-display">alex@crestbanking.com</span>
             </span>
-            <button onclick="signOut()" class="pill-btn text-xs sm:text-[13px] font-medium text-crest-ink bg-crest-soft hover:bg-crest-softHover px-4 py-2 rounded-full">
+            <button onclick="signOut()" class="pill-btn text-xs sm:text-[13px] font-medium text-crest-blue bg-crest-soft hover:bg-crest-softHover px-4 py-2 rounded-full">
                 Sign out
             </button>
         </div>
@@ -128,74 +146,75 @@
     <main class="relative z-10 flex-1 flex flex-col w-full px-6">
 
         <!-- ========================================================= -->
-        <!-- VIEW 1: Onboarding Screen with Interactive Icon Slider    -->
+        <!-- VIEW 1: Onboarding Screen with Arrow-Free Icon Slider     -->
         <!-- ========================================================= -->
-        <section id="view-onboarding" class="flex-1 w-full max-w-[400px] mx-auto flex flex-col justify-end items-center text-center pb-10 sm:pb-14 pt-4 view-fade-enter">
+        <section id="view-onboarding" class="flex-1 w-full max-w-[400px] mx-auto flex flex-col justify-end items-center text-center pb-12 sm:pb-16 pt-4 view-fade-enter">
 
-            <!-- Interactive Feature Slider with Icons (Middle of screen, above headline) -->
+            <!-- Minimal Interactive Feature Slider (No Arrows — Swipe, Click & Dots only) -->
             <div id="feature-slider"
-                 class="w-full max-w-[360px] mb-8 sm:mb-10 select-none"
+                 class="w-full max-w-[356px] mb-9 sm:mb-10 select-none"
                  onmouseenter="pauseSlider()"
                  onmouseleave="resumeSlider()"
-                 aria-label="Crest Banking features carousel">
+                 aria-label="Crest Banking features slider">
 
                 <!-- Slider Card Viewport -->
-                <div class="relative overflow-hidden rounded-[2rem] bg-crest-soft/80 border border-crest-border shadow-sm backdrop-blur-sm">
+                <div class="relative overflow-hidden rounded-[2rem] bg-crest-soft/75 border border-crest-border/80 shadow-sm backdrop-blur-sm">
                     <div id="slider-track" class="slider-track flex w-full">
 
                         <!-- Slide 1: Instant Transfers -->
-                        <div class="w-full shrink-0 p-6 sm:p-7 flex flex-col items-center text-center cursor-pointer hover:bg-crest-softHover/40 transition-colors"
-                             onclick="showToast('Instant Transfers: Send and receive money in seconds with $0 fees.')">
-                            <div class="w-14 h-14 rounded-2xl bg-crest-ink text-white flex items-center justify-center mb-4 shadow-md">
-                                <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                        <div class="w-full shrink-0 p-6 sm:p-7 flex flex-col items-center text-center cursor-pointer hover:bg-crest-softHover/35 transition-colors"
+                             onclick="handleSlideClick(0, 'Instant Transfers: Send and receive money in seconds with $0 fees.')">
+                            <div class="w-13 h-13 p-3.5 rounded-2xl bg-crest-blue text-white flex items-center justify-center mb-4 shadow-sm">
+                                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24">
                                     <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/>
                                 </svg>
                             </div>
-                            <h3 class="text-[17px] font-medium tracking-tight text-crest-ink mb-1">Instant Transfers</h3>
+                            <h3 class="text-[16px] font-medium tracking-tight text-crest-ink mb-1">Instant Transfers</h3>
                             <p class="text-[13px] font-light text-crest-muted leading-snug max-w-[230px]">
                                 Move money in seconds with zero fees.
                             </p>
                         </div>
 
                         <!-- Slide 2: High-Yield Savings -->
-                        <div class="w-full shrink-0 p-6 sm:p-7 flex flex-col items-center text-center cursor-pointer hover:bg-crest-softHover/40 transition-colors"
-                             onclick="showToast('High-Yield Savings: Earn 4.65% APY compounded daily, no minimums.')">
-                            <div class="w-14 h-14 rounded-2xl bg-crest-ink text-white flex items-center justify-center mb-4 shadow-md">
-                                <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"/>
+                        <div class="w-full shrink-0 p-6 sm:p-7 flex flex-col items-center text-center cursor-pointer hover:bg-crest-softHover/35 transition-colors"
+                             onclick="handleSlideClick(1, 'High-Yield Savings: Earn 4.65% APY compounded daily, no minimums.')">
+                            <div class="w-13 h-13 p-3.5 rounded-2xl bg-crest-blue text-white flex items-center justify-center mb-4 shadow-sm">
+                                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24">
+                                    <circle cx="12" cy="12" r="9"/>
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 7v10m-2.5-7.5C9.5 8.67 10.62 8 12 8s2.5.67 2.5 1.5S13.38 11 12 11s-2.5.67-2.5 1.5S10.62 14 12 14s2.5-.67 2.5-1.5"/>
                                 </svg>
                             </div>
-                            <h3 class="text-[17px] font-medium tracking-tight text-crest-ink mb-1">High-Yield Savings</h3>
+                            <h3 class="text-[16px] font-medium tracking-tight text-crest-ink mb-1">High-Yield Savings</h3>
                             <p class="text-[13px] font-light text-crest-muted leading-snug max-w-[230px]">
                                 Earn 4.65% APY automatically.
                             </p>
                         </div>
 
                         <!-- Slide 3: Global Debit Card -->
-                        <div class="w-full shrink-0 p-6 sm:p-7 flex flex-col items-center text-center cursor-pointer hover:bg-crest-softHover/40 transition-colors"
-                             onclick="showToast('Global Debit Card: Accepted worldwide with 0% foreign exchange fees.')">
-                            <div class="w-14 h-14 rounded-2xl bg-crest-ink text-white flex items-center justify-center mb-4 shadow-md">
-                                <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                        <div class="w-full shrink-0 p-6 sm:p-7 flex flex-col items-center text-center cursor-pointer hover:bg-crest-softHover/35 transition-colors"
+                             onclick="handleSlideClick(2, 'Global Debit Card: Accepted worldwide with 0% foreign exchange fees.')">
+                            <div class="w-13 h-13 p-3.5 rounded-2xl bg-crest-blue text-white flex items-center justify-center mb-4 shadow-sm">
+                                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24">
                                     <rect x="2" y="5" width="20" height="14" rx="2.5"/>
                                     <path stroke-linecap="round" d="M2 10h20M6 15h4"/>
                                 </svg>
                             </div>
-                            <h3 class="text-[17px] font-medium tracking-tight text-crest-ink mb-1">Global Debit Card</h3>
+                            <h3 class="text-[16px] font-medium tracking-tight text-crest-ink mb-1">Global Debit Card</h3>
                             <p class="text-[13px] font-light text-crest-muted leading-snug max-w-[230px]">
                                 Spend worldwide with 0% FX fees.
                             </p>
                         </div>
 
                         <!-- Slide 4: Biometric Security -->
-                        <div class="w-full shrink-0 p-6 sm:p-7 flex flex-col items-center text-center cursor-pointer hover:bg-crest-softHover/40 transition-colors"
-                             onclick="showToast('Biometric Security: Protected by 256-bit encryption and FDIC insurance.')">
-                            <div class="w-14 h-14 rounded-2xl bg-crest-ink text-white flex items-center justify-center mb-4 shadow-md">
-                                <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                        <div class="w-full shrink-0 p-6 sm:p-7 flex flex-col items-center text-center cursor-pointer hover:bg-crest-softHover/35 transition-colors"
+                             onclick="handleSlideClick(3, 'Biometric Security: Protected by 256-bit encryption and FDIC insurance.')">
+                            <div class="w-13 h-13 p-3.5 rounded-2xl bg-crest-blue text-white flex items-center justify-center mb-4 shadow-sm">
+                                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24">
                                     <path stroke-linecap="round" stroke-linejoin="round" d="M12 3l7 4v5c0 5-3.5 8.5-7 9-3.5-.5-7-4-7-9V7l7-4z"/>
                                     <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4"/>
                                 </svg>
                             </div>
-                            <h3 class="text-[17px] font-medium tracking-tight text-crest-ink mb-1">Biometric Security</h3>
+                            <h3 class="text-[16px] font-medium tracking-tight text-crest-ink mb-1">Biometric Security</h3>
                             <p class="text-[13px] font-light text-crest-muted leading-snug max-w-[230px]">
                                 256-bit encryption &amp; FDIC insured.
                             </p>
@@ -204,78 +223,60 @@
                     </div>
                 </div>
 
-                <!-- Slider Controls: Prev Arrow, Indicator Dots, Next Arrow -->
-                <div class="flex items-center justify-center gap-4 mt-4">
-                    <button type="button" onclick="prevSlide()" aria-label="Previous feature"
-                            class="pill-btn w-9 h-9 rounded-full bg-crest-soft hover:bg-crest-softHover text-crest-ink flex items-center justify-center border border-crest-border">
-                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/>
-                        </svg>
-                    </button>
-
-                    <div id="slider-dots" class="flex items-center gap-2">
-                        <button type="button" onclick="goToSlide(0)" aria-label="Go to slide 1" class="dot h-2 w-6 rounded-full bg-crest-ink transition-all duration-300"></button>
-                        <button type="button" onclick="goToSlide(1)" aria-label="Go to slide 2" class="dot h-2 w-2 rounded-full bg-crest-border hover:bg-crest-muted transition-all duration-300"></button>
-                        <button type="button" onclick="goToSlide(2)" aria-label="Go to slide 3" class="dot h-2 w-2 rounded-full bg-crest-border hover:bg-crest-muted transition-all duration-300"></button>
-                        <button type="button" onclick="goToSlide(3)" aria-label="Go to slide 4" class="dot h-2 w-2 rounded-full bg-crest-border hover:bg-crest-muted transition-all duration-300"></button>
-                    </div>
-
-                    <button type="button" onclick="nextSlide()" aria-label="Next feature"
-                            class="pill-btn w-9 h-9 rounded-full bg-crest-soft hover:bg-crest-softHover text-crest-ink flex items-center justify-center border border-crest-border">
-                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/>
-                        </svg>
-                    </button>
+                <!-- Indicator Dots Only (Zero Arrows) -->
+                <div id="slider-dots" class="flex items-center justify-center gap-2 mt-4">
+                    <button type="button" onclick="goToSlide(0)" aria-label="Go to slide 1" class="dot h-1.5 w-6 rounded-full bg-crest-blue transition-all duration-300"></button>
+                    <button type="button" onclick="goToSlide(1)" aria-label="Go to slide 2" class="dot h-1.5 w-1.5 rounded-full bg-crest-border hover:bg-crest-sky transition-all duration-300"></button>
+                    <button type="button" onclick="goToSlide(2)" aria-label="Go to slide 3" class="dot h-1.5 w-1.5 rounded-full bg-crest-border hover:bg-crest-sky transition-all duration-300"></button>
+                    <button type="button" onclick="goToSlide(3)" aria-label="Go to slide 4" class="dot h-1.5 w-1.5 rounded-full bg-crest-border hover:bg-crest-sky transition-all duration-300"></button>
                 </div>
             </div>
 
-            <!-- Editorial Serif Headline -->
-            <h1 class="font-serif font-normal text-[2.75rem] sm:text-[3.35rem] leading-[1.04] tracking-[-0.02em] text-crest-ink mb-9">
-                Your own<br><span class="italic">Personal</span> Banker
+            <!-- Refined Editorial Serif Headline -->
+            <h1 class="font-serif font-normal text-[2.65rem] sm:text-[3.25rem] leading-[1.06] tracking-[-0.02em] text-crest-ink mb-9">
+                Your own<br><span class="italic text-crest-blue">Personal</span> Banker
             </h1>
 
-            <!-- Primary Auth Choice Buttons (Anchored toward bottom, nothing underneath) -->
-            <div id="auth-buttons" class="w-full max-w-[360px] flex flex-col gap-3">
-                <button onclick="openAuthForm('login')" class="pill-btn w-full h-[54px] bg-crest-blue hover:bg-crest-blueHover text-white rounded-full flex items-center justify-center text-[15px] font-medium tracking-wide shadow-md">
+            <!-- Primary Auth Choice Buttons (Nothing below Sign Up) -->
+            <div id="auth-buttons" class="w-full max-w-[356px] flex flex-col gap-3">
+                <button onclick="openAuthForm('login')" class="pill-btn w-full h-[52px] bg-crest-blue hover:bg-crest-blueHover text-white rounded-full flex items-center justify-center text-[15px] font-medium tracking-wide shadow-sm">
                     Log In
                 </button>
-                <button onclick="openAuthForm('signup')" class="pill-btn w-full h-[54px] bg-crest-soft hover:bg-crest-softHover text-crest-blue rounded-full flex items-center justify-center text-[15px] font-medium tracking-wide border border-crest-border">
+                <button onclick="openAuthForm('signup')" class="pill-btn w-full h-[52px] bg-crest-soft hover:bg-crest-softHover text-crest-blue rounded-full flex items-center justify-center text-[15px] font-medium tracking-wide border border-crest-border/70">
                     Sign Up
                 </button>
             </div>
 
-            <!-- Inline Login / Sign Up Form -->
-            <form id="auth-form" onsubmit="handleAuthSubmit(event)" class="hidden w-full max-w-[360px] flex-col gap-3 text-left view-fade-enter">
+            <!-- Smooth Inline Login / Sign Up Form -->
+            <form id="auth-form" onsubmit="handleAuthSubmit(event)" class="hidden w-full max-w-[356px] flex-col gap-3 text-left view-fade-enter">
 
                 <!-- Full Name (Shown only on Sign Up) -->
                 <div id="name-field-wrap" class="hidden">
                     <label for="name-input" class="sr-only">Full name</label>
                     <input id="name-input" type="text" placeholder="Full name"
-                        class="w-full h-[52px] px-5 bg-crest-soft/80 focus:bg-white border border-crest-border focus:border-crest-ink rounded-full text-[14px] font-normal text-crest-ink placeholder:text-crest-muted placeholder:font-light outline-none transition-all">
+                        class="w-full h-[50px] px-5 bg-crest-soft/75 focus:bg-white border border-crest-border focus:border-crest-blue rounded-full text-[14px] font-normal text-crest-ink placeholder:text-crest-muted placeholder:font-light outline-none transition-all">
                 </div>
 
                 <div>
                     <label for="email-input" class="sr-only">Email address</label>
                     <input id="email-input" type="email" required placeholder="alex@crestbanking.com"
-                        class="w-full h-[52px] px-5 bg-crest-soft/80 focus:bg-white border border-crest-border focus:border-crest-ink rounded-full text-[14px] font-normal text-crest-ink placeholder:text-crest-muted placeholder:font-light outline-none transition-all">
+                        class="w-full h-[50px] px-5 bg-crest-soft/75 focus:bg-white border border-crest-border focus:border-crest-blue rounded-full text-[14px] font-normal text-crest-ink placeholder:text-crest-muted placeholder:font-light outline-none transition-all">
                 </div>
 
                 <div>
                     <label for="password-input" class="sr-only">Password</label>
                     <input id="password-input" type="password" required placeholder="Password"
-                        class="w-full h-[52px] px-5 bg-crest-soft/80 focus:bg-white border border-crest-border focus:border-crest-ink rounded-full text-[14px] font-normal text-crest-ink placeholder:text-crest-muted placeholder:font-light outline-none transition-all">
+                        class="w-full h-[50px] px-5 bg-crest-soft/75 focus:bg-white border border-crest-border focus:border-crest-blue rounded-full text-[14px] font-normal text-crest-ink placeholder:text-crest-muted placeholder:font-light outline-none transition-all">
                 </div>
 
-                <button id="auth-submit-btn" type="submit" class="pill-btn mt-1 w-full h-[54px] bg-crest-blue hover:bg-crest-blueHover text-white rounded-full flex items-center justify-center text-[15px] font-medium shadow-md">
+                <button id="auth-submit-btn" type="submit" class="pill-btn mt-1 w-full h-[52px] bg-crest-blue hover:bg-crest-blueHover text-white rounded-full flex items-center justify-center text-[15px] font-medium shadow-sm">
                     Log In
                 </button>
 
+                <!-- Plain Back link without arrow icon -->
                 <div class="flex items-center justify-between px-2 pt-1 text-[13px] font-normal text-crest-muted">
-                    <button type="button" onclick="closeAuthForm()" class="hover:text-crest-ink transition-colors flex items-center gap-1">
-                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/>
-                        </svg>
-                        <span>Back</span>
+                    <button type="button" onclick="closeAuthForm()" class="hover:text-crest-ink transition-colors">
+                        Back
                     </button>
                     <button id="auth-switch-btn" type="button" onclick="toggleAuthMode()" class="text-crest-blue hover:underline underline-offset-2 font-medium">
                         Create an account
@@ -285,7 +286,7 @@
         </section>
 
         <!-- ========================================================= -->
-        <!-- VIEW 2: Minimalist Black & White Crest Banking Dashboard  -->
+        <!-- VIEW 2: Minimal Light-Blue Crest Banking Dashboard        -->
         <!-- ========================================================= -->
         <section id="view-dashboard" class="hidden w-full max-w-4xl mx-auto py-4 sm:py-8 my-auto view-fade-enter">
 
@@ -294,7 +295,7 @@
                 <div>
                     <p id="welcome-greeting" class="text-[13px] font-light text-crest-muted mb-1">Welcome back to Crest Banking · Total Balance</p>
                     <h2 class="font-serif font-normal text-5xl sm:text-6xl tracking-tight text-crest-ink">
-                        $42,850<span class="text-crest-muted/60">.40</span>
+                        $42,850<span class="text-crest-muted/50">.40</span>
                     </h2>
                     <div class="mt-3 inline-flex items-center gap-2 text-xs font-medium text-crest-blue bg-crest-soft px-3.5 py-1.5 rounded-full">
                         <span>+$1,420.15 this month</span>
@@ -303,22 +304,19 @@
                     </div>
                 </div>
 
-                <!-- Quick Action Pills -->
+                <!-- Quick Action Pills (No arrow icons) -->
                 <div class="flex flex-wrap items-center gap-2.5">
-                    <button onclick="showToast('Send Money flow ready (demo preview)')" class="pill-btn h-11 px-6 bg-crest-blue hover:bg-crest-blueHover text-white rounded-full text-sm font-medium flex items-center gap-2 shadow-sm">
-                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-6-6l6 6-6 6"/>
-                        </svg>
-                        <span>Send</span>
+                    <button onclick="showToast('Send Money flow ready (demo preview)')" class="pill-btn h-11 px-6 bg-crest-blue hover:bg-crest-blueHover text-white rounded-full text-sm font-medium flex items-center justify-center shadow-sm">
+                        Send
                     </button>
-                    <button onclick="showToast('Deposit funds flow ready (demo preview)')" class="pill-btn h-11 px-6 bg-crest-soft hover:bg-crest-softHover text-crest-blue rounded-full text-sm font-medium flex items-center gap-2">
-                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/>
+                    <button onclick="showToast('Deposit funds flow ready (demo preview)')" class="pill-btn h-11 px-6 bg-crest-soft hover:bg-crest-softHover text-crest-blue rounded-full text-sm font-medium flex items-center gap-2 border border-crest-border/60">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 5v14m7-7H5"/>
                         </svg>
                         <span>Deposit</span>
                     </button>
-                    <button onclick="showToast('Virtual Debit Card ready (demo preview)')" class="pill-btn h-11 px-6 bg-crest-soft hover:bg-crest-softHover text-crest-blue rounded-full text-sm font-medium flex items-center gap-2">
-                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                    <button onclick="showToast('Virtual Debit Card ready (demo preview)')" class="pill-btn h-11 px-6 bg-crest-soft hover:bg-crest-softHover text-crest-blue rounded-full text-sm font-medium flex items-center gap-2 border border-crest-border/60">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24">
                             <rect x="2" y="5" width="20" height="14" rx="2.5"/>
                             <path d="M2 10h20"/>
                         </svg>
@@ -327,14 +325,14 @@
                 </div>
             </div>
 
-            <!-- Accounts Grid + Transactions -->
+            <!-- Accounts Grid + Recent Activity -->
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 mt-8">
 
                 <!-- Left Column: Account Summary Cards -->
                 <div class="lg:col-span-5 flex flex-col gap-4">
                     <h3 class="text-xs font-medium uppercase tracking-wider text-crest-muted px-1">Accounts</h3>
 
-                    <div class="p-5 rounded-3xl bg-white border border-crest-border hover:border-crest-ink/40 transition-colors cursor-pointer" onclick="showToast('Crest Banking Checking account ending in 4019')">
+                    <div class="p-5 rounded-3xl bg-white border border-crest-border hover:border-crest-blue/40 transition-colors cursor-pointer" onclick="showToast('Crest Banking Checking account ending in 4019')">
                         <div class="flex items-center justify-between mb-4">
                             <span class="text-sm font-medium text-crest-ink">Checking</span>
                             <span class="text-xs font-normal text-crest-muted font-mono">•• 4019</span>
@@ -343,7 +341,7 @@
                         <p class="text-xs font-light text-crest-muted mt-1">Available balance</p>
                     </div>
 
-                    <div class="p-5 rounded-3xl bg-crest-soft/70 border border-crest-border hover:border-crest-ink/40 transition-colors cursor-pointer" onclick="showToast('Crest Banking Savings Vault earning 4.65% APY')">
+                    <div class="p-5 rounded-3xl bg-crest-soft/80 border border-crest-border/80 hover:border-crest-blue/40 transition-colors cursor-pointer" onclick="showToast('Crest Banking Savings Vault earning 4.65% APY')">
                         <div class="flex items-center justify-between mb-4">
                             <span class="text-sm font-medium text-crest-ink">Savings Vault</span>
                             <span class="text-xs text-crest-blue font-medium">4.65% APY</span>
@@ -361,7 +359,7 @@
                     </div>
 
                     <div class="rounded-3xl bg-white border border-crest-border divide-y divide-crest-border overflow-hidden">
-                        <div class="px-5 py-4 flex items-center justify-between hover:bg-crest-shape/50 transition-colors">
+                        <div class="px-5 py-4 flex items-center justify-between hover:bg-crest-shape/60 transition-colors">
                             <div class="flex items-center gap-3.5">
                                 <div class="w-10 h-10 rounded-full bg-crest-soft flex items-center justify-center text-crest-blue font-serif italic font-normal text-base">B</div>
                                 <div>
@@ -372,11 +370,11 @@
                             <span class="text-sm font-normal text-crest-ink">-$6.75</span>
                         </div>
 
-                        <div class="px-5 py-4 flex items-center justify-between hover:bg-crest-shape/50 transition-colors">
+                        <div class="px-5 py-4 flex items-center justify-between hover:bg-crest-shape/60 transition-colors">
                             <div class="flex items-center gap-3.5">
-                                <div class="w-10 h-10 rounded-full bg-crest-ink text-white flex items-center justify-center">
-                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
-                                        <path stroke-linecap="round" stroke-linejoin="round" d="M19 14l-7 7m0 0l-7-7m7 7V3"/>
+                                <div class="w-10 h-10 rounded-full bg-crest-blue text-white flex items-center justify-center">
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 5v14m7-7H5"/>
                                     </svg>
                                 </div>
                                 <div>
@@ -387,7 +385,7 @@
                             <span class="text-sm font-medium text-crest-blue">+$3,850.00</span>
                         </div>
 
-                        <div class="px-5 py-4 flex items-center justify-between hover:bg-crest-shape/50 transition-colors">
+                        <div class="px-5 py-4 flex items-center justify-between hover:bg-crest-shape/60 transition-colors">
                             <div class="flex items-center gap-3.5">
                                 <div class="w-10 h-10 rounded-full bg-crest-soft flex items-center justify-center text-crest-blue font-serif italic font-normal text-base">W</div>
                                 <div>
@@ -398,7 +396,7 @@
                             <span class="text-sm font-normal text-crest-ink">-$124.30</span>
                         </div>
 
-                        <div class="px-5 py-4 flex items-center justify-between hover:bg-crest-shape/50 transition-colors">
+                        <div class="px-5 py-4 flex items-center justify-between hover:bg-crest-shape/60 transition-colors">
                             <div class="flex items-center gap-3.5">
                                 <div class="w-10 h-10 rounded-full bg-crest-soft flex items-center justify-center text-crest-blue font-serif italic font-normal text-base">A</div>
                                 <div>
@@ -417,7 +415,7 @@
     <!-- Toast Notification -->
     <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 translate-y-3 transition-all duration-300">
         <div class="bg-crest-ink text-white text-xs sm:text-[13px] font-normal px-5 py-3 rounded-full shadow-lg flex items-center gap-2.5 whitespace-nowrap">
-            <span class="w-1.5 h-1.5 rounded-full bg-white"></span>
+            <span class="w-1.5 h-1.5 rounded-full bg-crest-sky"></span>
             <span id="toast-message">Notification</span>
         </div>
     </div>
@@ -427,7 +425,7 @@
         let currentMode = 'login';
 
         // ==========================================
-        // Interactive Feature Slider State & Logic
+        // Arrow-Free Feature Slider Logic
         // ==========================================
         let currentSlide = 0;
         const totalSlides = 4;
@@ -435,6 +433,9 @@
         let touchStartX = 0;
         let touchEndX = 0;
 
+        /**
+         * Updates the slider track position and active indicator dot styling.
+         */
         function updateSlider() {
             const track = document.getElementById('slider-track');
             if (!track) return;
@@ -443,11 +444,11 @@
             const dots = document.querySelectorAll('#slider-dots .dot');
             dots.forEach((dot, idx) => {
                 if (idx === currentSlide) {
-                    dot.classList.remove('w-2', 'bg-crest-border');
-                    dot.classList.add('w-6', 'bg-crest-ink');
+                    dot.classList.remove('w-1.5', 'bg-crest-border');
+                    dot.classList.add('w-6', 'bg-crest-blue');
                 } else {
-                    dot.classList.remove('w-6', 'bg-crest-ink');
-                    dot.classList.add('w-2', 'bg-crest-border');
+                    dot.classList.remove('w-6', 'bg-crest-blue');
+                    dot.classList.add('w-1.5', 'bg-crest-border');
                 }
             });
         }
@@ -464,6 +465,11 @@
 
         function prevSlide() {
             goToSlide(currentSlide - 1);
+        }
+
+        function handleSlideClick(index, message) {
+            showToast(message);
+            goToSlide(index + 1);
         }
 
         function startSlider() {
@@ -487,7 +493,7 @@
             startSlider();
         }
 
-        // Touch / Swipe gesture support for the slider
+        // Touch / Swipe gesture support for mobile
         const sliderEl = document.getElementById('feature-slider');
         if (sliderEl) {
             sliderEl.addEventListener('touchstart', (e) => {
@@ -498,7 +504,7 @@
             sliderEl.addEventListener('touchend', (e) => {
                 touchEndX = e.changedTouches[0].screenX;
                 const diff = touchStartX - touchEndX;
-                if (Math.abs(diff) > 40) {
+                if (Math.abs(diff) > 36) {
                     if (diff > 0) nextSlide();
                     else prevSlide();
                 } else {
@@ -507,11 +513,51 @@
             }, { passive: true });
         }
 
-        // Initialize auto-advancing slider
+        // Start auto-advance on load
         startSlider();
 
         // ==========================================
-        // Toast & Auth Flow
+        // Touch Pinch-Zoom & Double-Tap-Zoom Guards
+        // ==========================================
+        (function initTouchZoomGuards() {
+            let lastTouchEndTime = 0;
+            const DOUBLE_TAP_MAX_DELAY_MS = 300;
+
+            // Block Safari/iOS WebKit pinch gesture events
+            ['gesturestart', 'gesturechange', 'gestureend'].forEach((eventName) => {
+                document.addEventListener(eventName, (event) => {
+                    event.preventDefault();
+                }, { passive: false });
+            });
+
+            // Block multi-touch pinch zoom on touchstart/touchmove without breaking single-finger scroll/swipe
+            document.addEventListener('touchstart', (event) => {
+                if (event.touches && event.touches.length > 1) {
+                    event.preventDefault();
+                }
+            }, { passive: false });
+
+            document.addEventListener('touchmove', (event) => {
+                if (event.touches && event.touches.length > 1) {
+                    event.preventDefault();
+                }
+            }, { passive: false });
+
+            // Block double-tap-to-zoom on rapid consecutive single-finger touchend events
+            document.addEventListener('touchend', (event) => {
+                if (event.touches && event.touches.length > 0) {
+                    return;
+                }
+                const now = Date.now();
+                if (now - lastTouchEndTime <= DOUBLE_TAP_MAX_DELAY_MS) {
+                    event.preventDefault();
+                }
+                lastTouchEndTime = now;
+            }, { passive: false });
+        })();
+
+        // ==========================================
+        // Toast Notification & Auth Flows
         // ==========================================
         function showToast(message) {
             const toast = document.getElementById('toast');
@@ -535,7 +581,7 @@
             if (mode === 'signup') {
                 nameWrap.classList.remove('hidden');
                 nameInput.required = true;
-                submitBtn.textContent = 'Create Crest Banking Account';
+                submitBtn.textContent = 'Create Account';
                 switchBtn.textContent = 'Already have an account? Log In';
             } else {
                 nameWrap.classList.add('hidden');
@@ -569,15 +615,19 @@
 
         function handleAuthSubmit(event) {
             event.preventDefault();
-            const email = document.getElementById('email-input').value.trim() || 'alex@crestbanking.com';
-            const name = document.getElementById('name-input').value.trim();
-            const greeting = name
-                ? `Welcome to Crest Banking, ${name} · Total Balance`
-                : 'Welcome back to Crest Banking · Total Balance';
-            const toastMsg = currentMode === 'signup'
-                ? 'Your Crest Banking account is ready'
-                : 'Signed in to Crest Banking';
-            enterDashboard(email, greeting, toastMsg);
+            try {
+                const email = document.getElementById('email-input').value.trim() || 'alex@crestbanking.com';
+                const name = document.getElementById('name-input').value.trim();
+                const greeting = name
+                    ? `Welcome to Crest Banking, ${name} · Total Balance`
+                    : 'Welcome back to Crest Banking · Total Balance';
+                const toastMsg = currentMode === 'signup'
+                    ? 'Your Crest Banking account is ready'
+                    : 'Signed in to Crest Banking';
+                enterDashboard(email, greeting, toastMsg);
+            } catch (err) {
+                showToast('Unable to sign in right now. Please try again.');
+            }
         }
 
         function enterDashboard(email, greeting, toastMsg) {
@@ -617,7 +667,7 @@
             onboarding.classList.add('view-fade-enter');
 
             startSlider();
-            showToast('You have been signed out of Crest Banking safely');
+            showToast('You have been signed out safely');
         }
 
         function navigateTo(view) {

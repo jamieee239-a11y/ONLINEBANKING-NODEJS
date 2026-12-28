@@ -823,7 +823,7 @@
 
     <!-- Header -->
     <header class="site-header">
-        <button type="button" class="brand-btn" onclick="navigateTo('onboarding')" aria-label="Crest Banking home">
+        <button type="button" class="brand-btn" data-action="navigate-onboarding" aria-label="Crest Banking home">
             <span class="brand-crest-mark" aria-hidden="true">
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
                     <path d="M12 2.75L19.5 6.1V11.8C19.5 16.55 16.32 20.15 12 21.5C7.68 20.15 4.5 16.55 4.5 11.8V6.1L12 2.75Z" fill="currentColor" fill-opacity="0.14" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>
@@ -835,10 +835,10 @@
         </button>
 
         <nav id="landing-nav" class="landing-nav is-visible" aria-label="Primary">
-            <button type="button" onclick="showToast('Crest Banking accounts are FDIC-insured up to $250,000.')">Personal</button>
-            <button type="button" onclick="showToast('High-Yield Vaults earn 4.65% APY compounded daily.')">Savings</button>
-            <button type="button" onclick="showToast('Zero foreign transaction fees worldwide.')">Cards</button>
-            <button type="button" onclick="showToast('256-bit encryption and biometric sign-in included.')">Security</button>
+            <button type="button" data-toast="Crest Banking accounts are FDIC-insured up to $250,000.">Personal</button>
+            <button type="button" data-toast="High-Yield Vaults earn 4.65% APY compounded daily.">Savings</button>
+            <button type="button" data-toast="Zero foreign transaction fees worldwide.">Cards</button>
+            <button type="button" data-toast="256-bit encryption and biometric sign-in included.">Security</button>
         </nav>
 
         <div id="dashboard-nav" class="dashboard-nav">
@@ -846,7 +846,7 @@
                 <span class="email-dot"></span>
                 <span id="user-email-display">alex@crestbanking.com</span>
             </span>
-            <button type="button" class="quick-btn btn-secondary" onclick="signOut()">Sign out</button>
+            <button type="button" class="quick-btn btn-secondary" data-action="sign-out">Sign out</button>
         </div>
     </header>
 
@@ -855,15 +855,234 @@
         <!-- Onboarding View -->
         <section id="view-onboarding" class="onboarding-view" aria-label="Onboarding">
             <!-- Arrow-free icon slider -->
-            <div id="feature-slider" class="slider-wrap" onmouseenter="pauseSlider()" onmouseleave="resumeSlider()">
+            <div id="feature-slider" class="slider-wrap">
                 <div class="slider-viewport">
                     <div id="slider-track" class="slider-track">
-                        <div class="slide-card" onclick="handleSlideClick(0, 'Instant Transfers: Move money in seconds with $0 fees.')">
+                        <div class="slide-card" data-slide="0" data-toast="Instant Transfers: Move money in seconds with $0 fees.">
                             <div class="slide-icon" aria-hidden="true">
                                 <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.35" viewBox="0 0 24 24">
                                     <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/>
                                 </svg>
                             </div>
+                            <h3 class="slide-title">Instant Transfers</h3>
+                            <p class="slide-desc">Move money in seconds with zero fees.</p>
+                        </div>
+
+                        <div class="slide-card" data-slide="1" data-toast="High-Yield Vaults: Earn 4.65% APY with no minimums.">
+                            <div class="slide-icon" aria-hidden="true">
+                                <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.35" viewBox="0 0 24 24">
+                                    <circle cx="12" cy="12" r="9"/>
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 7v10m-2.5-7.5C9.5 8.67 10.62 8 12 8s2.5.67 2.5 1.5S13.38 11 12 11s-2.5.67-2.5 1.5S10.62 14 12 14s2.5-.67 2.5-1.5"/>
+                                </svg>
+                            </div>
+                            <h3 class="slide-title">High-Yield Vaults</h3>
+                            <p class="slide-desc">Earn 4.65% APY automatically.</p>
+                        </div>
+
+                        <div class="slide-card" data-slide="2" data-toast="Global Card: Spend worldwide with 0% foreign exchange fees.">
+                            <div class="slide-icon" aria-hidden="true">
+                                <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.35" viewBox="0 0 24 24">
+                                    <rect x="2" y="5" width="20" height="14" rx="2.5"/>
+                                    <path stroke-linecap="round" d="M2 10h20M6 15h4"/>
+                                </svg>
+                            </div>
+                            <h3 class="slide-title">Global Card</h3>
+                            <p class="slide-desc">Spend worldwide with 0% FX fees.</p>
+                        </div>
+
+                        <div class="slide-card" data-slide="3" data-toast="Biometric Shield: 256-bit encryption & FDIC protection.">
+                            <div class="slide-icon" aria-hidden="true">
+                                <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.35" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 3l7 4v5c0 5-3.5 8.5-7 9-3.5-.5-7-4-7-9V7l7-4z"/>
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4"/>
+                                </svg>
+                            </div>
+                            <h3 class="slide-title">Biometric Shield</h3>
+                            <p class="slide-desc">256-bit encryption &amp; FDIC insured.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="slider-dots" class="slider-dots" role="tablist" aria-label="Feature slides">
+                    <button type="button" class="slider-dot is-active" data-slide="0" aria-label="Slide 1"></button>
+                    <button type="button" class="slider-dot" data-slide="1" aria-label="Slide 2"></button>
+                    <button type="button" class="slider-dot" data-slide="2" aria-label="Slide 3"></button>
+                    <button type="button" class="slider-dot" data-slide="3" aria-label="Slide 4"></button>
+                </div>
+            </div>
+
+            <h1 class="hero-headline">Your own<br>Personal Banker</h1>
+
+            <!-- Bottom-anchored auth buttons (nothing underneath) -->
+            <div id="auth-buttons" class="auth-buttons">
+                <button type="button" class="pill-btn btn-primary" data-action="open-login">Log In</button>
+                <button type="button" class="pill-btn btn-secondary" data-action="open-signup">Sign Up</button>
+            </div>
+
+            <!-- Inline Log In / Sign Up Form -->
+            <form id="auth-form" class="auth-form hidden" novalidate>
+                <!-- Streamlined Log In Pane -->
+                <div id="login-pane" class="wizard-pane">
+                    <div>
+                        <label for="login-email-input" class="sr-only">Email address</label>
+                        <input id="login-email-input" class="auth-input" type="email" placeholder="alex@crestbanking.com">
+                    </div>
+
+                    <div class="password-wrap">
+                        <label for="login-password-input" class="sr-only">Password</label>
+                        <input id="login-password-input" class="auth-input" type="password" placeholder="Password" style="padding-right:4.2rem;">
+                        <button type="button" class="password-toggle" data-toggle-password="login-password-input">Show</button>
+                    </div>
+
+                    <button id="login-submit-btn" type="submit" class="pill-btn btn-primary">Log In</button>
+                </div>
+
+                <!-- 4-Step Sign Up Wizard -->
+                <div id="signup-wizard" class="wizard-pane hidden">
+                    <div class="wizard-header">
+                        <span id="wizard-step-label" class="wizard-step-title">1. Personal</span>
+                        <span id="wizard-step-count">Step 1 of 4</span>
+                    </div>
+                    <div class="wizard-progress" aria-hidden="true">
+                        <div class="wizard-step-bar is-active" data-bar="0"></div>
+                        <div class="wizard-step-bar" data-bar="1"></div>
+                        <div class="wizard-step-bar" data-bar="2"></div>
+                        <div class="wizard-step-bar" data-bar="3"></div>
+                    </div>
+
+                    <!-- Step 1: Personal -->
+                    <div class="wizard-pane" data-step="0">
+                        <input id="first-name-input" class="auth-input" type="text" placeholder="First name">
+                        <input id="second-name-input" class="auth-input" type="text" placeholder="Second name (last name)">
+                        <input id="middle-name-input" class="auth-input" type="text" placeholder="Middle name (optional)">
+                        <input id="username-input" class="auth-input" type="text" placeholder="Username (e.g. alex_crest)">
+                    </div>
+
+                    <!-- Step 2: Contact -->
+                    <div class="wizard-pane hidden" data-step="1">
+                        <input id="signup-email-input" class="auth-input" type="email" placeholder="Email address">
+                        <select id="country-select" class="auth-select" aria-label="Country">
+                            <option value="United States" data-dial="+1" selected>United States (+1)</option>
+                            <option value="United Kingdom" data-dial="+44">United Kingdom (+44)</option>
+                            <option value="Canada" data-dial="+1">Canada (+1)</option>
+                            <option value="Nigeria" data-dial="+234">Nigeria (+234)</option>
+                            <option value="Germany" data-dial="+49">Germany (+49)</option>
+                            <option value="France" data-dial="+33">France (+33)</option>
+                            <option value="Japan" data-dial="+81">Japan (+81)</option>
+                        </select>
+                        <div class="phone-row">
+                            <input id="dial-code-input" class="auth-input" type="text" value="+1" readonly aria-label="Dial code" style="text-align:center;padding:0 0.6rem;">
+                            <input id="phone-input" class="auth-input" type="tel" inputmode="tel" placeholder="Phone number">
+                        </div>
+                    </div>
+
+                    <!-- Step 3: Account -->
+                    <div class="wizard-pane hidden" data-step="2">
+                        <label for="currency-select" class="sr-only">Currency</label>
+                        <select id="currency-select" class="auth-select" aria-label="Currency">
+                            <option value="USD" selected>USD — US Dollar ($)</option>
+                            <option value="EUR">EUR — Euro (€)</option>
+                            <option value="GBP">GBP — British Pound (£)</option>
+                            <option value="CAD">CAD — Canadian Dollar (CA$)</option>
+                            <option value="NGN">NGN — Nigerian Naira (₦)</option>
+                            <option value="JPY">JPY — Japanese Yen (¥)</option>
+                        </select>
+
+                        <label for="account-type-select" class="sr-only">Account type</label>
+                        <select id="account-type-select" class="auth-select" aria-label="Account type">
+                            <option value="Checking" selected>Checking</option>
+                            <option value="High-Yield Savings">High-Yield Savings</option>
+                            <option value="Joint Account">Joint Account</option>
+                            <option value="Business Account">Business Account</option>
+                        </select>
+
+                        <label for="pin-digit-1" style="font-size:0.78rem;font-weight:400;color:var(--crest-muted);padding:0.15rem 0.35rem 0;">Set transaction pin</label>
+                        <div class="pin-row" role="group" aria-label="Set transaction pin">
+                            <input id="pin-digit-1" class="pin-input" type="password" inputmode="numeric" maxlength="1" data-pin-index="0" aria-label="Transaction PIN digit 1">
+                            <input id="pin-digit-2" class="pin-input" type="password" inputmode="numeric" maxlength="1" data-pin-index="1" aria-label="Transaction PIN digit 2">
+                            <input id="pin-digit-3" class="pin-input" type="password" inputmode="numeric" maxlength="1" data-pin-index="2" aria-label="Transaction PIN digit 3">
+                            <input id="pin-digit-4" class="pin-input" type="password" inputmode="numeric" maxlength="1" data-pin-index="3" aria-label="Transaction PIN digit 4">
+                        </div>
+                    </div>
+
+                    <!-- Step 4: Security -->
+                    <div class="wizard-pane hidden" data-step="3">
+                        <div class="password-wrap">
+                            <label for="signup-password-input" class="sr-only">Password</label>
+                            <input id="signup-password-input" class="auth-input" type="password" placeholder="Create password (8+ chars)" style="padding-right:4.2rem;">
+                            <button type="button" class="password-toggle" data-toggle-password="signup-password-input">Show</button>
+                        </div>
+                        <div class="password-wrap">
+                            <label for="confirm-password-input" class="sr-only">Confirm password</label>
+                            <input id="confirm-password-input" class="auth-input" type="password" placeholder="Confirm password" style="padding-right:4.2rem;">
+                            <button type="button" class="password-toggle" data-toggle-password="confirm-password-input">Show</button>
+                        </div>
+                        <p id="password-hint" class="password-hint">Use at least 8 characters with a number.</p>
+                    </div>
+
+                    <div id="wizard-error" class="wizard-error hidden" role="alert"></div>
+
+                    <div class="wizard-actions">
+                        <button id="wizard-prev-btn" type="button" class="pill-btn btn-secondary" data-action="wizard-prev">Back</button>
+                        <button id="wizard-next-btn" type="button" class="pill-btn btn-primary" data-action="wizard-next">Continue</button>
+                        <button id="wizard-submit-btn" type="submit" class="pill-btn btn-primary hidden" data-action="wizard-submit">Create Account</button>
+                    </div>
+                </div>
+
+                <div class="auth-meta">
+                    <button type="button" data-action="cancel-auth">← Cancel</button>
+                    <button id="auth-switch-btn" type="button" class="auth-switch" data-action="toggle-auth-mode">Create an account</button>
+                </div>
+            </form>
+        </section>
+
+        <!-- Dashboard View -->
+        <section id="view-dashboard" class="dashboard-view hidden" aria-label="Dashboard">
+            <div class="dash-header">
+                <div>
+                    <p id="welcome-greeting" style="margin:0;font-size:0.84rem;color:var(--crest-muted);">Welcome back · Total Balance</p>
+                    <p id="dashboard-total-balance" class="balance-amount">$42,850<span class="balance-cents">.40</span></p>
+                    <div class="apy-pill">
+                        <span>+$1,420.15 this month</span>
+                        <span>•</span>
+                        <span>4.65% APY</span>
+                    </div>
+                </div>
+
+                <div class="quick-actions">
+                    <button type="button" class="quick-btn btn-primary" data-toast="Send money modal ready (demo)">Send</button>
+                    <button type="button" class="quick-btn btn-secondary" data-toast="Deposit funds ready (demo)">Deposit</button>
+                    <button type="button" class="quick-btn btn-secondary" data-toast="Virtual card controls ready (demo)">Card</button>
+                </div>
+            </div>
+
+            <div class="dash-grid">
+                <div>
+                    <p class="section-label">Accounts</p>
+                    <div id="primary-account-card" class="account-card" data-toast="Primary account •• 4019">
+                        <div style="display:flex;justify-content:space-between;margin-bottom:0.85rem;">
+                            <span id="primary-account-title" style="font-size:0.92rem;font-weight:500;">Checking</span>
+                            <span id="primary-account-meta" style="font-size:0.78rem;color:var(--crest-muted);font-family:monospace;">USD · •• 4019</span>
+                        </div>
+                        <p id="primary-account-balance" style="font-family:'Playfair Display',Georgia,serif;font-size:1.95rem;margin:0;">$14,250.40</p>
+                        <p id="primary-account-sub" style="font-size:0.78rem;color:var(--crest-muted);margin:0.25rem 0 0;">@alex_crest · Available balance</p>
+                    </div>
+
+                    <div class="account-card is-vault" data-toast="Savings Vault earning 4.65% APY">
+                        <div style="display:flex;justify-content:space-between;margin-bottom:0.85rem;">
+                            <span style="font-size:0.92rem;font-weight:500;">Savings Vault</span>
+                            <span style="font-size:0.78rem;color:var(--crest-forest);">4.65% APY</span>
+                        </div>
+                        <p style="font-family:'Playfair Display',Georgia,serif;font-size:1.95rem;margin:0;">$28,600.00</p>
+                        <p style="font-size:0.78rem;color:var(--crest-muted);margin:0.25rem 0 0;">+$110.42 interest this month</p>
+                    </div>
+                </div>
+
+                <div>
+                    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.75rem;">
+                        <p class="section-label" style="margin:0;">Recent Activity</p>
+                        <button type="button" data-toast="Statement exported (demo)" style="background:none;border:none;color:var(--crest-forest);font-size:0.78rem;cursor:pointer;text-decoration:underline;">Export</button>
+                    </div>
                             <h3 class="slide-title">Instant Transfers</h3>
                             <p class="slide-desc">Move money in seconds with zero fees.</p>
                         </div>
@@ -1197,11 +1416,6 @@
                 startSlider();
             }
 
-            function handleSlideClick(index, message) {
-                goToSlide(index);
-                showToast(message);
-            }
-
             // Auth & 4-step Sign Up wizard state
             let currentMode = 'login';
             let signupStep = 0;
@@ -1214,6 +1428,18 @@
             let selectedAccountType = 'Checking';
             const currencySymbols = { USD: '$', EUR: '€', GBP: '£', CAD: 'CA$', NGN: '₦', JPY: '¥' };
 
+            function setWizardError(message) {
+                const errEl = document.getElementById('wizard-error');
+                if (!errEl) return;
+                if (message) {
+                    errEl.textContent = message;
+                    errEl.classList.remove('hidden');
+                } else {
+                    errEl.textContent = '';
+                    errEl.classList.add('hidden');
+                }
+            }
+
             function getSelectedAccountType() {
                 const select = document.getElementById('account-type-select');
                 if (select && select.value) {
@@ -1221,16 +1447,9 @@
                 }
                 return selectedAccountType;
             }
-            function selectAccountType(type) {
-                const select = document.getElementById('account-type-select');
-                if (type) {
-                    selectedAccountType = type;
-                    if (select) select.value = type;
-                }
-                return getSelectedAccountType();
-            }
 
             function renderSignupStep() {
+                setWizardError('');
                 document.querySelectorAll('#signup-wizard .wizard-pane[data-step]').forEach(function (pane) {
                     const idx = Number(pane.getAttribute('data-step'));
                     pane.classList.toggle('hidden', idx !== signupStep);
@@ -1247,12 +1466,11 @@
 
                 const prevBtn = document.getElementById('wizard-prev-btn');
                 const nextBtn = document.getElementById('wizard-next-btn');
-            function nextSignupStep() {
-                goSignupStep(1);
-            }
-
-            function prevSignupStep() {
-                goSignupStep(-1);
+                const submitBtn = document.getElementById('wizard-submit-btn');
+                if (prevBtn) prevBtn.textContent = signupStep === 0 ? 'Cancel' : 'Back';
+                const isLast = signupStep === stepMeta.length - 1;
+                if (nextBtn) nextBtn.classList.toggle('hidden', isLast);
+                if (submitBtn) submitBtn.classList.toggle('hidden', !isLast);
             }
 
             function validateSignupStep(step) {
@@ -1278,6 +1496,7 @@
                         return false;
                     }
                 }
+                setWizardError('');
                 return true;
             }
 
@@ -1304,29 +1523,6 @@
                 if (!select || !dialInput) return;
                 const opt = select.options[select.selectedIndex];
                 dialInput.value = (opt && opt.getAttribute('data-dial')) || '+1';
-            }
-
-            function selectAccountType(type, btn) {
-                selectedAccountType = type;
-                document.querySelectorAll('.type-chip').forEach(function (chip) {
-                    chip.classList.toggle('is-selected', chip === btn || chip.getAttribute('data-type') === type);
-                });
-            }
-
-            function handlePinInput(index) {
-                const inputs = Array.from(document.querySelectorAll('.pin-input'));
-                if (!inputs[index]) return;
-                inputs[index].value = inputs[index].value.replace(/\D/g, '').slice(0, 1);
-                if (inputs[index].value && index < inputs.length - 1) {
-                    inputs[index + 1].focus();
-                }
-            }
-
-            function handlePinKeydown(index, e) {
-                const inputs = Array.from(document.querySelectorAll('.pin-input'));
-                if (e.key === 'Backspace' && inputs[index] && !inputs[index].value && index > 0) {
-                    inputs[index - 1].focus();
-                }
             }
 
             function togglePasswordVisibility(inputId, btn) {
@@ -1489,6 +1685,8 @@
                 const form = document.getElementById('auth-form');
                 if (form) form.reset();
                 document.querySelectorAll('.pin-input').forEach(function (el) { el.value = ''; });
+                document.querySelectorAll('.password-toggle').forEach(function (btn) { btn.textContent = 'Show'; });
+                document.querySelectorAll('input[type="text"][id$="password-input"]').forEach(function (el) { el.type = 'password'; });
                 selectedAccountType = 'Checking';
                 const accountTypeSelect = document.getElementById('account-type-select');
                 if (accountTypeSelect) accountTypeSelect.value = 'Checking';
@@ -1514,42 +1712,86 @@
                 closeAuthForm();
             }
 
-            // Expose globals on window before inline handlers can fire
-            window.openAuthForm = openAuthForm;
-            window.closeAuthForm = closeAuthForm;
-            window.setAuthMode = setAuthMode;
-            window.toggleAuthMode = toggleAuthMode;
-            window.goSignupStep = goSignupStep;
-            window.nextSignupStep = nextSignupStep;
-            window.prevSignupStep = prevSignupStep;
-            window.selectAccountType = selectAccountType;
-            window.getSelectedAccountType = getSelectedAccountType;
-            window.syncDialCode = syncDialCode;
-            window.handlePinInput = handlePinInput;
-            window.handlePinKeydown = handlePinKeydown;
-            window.togglePasswordVisibility = togglePasswordVisibility;
-            window.updatePasswordHint = updatePasswordHint;
-            window.handleLoginSubmit = handleLoginSubmit;
-            window.handleSignupSubmit = handleSignupSubmit;
-            window.handleAuthSubmit = handleAuthSubmit;
-            window.signOut = signOut;
-            window.navigateTo = navigateTo;
-            window.showToast = showToast;
-            window.goToSlide = goToSlide;
-            window.handleSlideClick = handleSlideClick;
-            window.pauseSlider = pauseSlider;
-            window.resumeSlider = resumeSlider;
+            // Event delegation so every button, dot, slide, and toggle works reliably
+            document.addEventListener('click', function (e) {
+                const actionEl = e.target.closest('[data-action]');
+                if (actionEl) {
+                    const action = actionEl.getAttribute('data-action');
+                    if (action === 'navigate-onboarding') navigateTo('onboarding');
+                    else if (action === 'open-login') openAuthForm('login');
+                    else if (action === 'open-signup') openAuthForm('signup');
+                    else if (action === 'cancel-auth') closeAuthForm();
+                    else if (action === 'toggle-auth-mode') toggleAuthMode();
+                    else if (action === 'wizard-prev') goSignupStep(-1);
+                    else if (action === 'wizard-next') goSignupStep(1);
+                    else if (action === 'wizard-submit') handleSignupSubmit(e);
+                    else if (action === 'sign-out') signOut();
+                    return;
+                }
 
-            // Safe DOM listener bindings for wizard navigation and swipe gestures
-            const prevBtn = document.getElementById('wizard-prev-btn');
-            const nextBtn = document.getElementById('wizard-next-btn');
-            const submitBtn = document.getElementById('wizard-submit-btn');
-            if (prevBtn) prevBtn.addEventListener('click', function () { goSignupStep(-1); });
-            if (nextBtn) nextBtn.addEventListener('click', function () { goSignupStep(1); });
-            if (submitBtn) submitBtn.addEventListener('click', handleSignupSubmit);
+                const togglePwBtn = e.target.closest('[data-toggle-password]');
+                if (togglePwBtn) {
+                    togglePasswordVisibility(togglePwBtn.getAttribute('data-toggle-password'), togglePwBtn);
+                    return;
+                }
+
+                const dotEl = e.target.closest('#slider-dots .slider-dot');
+                if (dotEl) {
+                    goToSlide(Number(dotEl.getAttribute('data-slide') || 0));
+                    return;
+                }
+
+                const slideCard = e.target.closest('.slide-card');
+                if (slideCard) {
+                    goToSlide(Number(slideCard.getAttribute('data-slide') || 0));
+                    const slideMsg = slideCard.getAttribute('data-toast');
+                    if (slideMsg) showToast(slideMsg);
+                    return;
+                }
+
+                const toastEl = e.target.closest('[data-toast]');
+                if (toastEl) {
+                    showToast(toastEl.getAttribute('data-toast'));
+                }
+            });
+
+            const authForm = document.getElementById('auth-form');
+            if (authForm) authForm.addEventListener('submit', handleAuthSubmit);
+
+            const countrySelect = document.getElementById('country-select');
+            if (countrySelect) countrySelect.addEventListener('change', syncDialCode);
+
+            const accountTypeSelect = document.getElementById('account-type-select');
+            if (accountTypeSelect) {
+                accountTypeSelect.addEventListener('change', function () {
+                    selectedAccountType = accountTypeSelect.value;
+                });
+            }
+
+            const signupPw = document.getElementById('signup-password-input');
+            const confirmPw = document.getElementById('confirm-password-input');
+            if (signupPw) signupPw.addEventListener('input', updatePasswordHint);
+            if (confirmPw) confirmPw.addEventListener('input', updatePasswordHint);
+
+            const pinInputs = Array.from(document.querySelectorAll('.pin-input'));
+            pinInputs.forEach(function (input, index) {
+                input.addEventListener('input', function () {
+                    input.value = input.value.replace(/\D/g, '').slice(0, 1);
+                    if (input.value && index < pinInputs.length - 1) {
+                        pinInputs[index + 1].focus();
+                    }
+                });
+                input.addEventListener('keydown', function (event) {
+                    if (event.key === 'Backspace' && !input.value && index > 0) {
+                        pinInputs[index - 1].focus();
+                    }
+                });
+            });
 
             const sliderEl = document.getElementById('feature-slider');
             if (sliderEl) {
+                sliderEl.addEventListener('mouseenter', pauseSlider);
+                sliderEl.addEventListener('mouseleave', resumeSlider);
                 sliderEl.addEventListener('touchstart', function (e) {
                     touchStartX = e.changedTouches[0].screenX;
                     pauseSlider();

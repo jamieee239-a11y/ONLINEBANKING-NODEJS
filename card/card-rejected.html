@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Application Rejected — Mobile Banking UI</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400&display=swap" rel="stylesheet" />
+  <style>
+    html, body {
+      font-family: 'Inter', sans-serif;
+      touch-action: manipulation;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    @keyframes fadeSlideUp {
+      from {
+        opacity: 0;
+        transform: translateY(12px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes alertPop {
+      0% { transform: scale(0.75); opacity: 0; }
+      70% { transform: scale(1.06); opacity: 1; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+
+    .animate-fade-up {
+      opacity: 0;
+      animation: fadeSlideUp 0.5s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .animate-alert-pop {
+      animation: alertPop 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    .surface-card {
+      background: #f5f6f8;
+      border: 1px solid rgba(15, 23, 42, 0.04);
+    }
+
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Bottom Glass Nav */
+    .bottom-nav-glass {
+      position: relative;
+      background: linear-gradient(
+        130deg,
+        rgba(255, 255, 255, 0.72) 0%,
+        rgba(238, 243, 255, 0.56) 50%,
+        rgba(255, 255, 255, 0.7) 100%
+      );
+      backdrop-filter: blur(28px) saturate(195%) contrast(106%);
+      -webkit-backdrop-filter: blur(28px) saturate(195%) contrast(106%);
+      border: 1.5px solid rgba(255, 255, 255, 0.9);
+      box-shadow:
+        0 16px 40px rgba(11, 17, 49, 0.14),
+        0 4px 12px rgba(15, 23, 42, 0.06),
+        inset 0 1.5px 0 rgba(255, 255, 255, 0.96),
+        inset 0 -1.5px 0 rgba(214, 224, 255, 0.65);
+    }
+
+    .bottom-nav-glass::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      pointer-events: none;
+      background:
+        radial-gradient(110% 100% at 14% 0%, rgba(255, 255, 255, 0.85) 0%, rgba(255, 255, 255, 0) 62%),
+        radial-gradient(90% 120% at 88% 100%, rgba(165, 180, 217, 0.25) 0%, rgba(255, 255, 255, 0) 70%);
+    }
+  </style>
+</head>
+<body class="bg-slate-200 min-h-screen flex items-center justify-center p-0 sm:p-6">
+
+  <!-- Mobile Frame -->
+  <div class="relative w-full max-w-[400px] bg-white sm:rounded-[32px] overflow-hidden shadow-2xl flex flex-col h-screen sm:h-[844px]">
+
+    <!-- Scrollable Content -->
+    <div class="flex-1 overflow-y-auto no-scrollbar px-5 pt-7 pb-32 space-y-5">
+
+      <!-- Top Bar -->
+      <div class="flex items-center justify-between animate-fade-up">
+        <div>
+          <h1 class="text-[20px] font-normal tracking-tight text-[#111318]">Card Application</h1>
+          <p class="text-[12px] font-light text-slate-500 mt-0.5">Request status</p>
+        </div>
+        <span class="text-[11px] font-light px-2.5 py-1 rounded-full bg-rose-50 text-rose-600">Rejected</span>
+      </div>
+
+      <!-- Status Hero Card -->
+      <section class="surface-card rounded-[28px] p-6 text-center space-y-3.5 animate-fade-up" style="animation-delay: 0.06s;">
+        <div class="w-14 h-14 rounded-full bg-rose-50 text-rose-600 mx-auto flex items-center justify-center animate-alert-pop">
+          <svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M18 6L6 18"/>
+            <path d="M6 6l12 12"/>
+          </svg>
+        </div>
+
+        <div class="space-y-1">
+          <h2 class="text-[18px] font-normal text-[#111318]">Application Rejected</h2>
+          <p class="text-[13px] font-light text-slate-500 leading-relaxed">
+            Your card request could not be approved at this time.
+          </p>
+        </div>
+      </section>
+
+      <!-- Request Summary -->
+      <section class="surface-card rounded-[24px] p-4 space-y-3 animate-fade-up" style="animation-delay: 0.12s;">
+        <div class="flex items-center justify-between">
+          <h3 class="text-[14px] font-normal text-[#111318]">Request Details</h3>
+          <span id="ref-code" class="text-[11px] font-light text-slate-500 tabular-nums">REQ-884219</span>
+        </div>
+
+        <div class="divide-y divide-slate-200/70 text-[13px]">
+          <div class="py-2.5 flex items-center justify-between">
+            <span class="font-light text-slate-500">Status</span>
+            <span class="font-normal text-rose-600">Rejected</span>
+          </div>
+          <div class="py-2.5 flex items-center justify-between">
+            <span class="font-light text-slate-500">Card Type</span>
+            <span class="font-normal text-[#111318]">Virtual Debit</span>
+          </div>
+          <div class="py-2.5 flex items-center justify-between">
+            <span class="font-light text-slate-500">Applicant</span>
+            <span class="font-normal text-[#111318]">Igbinedion Fortune</span>
+          </div>
+          <div class="py-2.5 flex items-center justify-between">
+            <span class="font-light text-slate-500">Reason</span>
+            <span class="font-normal text-[#111318] text-right">Eligibility criteria</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Actions -->
+      <section class="space-y-2.5 animate-fade-up" style="animation-delay: 0.18s;">
+        <a href="card-application.html" class="w-full h-12 rounded-2xl bg-[#0d0f14] hover:bg-[#1e222d] active:scale-[0.99] text-white text-[13.5px] font-light flex items-center justify-center transition">
+          Submit New Application
+        </a>
+        <a href="index.html" class="w-full h-11 rounded-2xl surface-card hover:bg-[#eceef2] active:scale-[0.99] text-[#111318] text-[13px] font-light flex items-center justify-center transition">
+          Back to Overview
+        </a>
+      </section>
+
+    </div>
+
+    <!-- Bottom Navigation Bar -->
+    <nav id="bottom-nav" class="bottom-nav-glass fixed sm:absolute bottom-5 left-3 right-3 max-w-[376px] sm:max-w-none mx-auto sm:mx-0 rounded-[28px] px-2 py-2 flex items-center justify-around z-20">
+      <a href="index.html" class="nav-btn relative z-10 flex flex-col items-center gap-1 px-2.5 py-1.5 rounded-2xl text-[#374151] hover:text-[#2b7de9] transition-colors">
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="3" width="7" height="7" rx="1.5"/>
+          <rect x="14" y="3" width="7" height="7" rx="1.5"/>
+          <rect x="3" y="14" width="7" height="7" rx="1.5"/>
+          <rect x="14" y="14" width="7" height="7" rx="1.5"/>
+        </svg>
+        <span class="text-[11px] font-light leading-none">Overview</span>
+      </a>
+
+      <button onclick="showToast('Transfer')" class="nav-btn relative z-10 flex flex-col items-center gap-1 px-2.5 py-1.5 rounded-2xl text-[#374151] hover:text-[#2b7de9] transition-colors cursor-pointer">
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M22 2L11 13"/>
+          <path d="M22 2L15 22l-4-9-9-4 20-7z"/>
+        </svg>
+        <span class="text-[11px] font-light leading-none">Transfer</span>
+      </button>
+
+      <a href="available-cards.html" class="nav-btn relative z-10 flex flex-col items-center gap-1 px-3.5 py-1.5 rounded-2xl bg-[#e9edf5] text-[#2b7de9] transition-colors">
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="5" width="18" height="14" rx="3"/>
+          <path d="M3 10h18"/>
+          <path d="M7 15h2"/>
+        </svg>
+        <span class="text-[11px] font-normal leading-none">Cards</span>
+      </a>
+
+      <button onclick="showToast('Activity')" class="nav-btn relative z-10 flex flex-col items-center gap-1 px-2.5 py-1.5 rounded-2xl text-[#374151] hover:text-[#2b7de9] transition-colors cursor-pointer">
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M7 8h11"/>
+          <path d="M15 5l3 3-3 3"/>
+          <path d="M17 16H6"/>
+          <path d="M9 13l-3 3 3 3"/>
+        </svg>
+        <span class="text-[11px] font-light leading-none">Activity</span>
+      </button>
+
+      <button onclick="showToast('Services')" class="nav-btn relative z-10 flex flex-col items-center gap-1 px-2.5 py-1.5 rounded-2xl text-[#374151] hover:text-[#2b7de9] transition-colors cursor-pointer">
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="3" width="18" height="18" rx="3"/>
+          <path d="M12 3v18"/>
+          <path d="M3 12h18"/>
+        </svg>
+        <span class="text-[11px] font-light leading-none">Services</span>
+      </button>
+    </nav>
+
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="fixed bottom-28 left-1/2 -translate-x-1/2 bg-[#111318] text-white text-[12.5px] font-light px-4 py-2 rounded-full shadow-lg opacity-0 pointer-events-none transition-all duration-300 translate-y-2 z-50"></div>
+
+  <script>
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      toast.textContent = message;
+      toast.classList.remove('opacity-0', 'translate-y-2');
+      toast.classList.add('opacity-100', 'translate-y-0');
+      setTimeout(() => {
+        toast.classList.add('opacity-0', 'translate-y-2');
+        toast.classList.remove('opacity-100', 'translate-y-0');
+      }, 1800);
+    }
+  </script>
+</body>
+</html>

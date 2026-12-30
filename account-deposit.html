@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Account Deposit</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+    }
+
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .animate-fade-up {
+      opacity: 0;
+      animation: fadeSlideUp 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .bottom-nav-glass {
+      position: relative;
+      background: linear-gradient(
+        130deg,
+        rgba(255, 255, 255, 0.78) 0%,
+        rgba(241, 245, 255, 0.66) 50%,
+        rgba(255, 255, 255, 0.76) 100%
+      );
+      backdrop-filter: blur(26px) saturate(190%);
+      -webkit-backdrop-filter: blur(26px) saturate(190%);
+      border: 1.25px solid rgba(255, 255, 255, 0.92);
+      box-shadow:
+        0 14px 32px rgba(15, 23, 42, 0.14),
+        0 2px 8px rgba(15, 23, 42, 0.06),
+        inset 0 1px 0 rgba(255, 255, 255, 0.95);
+    }
+
+    .balance-card-dark {
+      background: radial-gradient(120% 140% at 92% 18%, rgba(255, 255, 255, 0.14) 0%, rgba(255, 255, 255, 0.02) 48%, rgba(7, 8, 12, 1) 100%), #090a0f;
+    }
+
+    .gateway-card {
+      transition: border-color 0.2s ease, background-color 0.2s ease, transform 0.15s ease;
+    }
+    .gateway-card:active {
+      transform: scale(0.99);
+    }
+  </style>
+</head>
+<body class="bg-slate-200 min-h-screen flex items-center justify-center p-0 sm:p-6">
+
+  <!-- Mobile Frame -->
+  <div class="relative w-full max-w-[400px] bg-[#f4f5f7] sm:rounded-[34px] overflow-hidden shadow-2xl flex flex-col h-screen sm:h-[844px]">
+
+    <!-- Top Header -->
+    <header class="shrink-0 bg-white/95 backdrop-blur-md px-4 pt-4 pb-3 flex items-center justify-between border-b border-slate-200/70 z-20">
+      <a href="index.html" aria-label="Back" class="w-10 h-10 rounded-full bg-[#f3f4f6] hover:bg-[#e8eaee] text-slate-800 flex items-center justify-center transition">
+        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M15 18l-6-6 6-6"/>
+        </svg>
+      </a>
+
+      <h1 class="text-[16px] font-normal text-[#111318] tracking-[-0.01em]">Account Deposit</h1>
+
+      <div class="flex items-center gap-2">
+        <button type="button" aria-label="Notifications" class="w-10 h-10 rounded-full bg-[#f3f4f6] hover:bg-[#e8eaee] text-slate-700 flex items-center justify-center transition cursor-pointer">
+          <svg class="w-[18px] h-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/>
+            <path d="M13.73 21a2 2 0 0 1-3.46 0"/>
+          </svg>
+        </button>
+        <div class="w-10 h-10 rounded-full bg-gradient-to-br from-[#2d1b4e] via-[#8b2f6b] to-[#f29f67] p-[1.5px] shrink-0">
+          <div class="w-full h-full rounded-full bg-[#1a1625] text-white flex items-center justify-center text-[12px] font-light">
+            IF
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Scrollable Content -->
+    <main id="scroll-container" class="flex-1 overflow-y-auto no-scrollbar px-4 pt-4 pb-32 space-y-4">
+
+      <!-- Deposit Amount Card -->
+      <section class="bg-white rounded-[24px] p-5 border border-slate-200/70 shadow-[0_2px_12px_rgba(15,23,42,0.03)] animate-fade-up" style="animation-delay: 0.04s;">
+        <div class="flex items-start justify-between gap-3 mb-5">
+          <div>
+            <h2 class="text-[16px] font-normal text-[#111318]">Deposit Amount</h2>
+            <p class="text-[12.5px] font-light text-slate-500 mt-0.5 leading-snug">Enter the amount you want to credit to your account</p>
+          </div>
+          <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#f3f4f6] text-slate-600 text-[11.5px] font-light shrink-0">
+            <svg class="w-3.5 h-3.5 text-slate-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+              <rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+            </svg>
+            Encrypted
+          </span>
+        </div>
+
+        <div class="flex items-baseline justify-between gap-3 pb-4 border-b border-slate-100">
+          <div class="flex items-baseline gap-2 flex-1 min-w-0">
+            <span class="text-[32px] font-light text-slate-400 select-none">€</span>
+            <input
+              id="deposit-amount"
+              type="text"
+              inputmode="decimal"
+              value="0.00"
+              aria-label="Deposit amount in euros"
+              class="w-full bg-transparent text-[36px] font-light text-[#111318] tracking-tight tabular-nums focus:outline-none"
+            />
+          </div>
+          <span class="text-[13px] font-light text-slate-500 shrink-0">USD</span>
+        </div>
+
+        <!-- Quick Amount Chips -->
+        <div class="grid grid-cols-4 gap-2 mt-4">
+          <button type="button" onclick="setQuickAmount(100)" class="py-2 rounded-full bg-[#f4f5f7] hover:bg-[#e9ecf0] text-[12.5px] font-normal text-slate-700 tabular-nums transition cursor-pointer">+€100</button>
+          <button type="button" onclick="setQuickAmount(250)" class="py-2 rounded-full bg-[#f4f5f7] hover:bg-[#e9ecf0] text-[12.5px] font-normal text-slate-700 tabular-nums transition cursor-pointer">+€250</button>
+          <button type="button" onclick="setQuickAmount(500)" class="py-2 rounded-full bg-[#f4f5f7] hover:bg-[#e9ecf0] text-[12.5px] font-normal text-slate-700 tabular-nums transition cursor-pointer">+€500</button>
+          <button type="button" onclick="setQuickAmount(1000)" class="py-2 rounded-full bg-[#f4f5f7] hover:bg-[#e9ecf0] text-[12.5px] font-normal text-slate-700 tabular-nums transition cursor-pointer">+€1,000</button>
+        </div>
+      </section>
+
+      <!-- Select Payment Gateway -->
+      <section class="bg-white rounded-[24px] p-5 border border-slate-200/70 shadow-[0_2px_12px_rgba(15,23,42,0.03)] animate-fade-up" style="animation-delay: 0.1s;">
+        <h2 class="text-[16px] font-normal text-[#111318]">Select Payment Gateway</h2>
+        <p class="text-[12.5px] font-light text-slate-500 mt-0.5 mb-4">Choose a verified funding method to continue to payment instructions</p>
+
+        <div id="gateway-list" class="space-y-2.5">
+          <!-- USDT -->
+          <button type="button" data-gateway="usdt" onclick="selectGateway('usdt')" class="gateway-card w-full rounded-[20px] p-3.5 flex items-center justify-between text-left border border-slate-900 bg-white cursor-pointer">
+            <div class="flex items-center gap-3.5 min-w-0">
+              <div class="w-12 h-12 rounded-2xl bg-[#0b0c10] text-white flex items-center justify-center shrink-0">
+                <span class="text-[11px] font-medium tracking-tight">USDT</span>
+              </div>
+              <div class="min-w-0">
+                <div class="text-[14.5px] font-normal text-[#111318]">USDT</div>
+                <div class="text-[12px] font-light text-slate-500 tabular-nums truncate">Min €0 • Max €1,000,000,000</div>
+              </div>
+            </div>
+            <span class="gateway-radio w-5 h-5 rounded-full bg-[#111318] text-white flex items-center justify-center shrink-0">
+              <svg class="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>
+            </span>
+          </button>
+
+          <!-- Litecoin -->
+          <button type="button" data-gateway="ltc" onclick="selectGateway('ltc')" class="gateway-card w-full rounded-[20px] p-3.5 flex items-center justify-between text-left border border-slate-200/80 hover:border-slate-300 bg-white cursor-pointer">
+            <div class="flex items-center gap-3.5 min-w-0">
+              <div class="w-12 h-12 rounded-2xl bg-[#f4f5f7] text-slate-800 flex items-center justify-center shrink-0">
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="5" width="20" height="14" rx="2.5"/><path d="M2 10h20"/></svg>
+              </div>
+              <div class="min-w-0">
+                <div class="text-[14.5px] font-normal text-[#111318]">Litecoin</div>
+                <div class="text-[12px] font-light text-slate-500 tabular-nums truncate">Min €100 • Max €10,000</div>
+              </div>
+            </div>
+            <span class="gateway-radio w-5 h-5 rounded-full border border-slate-300 shrink-0"></span>
+          </button>
+
+          <!-- Ethereum -->
+          <button type="button" data-gateway="eth" onclick="selectGateway('eth')" class="gateway-card w-full rounded-[20px] p-3.5 flex items-center justify-between text-left border border-slate-200/80 hover:border-slate-300 bg-white cursor-pointer">
+            <div class="flex items-center gap-3.5 min-w-0">
+              <div class="w-12 h-12 rounded-2xl bg-[#f4f5f7] text-slate-800 flex items-center justify-center shrink-0">
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 3l6 9-6 3-6-3 6-9z"/><path d="M12 15l6-3-6 9-6-9 6 3z"/></svg>
+              </div>
+              <div class="min-w-0">
+                <div class="text-[14.5px] font-normal text-[#111318]">Ethereum</div>
+                <div class="text-[12px] font-light text-slate-500 tabular-nums truncate">Min €10 • Max €2,100</div>
+              </div>
+            </div>
+            <span class="gateway-radio w-5 h-5 rounded-full border border-slate-300 shrink-0"></span>
+          </button>
+
+          <!-- Bitcoin -->
+          <button type="button" data-gateway="btc" onclick="selectGateway('btc')" class="gateway-card w-full rounded-[20px] p-3.5 flex items-center justify-between text-left border border-slate-200/80 hover:border-slate-300 bg-white cursor-pointer">
+            <div class="flex items-center gap-3.5 min-w-0">
+              <div class="w-12 h-12 rounded-2xl bg-[#f4f5f7] text-slate-800 flex items-center justify-center shrink-0">
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="9"/><path d="M9.5 8h4a2 2 0 0 1 0 4h-4zm0 4h4.5a2 2 0 0 1 0 4H9.5z"/></svg>
+              </div>
+              <div class="min-w-0">
+                <div class="text-[14.5px] font-normal text-[#111318]">Bitcoin</div>
+                <div class="text-[12px] font-light text-slate-500 tabular-nums truncate">Min €50 • Max €10,003,445,566</div>
+              </div>
+            </div>
+            <span class="gateway-radio w-5 h-5 rounded-full border border-slate-300 shrink-0"></span>
+          </button>
+        </div>
+
+        <!-- Encryption Notice -->
+        <div class="mt-4 rounded-[18px] bg-[#edf8f2] border border-[#cdebd9] p-3.5 flex items-start gap-3">
+          <div class="w-6 h-6 rounded-full bg-[#d2f2e0] text-[#177e48] flex items-center justify-center shrink-0 mt-0.5">
+            <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          </div>
+          <p class="text-[12px] font-light text-[#1c5c3b] leading-relaxed">
+            <span class="font-normal">256-Bit Encrypted Funding:</span> Deposits are processed through verified payment rails and reflected in your transaction ledger automatically upon confirmation.
+          </p>
+        </div>
+
+        <!-- Proceed CTA -->
+        <button type="button" class="mt-4 w-full h-13 py-3.5 rounded-[18px] bg-[#0b0c10] hover:bg-[#191c24] text-white text-[14.5px] font-normal flex items-center justify-center gap-2 transition cursor-pointer">
+          <span>Proceed to Payment</span>
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M9 18l6-6-6-6"/></svg>
+        </button>
+      </section>
+
+      <!-- Available Checking Balance Dark Card -->
+      <section class="balance-card-dark rounded-[26px] p-5 text-white animate-fade-up" style="animation-delay: 0.16s;">
+        <div class="flex items-center justify-between mb-2">
+          <span class="text-[13px] font-light text-white/75">Available Checking Balance</span>
+          <span class="px-2.5 py-1 rounded-full bg-white/10 text-[11px] font-light text-white/80 tracking-widest">••••</span>
+        </div>
+
+        <div class="text-[34px] font-light tracking-tight tabular-nums leading-tight mb-5">€0.00</div>
+
+        <div class="grid grid-cols-2 gap-4 pt-3.5 border-t border-white/10">
+          <div>
+            <div class="text-[11.5px] font-light text-white/60">Total Deposited</div>
+            <div class="text-[15px] font-normal tabular-nums mt-0.5">€0.00</div>
+          </div>
+          <div>
+            <div class="text-[11.5px] font-light text-white/60">Savings Balance</div>
+            <div class="text-[15px] font-normal tabular-nums mt-0.5">€0.00</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Mobile Check Deposit -->
+      <button type="button" class="w-full bg-white hover:bg-slate-50 rounded-[22px] p-4 border border-slate-200/70 flex items-center justify-between gap-3 text-left transition cursor-pointer animate-fade-up" style="animation-delay: 0.2s;">
+        <div class="flex items-center gap-3.5 min-w-0">
+          <div class="w-11 h-11 rounded-2xl bg-[#f4f5f7] text-slate-700 flex items-center justify-center shrink-0">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 7V5a2 2 0 0 1 2-2h2M16 3h2a2 2 0 0 1 2 2v2M20 17v2a2 2 0 0 1-2 2h-2M8 21H6a2 2 0 0 1-2-2v-2"/><rect x="7" y="9" width="10" height="6" rx="1"/></svg>
+          </div>
+          <div class="min-w-0">
+            <div class="text-[14.5px] font-normal text-[#111318]">Mobile Check Deposit</div>
+            <div class="text-[12px] font-light text-slate-500 truncate">Upload front & back check photos for clea...</div>
+          </div>
+        </div>
+        <svg class="w-4 h-4 text-slate-400 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M9 18l6-6-6-6"/></svg>
+      </button>
+
+      <!-- Recent Deposits -->
+      <section class="bg-white rounded-[24px] p-5 border border-slate-200/70 animate-fade-up" style="animation-delay: 0.24s;">
+        <div class="flex items-center justify-between mb-5">
+          <h2 class="text-[15.5px] font-normal text-[#111318]">Recent Deposits</h2>
+          <button type="button" class="text-[12.5px] font-light text-slate-500 hover:text-slate-800 transition cursor-pointer">See all</button>
+        </div>
+        <div class="py-6 text-center text-[13px] font-light text-slate-400">
+          No deposits recorded yet.
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Floating Bottom Stack (Glass Nav + Safari Bar) -->
+    <div class="absolute bottom-0 left-0 right-0 z-30 pointer-events-none px-3 pb-2.5 flex flex-col gap-2.5">
+      <!-- Bottom Navigation Bar -->
+      <nav aria-label="Primary" class="pointer-events-auto bottom-nav-glass w-full rounded-[26px] px-2 py-2.5 flex items-center justify-around">
+        <a href="index.html" class="flex flex-col items-center gap-1 px-2 py-1 text-slate-600 hover:text-[#2b7de9] transition">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+          <span class="text-[11px] font-light leading-none">Overview</span>
+        </a>
+
+        <a href="transfer.html" class="flex flex-col items-center gap-1 px-2 py-1 text-slate-600 hover:text-[#2b7de9] transition">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M22 2L11 13"/><path d="M22 2L15 22l-4-9-9-4 20-7z"/></svg>
+          <span class="text-[11px] font-light leading-none">Transfer</span>
+        </a>
+
+        <a href="cards.html" class="flex flex-col items-center gap-1 px-2 py-1 text-slate-600 hover:text-[#2b7de9] transition">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="2" y="5" width="20" height="14" rx="2.5"/><path d="M2 10h20"/></svg>
+          <span class="text-[11px] font-light leading-none">Cards</span>
+        </a>
+
+        <a href="activity.html" class="flex flex-col items-center gap-1 px-2 py-1 text-slate-600 hover:text-[#2b7de9] transition">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M7 8h11"/><path d="M15 5l3 3-3 3"/><path d="M17 16H6"/><path d="M9 13l-3 3 3 3"/></svg>
+          <span class="text-[11px] font-light leading-none">Activity</span>
+        </a>
+
+        <button type="button" class="flex flex-col items-center gap-1 px-2 py-1 text-[#2b7de9] cursor-pointer">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M12 3v18"/><path d="M3 12h18"/></svg>
+          <span class="text-[11px] font-normal leading-none">Services</span>
+        </button>
+      </nav>
+
+      <!-- URL Capsule Bar -->
+      <div class="pointer-events-auto w-full flex items-center gap-2 px-1">
+        <button type="button" aria-label="Back" class="w-9 h-9 rounded-full bg-white/90 border border-slate-200/80 text-slate-700 flex items-center justify-center shadow-sm cursor-pointer">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M15 18l-6-6 6-6"/></svg>
+        </button>
+        <div class="flex-1 h-9 rounded-full bg-white/95 border border-slate-200/80 shadow-sm px-4 flex items-center justify-between text-[12.5px] font-light text-slate-700">
+          <span class="truncate">starline.finance</span>
+          <svg class="w-3.5 h-3.5 text-slate-400 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg>
+        </div>
+        <button type="button" aria-label="More" class="w-9 h-9 rounded-full bg-white/90 border border-slate-200/80 text-slate-700 flex items-center justify-center shadow-sm cursor-pointer">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="19" cy="12" r="1.5"/></svg>
+        </button>
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    const amountInput = document.getElementById('deposit-amount');
+    let currentAmount = 0;
+
+    function formatAmount(num) {
+      return num.toLocaleString('en-US', {
+        minimumFractionDigits: 2,
+        maximumFractionDigits: 2
+      });
+    }
+
+    function setQuickAmount(addValue) {
+      currentAmount += addValue;
+      amountInput.value = formatAmount(currentAmount);
+    }
+
+    amountInput.addEventListener('blur', () => {
+      const cleaned = parseFloat(amountInput.value.replace(/[^0-9.]/g, ''));
+      currentAmount = Number.isFinite(cleaned) ? Math.max(0, cleaned) : 0;
+      amountInput.value = formatAmount(currentAmount);
+    });
+
+    function selectGateway(key) {
+      document.querySelectorAll('.gateway-card').forEach(card => {
+        const active = card.dataset.gateway === key;
+        const radio = card.querySelector('.gateway-radio');
+
+        card.classList.toggle('border-slate-900', active);
+        card.classList.toggle('border-slate-200/80', !active);
+
+        if (active) {
+          radio.className = 'gateway-radio w-5 h-5 rounded-full bg-[#111318] text-white flex items-center justify-center shrink-0';
+          radio.innerHTML = '<svg class="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>';
+        } else {
+          radio.className = 'gateway-radio w-5 h-5 rounded-full border border-slate-300 shrink-0';
+          radio.innerHTML = '';
+        }
+      });
+    }
+  </script>
+</body>
+</html>

@@ -399,7 +399,7 @@
       </div>
     </div>
 
-    <!-- Services Overlay Sheet (Matching video structure & hierarchy) -->
+    <!-- Services Overlay Sheet -->
     <div id="services-backdrop" onclick="closeServicesSheet()" class="services-backdrop opacity-0 pointer-events-none fixed sm:absolute inset-0 z-30 flex items-end">
       <section
         id="services-sheet"
@@ -452,30 +452,23 @@
             </div>
           </div>
 
-          <!-- 4 Quick Service Actions -->
-          <div class="grid grid-cols-4 gap-2 mt-3.5">
-            <button onclick="triggerServiceAction('Add Funds')" class="rounded-2xl bg-[#f6f7fa] hover:bg-[#eef1f6] py-2.5 px-1.5 flex flex-col items-center gap-1.5 transition cursor-pointer">
+          <!-- 3 Quick Service Actions (Pay Bills removed) -->
+          <div class="grid grid-cols-3 gap-2 mt-3.5">
+            <button type="button" class="rounded-2xl bg-[#f6f7fa] hover:bg-[#eef1f6] py-2.5 px-1.5 flex flex-col items-center gap-1.5 transition cursor-pointer">
               <div class="w-9 h-9 rounded-xl bg-white border border-slate-200/80 flex items-center justify-center text-[#1c285d]">
                 <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 5v14M5 12h14"/></svg>
               </div>
               <span class="text-[11px] font-light text-slate-700 leading-tight text-center">Add Funds</span>
             </button>
 
-            <button onclick="triggerServiceAction('Send Money')" class="rounded-2xl bg-[#f6f7fa] hover:bg-[#eef1f6] py-2.5 px-1.5 flex flex-col items-center gap-1.5 transition cursor-pointer">
+            <button type="button" class="rounded-2xl bg-[#f6f7fa] hover:bg-[#eef1f6] py-2.5 px-1.5 flex flex-col items-center gap-1.5 transition cursor-pointer">
               <div class="w-9 h-9 rounded-xl bg-white border border-slate-200/80 flex items-center justify-center text-[#1c285d]">
                 <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M22 2L11 13"/><path d="M22 2L15 22l-4-9-9-4 20-7z"/></svg>
               </div>
               <span class="text-[11px] font-light text-slate-700 leading-tight text-center">Send Money</span>
             </button>
 
-            <button onclick="triggerServiceAction('Pay Bills')" class="rounded-2xl bg-[#f6f7fa] hover:bg-[#eef1f6] py-2.5 px-1.5 flex flex-col items-center gap-1.5 transition cursor-pointer">
-              <div class="w-9 h-9 rounded-xl bg-white border border-slate-200/80 flex items-center justify-center text-[#1c285d]">
-                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M8 13h8M8 17h5"/></svg>
-              </div>
-              <span class="text-[11px] font-light text-slate-700 leading-tight text-center">Pay Bills</span>
-            </button>
-
-            <button onclick="triggerServiceAction('Check Deposit')" class="rounded-2xl bg-[#f6f7fa] hover:bg-[#eef1f6] py-2.5 px-1.5 flex flex-col items-center gap-1.5 transition cursor-pointer">
+            <button type="button" class="rounded-2xl bg-[#f6f7fa] hover:bg-[#eef1f6] py-2.5 px-1.5 flex flex-col items-center gap-1.5 transition cursor-pointer">
               <div class="w-9 h-9 rounded-xl bg-white border border-slate-200/80 flex items-center justify-center text-[#1c285d]">
                 <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M7 15h4M15 15h2M7 11h10"/></svg>
               </div>
@@ -554,7 +547,7 @@
           <div>
             <div class="text-[10.5px] tracking-[0.08em] uppercase text-slate-400 font-normal mb-2 px-1">Documents & Alerts</div>
             <div class="rounded-2xl bg-white border border-slate-200/80 divide-y divide-slate-100 overflow-hidden">
-              <button onclick="triggerServiceAction('Account Statements')" class="service-row w-full px-3.5 py-3 flex items-center justify-between hover:bg-slate-50 text-left cursor-pointer">
+              <button type="button" class="service-row w-full px-3.5 py-3 flex items-center justify-between hover:bg-slate-50 text-left cursor-pointer">
                 <div class="flex items-center gap-3">
                   <div class="w-9 h-9 rounded-xl bg-[#f1f5f9] text-slate-700 flex items-center justify-center">
                     <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg>
@@ -567,7 +560,7 @@
                 <svg class="w-4 h-4 text-slate-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M9 18l6-6-6-6"/></svg>
               </button>
 
-              <button onclick="triggerServiceAction('Notifications')" class="service-row w-full px-3.5 py-3 flex items-center justify-between hover:bg-slate-50 text-left cursor-pointer">
+              <button type="button" class="service-row w-full px-3.5 py-3 flex items-center justify-between hover:bg-slate-50 text-left cursor-pointer">
                 <div class="flex items-center gap-3">
                   <div class="w-9 h-9 rounded-xl bg-[#f1f5f9] text-slate-700 flex items-center justify-center">
                     <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
@@ -586,7 +579,7 @@
           <div>
             <div class="text-[10.5px] tracking-[0.08em] uppercase text-slate-400 font-normal mb-2 px-1">Account & Support</div>
             <div class="rounded-2xl bg-white border border-slate-200/80 divide-y divide-slate-100 overflow-hidden">
-              <button onclick="triggerServiceAction('Profile & Security')" class="service-row w-full px-3.5 py-3 flex items-center justify-between hover:bg-slate-50 text-left cursor-pointer">
+              <button type="button" class="service-row w-full px-3.5 py-3 flex items-center justify-between hover:bg-slate-50 text-left cursor-pointer">
                 <div class="flex items-center gap-3">
                   <div class="w-9 h-9 rounded-xl bg-[#f1f5f9] text-slate-700 flex items-center justify-center">
                     <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
@@ -599,7 +592,7 @@
                 <svg class="w-4 h-4 text-slate-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M9 18l6-6-6-6"/></svg>
               </button>
 
-              <button onclick="triggerServiceAction('Support Center')" class="service-row w-full px-3.5 py-3 flex items-center justify-between hover:bg-slate-50 text-left cursor-pointer">
+              <button type="button" class="service-row w-full px-3.5 py-3 flex items-center justify-between hover:bg-slate-50 text-left cursor-pointer">
                 <div class="flex items-center gap-3">
                   <div class="w-9 h-9 rounded-xl bg-[#f1f5f9] text-slate-700 flex items-center justify-center">
                     <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 0 1 5 0c0 2-2.5 2-2.5 4"/><circle cx="12" cy="17" r="0.8" fill="currentColor"/></svg>
@@ -616,11 +609,11 @@
 
           <!-- Footer Actions -->
           <div class="flex items-center justify-between pt-2 px-1">
-            <button onclick="triggerServiceAction('Support Center')" class="flex items-center gap-2 text-[12.5px] font-light text-slate-600 hover:text-slate-900 transition cursor-pointer">
+            <button type="button" class="flex items-center gap-2 text-[12.5px] font-light text-slate-600 hover:text-slate-900 transition cursor-pointer">
               <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 0 1 5 0c0 2-2.5 2-2.5 4"/></svg>
               <span>Support Center</span>
             </button>
-            <button onclick="triggerServiceAction('Signed out')" class="flex items-center gap-2 text-[12.5px] font-light text-rose-600 hover:text-rose-700 transition cursor-pointer">
+            <button type="button" class="flex items-center gap-2 text-[12.5px] font-light text-rose-600 hover:text-rose-700 transition cursor-pointer">
               <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="M16 17l5-5-5-5"/><path d="M21 12H9"/></svg>
               <span>Sign Out</span>
             </button>
@@ -668,7 +661,7 @@
     </nav>
   </div>
 
-  <!-- Subtle Toast -->
+  <!-- Subtle Copy Toast -->
   <div id="toast" class="fixed bottom-28 left-1/2 -translate-x-1/2 bg-[#111318] text-white text-[13px] font-light px-4 py-2 rounded-full shadow-lg opacity-0 pointer-events-none transition-all duration-300 translate-y-2 z-50">
     Copied to clipboard
   </div>
@@ -903,10 +896,6 @@
     function navigateFromServices(navKey) {
       closeServicesSheet(navKey);
       setTimeout(() => setActiveNav(navKey), 180);
-    }
-
-    function triggerServiceAction(label) {
-      showToast(label);
     }
 
     function setActiveNav(navKey) {

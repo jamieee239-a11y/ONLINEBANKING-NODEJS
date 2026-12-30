@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Apply for Virtual Card — Mobile Banking UI</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400&display=swap" rel="stylesheet" />
+  <style>
+    html, body {
+      font-family: 'Inter', sans-serif;
+      touch-action: manipulation;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    @keyframes fadeSlideUp {
+      from {
+        opacity: 0;
+        transform: translateY(12px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .animate-fade-up {
+      opacity: 0;
+      animation: fadeSlideUp 0.5s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    .surface-card {
+      background: #f5f6f8;
+      border: 1px solid rgba(15, 23, 42, 0.04);
+    }
+
+    .option-card {
+      background: #ffffff;
+      border: 1px solid rgba(15, 23, 42, 0.06);
+      transition: all 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .option-card.active {
+      background: #eef1f8;
+      border-color: rgba(17, 19, 24, 0.35);
+      box-shadow: 0 4px 12px rgba(11, 17, 49, 0.06);
+    }
+
+    .virtual-card {
+      background: linear-gradient(135deg, #1b1e26 0%, #0d0f14 55%, #171a22 100%);
+      transition: background 0.45s ease, box-shadow 0.35s ease;
+      box-shadow: 0 14px 30px rgba(11, 17, 49, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+    }
+
+    .virtual-card.tier-gold {
+      background: linear-gradient(135deg, #272318 0%, #0e0f13 52%, #2a2210 100%);
+    }
+
+    .virtual-card.tier-platinum {
+      background: linear-gradient(135deg, #232732 0%, #101218 52%, #2c3344 100%);
+    }
+
+    .virtual-card.tier-black {
+      background: linear-gradient(135deg, #141518 0%, #050608 55%, #16181d 100%);
+    }
+
+    .card-sheen {
+      background: radial-gradient(120% 80% at 15% 0%, rgba(255, 255, 255, 0.12) 0%, rgba(255, 255, 255, 0) 60%);
+    }
+
+    .form-input {
+      background: #ffffff;
+      border: 1px solid rgba(15, 23, 42, 0.08);
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .form-input:focus {
+      outline: none;
+      border-color: rgba(17, 19, 24, 0.45);
+      box-shadow: 0 0 0 3px rgba(17, 19, 24, 0.05);
+    }
+
+    .bottom-nav-glass {
+      position: relative;
+      background: linear-gradient(
+        130deg,
+        rgba(255, 255, 255, 0.72) 0%,
+        rgba(238, 243, 255, 0.56) 50%,
+        rgba(255, 255, 255, 0.7) 100%
+      );
+      backdrop-filter: blur(28px) saturate(195%) contrast(106%);
+      -webkit-backdrop-filter: blur(28px) saturate(195%) contrast(106%);
+      border: 1.5px solid rgba(255, 255, 255, 0.9);
+      box-shadow:
+        0 16px 40px rgba(11, 17, 49, 0.14),
+        0 4px 12px rgba(15, 23, 42, 0.06),
+        inset 0 1.5px 0 rgba(255, 255, 255, 0.96),
+        inset 0 -1.5px 0 rgba(214, 224, 255, 0.65);
+    }
+
+    .bottom-nav-glass::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      pointer-events: none;
+      background:
+        radial-gradient(110% 100% at 14% 0%, rgba(255, 255, 255, 0.85) 0%, rgba(255, 255, 255, 0) 62%),
+        radial-gradient(90% 120% at 88% 100%, rgba(165, 180, 217, 0.25) 0%, rgba(255, 255, 255, 0) 70%);
+    }
+  </style>
+</head>
+<body class="bg-slate-200 min-h-screen flex items-center justify-center p-0 sm:p-6">
+
+  <!-- Mobile Frame -->
+  <div class="relative w-full max-w-[400px] bg-white sm:rounded-[32px] overflow-hidden shadow-2xl flex flex-col h-screen sm:h-[844px]">
+
+    <!-- Fixed Top Header -->
+    <header class="shrink-0 px-4 pt-5 pb-3 bg-white/95 backdrop-blur-md border-b border-slate-100 flex items-center justify-between gap-3 z-20">
+      <div class="flex items-center gap-3 min-w-0">
+        <a href="nocards.html" class="w-9 h-9 rounded-full bg-[#f3f4f6] hover:bg-[#e7e9ee] flex items-center justify-center text-[#111318] shrink-0 transition active:scale-95" aria-label="Back">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M15 18l-6-6 6-6"/>
+          </svg>
+        </a>
+        <div class="min-w-0">
+          <h1 class="text-[16px] font-normal tracking-tight text-[#111318] truncate">Apply for Virtual Card</h1>
+          <p class="text-[11.5px] font-light text-slate-500 truncate">Checking •••• 2884</p>
+        </div>
+      </div>
+
+      <button onclick="showToast('No new card alerts')" class="relative w-9 h-9 rounded-full bg-[#f3f4f6] hover:bg-[#e7e9ee] flex items-center justify-center text-[#111318] shrink-0 transition cursor-pointer" title="Notifications">
+        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/>
+          <path d="M13.73 21a2 2 0 0 1-3.46 0"/>
+        </svg>
+        <span class="absolute top-2 right-2.5 w-1.5 h-1.5 rounded-full bg-[#2b7de9]"></span>
+      </button>
+    </header>
+
+    <!-- Scrollable Form Content -->
+    <div class="flex-1 overflow-y-auto no-scrollbar px-4 pt-4 pb-32 space-y-4">
+
+      <!-- Live Card Preview -->
+      <section class="surface-card rounded-[24px] p-4 animate-fade-up">
+        <div class="flex items-center justify-between mb-3.5">
+          <div class="flex items-center gap-2 text-[#111318]">
+            <svg class="w-4 h-4 text-slate-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="5" width="18" height="14" rx="3"/>
+              <path d="M3 10h18"/>
+            </svg>
+            <span class="text-[13px] font-normal">Live Card Preview</span>
+          </div>
+          <span id="preview-fee" class="text-[12.5px] font-normal text-[#111318] tabular-nums">Fee: €5.00</span>
+        </div>
+
+        <!-- Card Visual -->
+        <div id="virtual-card" class="virtual-card relative rounded-[20px] p-5 text-white overflow-hidden aspect-[1.68/1] flex flex-col justify-between">
+          <div class="card-sheen absolute inset-0 pointer-events-none"></div>
+
+          <!-- Top Row -->
+          <div class="relative z-10 flex items-center justify-between">
+            <span id="preview-tier" class="text-[11px] font-light tracking-[0.14em] text-white/90 uppercase">Standard Tier</span>
+            <div class="flex items-center gap-2.5">
+              <svg class="w-4 h-4 text-white/55" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
+                <path d="M8.5 16.5a6.5 6.5 0 0 1 0-9"/>
+                <path d="M12 19a10 10 0 0 1 0-14"/>
+                <path d="M15.5 21a13.5 13.5 0 0 1 0-18"/>
+              </svg>
+              <div id="preview-brand-badge" class="h-6 px-1.5 rounded bg-white/95 flex items-center justify-center">
+                <!-- Brand SVG injected by JS -->
+              </div>
+            </div>
+          </div>
+
+          <!-- EMV Chip -->
+          <div class="relative z-10 my-1">
+            <div class="w-9 h-7 rounded-[6px] bg-gradient-to-br from-[#f1d179] via-[#d9b24e] to-[#b58c2c] border border-white/25 relative overflow-hidden">
+              <div class="absolute inset-x-0 top-1/2 -translate-y-1/2 h-[1px] bg-black/25"></div>
+              <div class="absolute inset-y-0 left-1/3 w-[1px] bg-black/25"></div>
+              <div class="absolute inset-y-0 right-1/3 w-[1px] bg-black/25"></div>
+            </div>
+          </div>
+
+          <!-- Card Number -->
+          <div class="relative z-10 text-[15.5px] font-light tracking-[0.22em] text-white/95 tabular-nums">
+            •••• •••• •••• 8842
+          </div>
+
+          <!-- Bottom Row -->
+          <div class="relative z-10 flex items-end justify-between gap-3">
+            <div class="min-w-0">
+              <div class="text-[9px] font-light tracking-[0.1em] text-white/55 uppercase mb-0.5">Cardholder</div>
+              <div id="preview-name" class="text-[12px] font-normal tracking-[0.06em] text-white uppercase truncate">
+                Igbinedion Fortune Fortune
+              </div>
+            </div>
+            <div class="text-right shrink-0">
+              <div class="text-[9px] font-light tracking-[0.1em] text-white/55 uppercase mb-0.5">Expires</div>
+              <div class="text-[12px] font-normal tracking-[0.08em] text-white tabular-nums">12/29</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Select Card Tier -->
+      <section class="surface-card rounded-[24px] p-4 animate-fade-up" style="animation-delay: 0.06s;">
+        <h2 class="text-[13.5px] font-normal text-[#111318] mb-3">Select Card Tier</h2>
+        <div class="grid grid-cols-2 gap-2.5" id="tier-grid">
+          <button type="button" data-tier="standard" data-label="Standard Tier" data-fee="€5.00" class="tier-btn option-card active rounded-2xl px-3.5 py-3 text-left cursor-pointer">
+            <div class="text-[13.5px] font-normal text-[#111318]">Standard</div>
+            <div class="text-[11.5px] font-light text-slate-500 mt-0.5">Fee: €5.00</div>
+          </button>
+
+          <button type="button" data-tier="gold" data-label="Gold Tier" data-fee="€15.00" class="tier-btn option-card rounded-2xl px-3.5 py-3 text-left cursor-pointer">
+            <div class="text-[13.5px] font-normal text-[#111318]">Gold</div>
+            <div class="text-[11.5px] font-light text-slate-500 mt-0.5">Fee: €15.00</div>
+          </button>
+
+          <button type="button" data-tier="platinum" data-label="Platinum Tier" data-fee="€30.00" class="tier-btn option-card rounded-2xl px-3.5 py-3 text-left cursor-pointer">
+            <div class="text-[13.5px] font-normal text-[#111318]">Platinum</div>
+            <div class="text-[11.5px] font-light text-slate-500 mt-0.5">Fee: €30.00</div>
+          </button>
+
+          <button type="button" data-tier="black" data-label="Black Tier" data-fee="€50.00" class="tier-btn option-card rounded-2xl px-3.5 py-3 text-left cursor-pointer">
+            <div class="text-[13.5px] font-normal text-[#111318]">Black</div>
+            <div class="text-[11.5px] font-light text-slate-500 mt-0.5">Fee: €50.00</div>
+          </button>
+        </div>
+      </section>
+
+      <!-- Select Card Brand -->
+      <section class="surface-card rounded-[24px] p-4 animate-fade-up" style="animation-delay: 0.12s;">
+        <h2 class="text-[13.5px] font-normal text-[#111318] mb-3">Select Card Brand</h2>
+        <div class="grid grid-cols-2 gap-2.5" id="brand-grid">
+          <button type="button" data-brand="visa" class="brand-btn option-card rounded-2xl px-3.5 py-3 flex items-center gap-2.5 text-left cursor-pointer">
+            <span class="w-10 h-6 flex items-center justify-center shrink-0">
+              <span class="text-[13px] font-normal italic tracking-tight text-[#1a4fa0]">VISA</span>
+            </span>
+            <span class="text-[13px] font-normal text-[#111318]">Visa</span>
+          </button>
+
+          <button type="button" data-brand="mastercard" class="brand-btn option-card rounded-2xl px-3.5 py-3 flex items-center gap-2.5 text-left cursor-pointer">
+            <span class="w-10 h-6 flex items-center justify-center shrink-0 -space-x-2">
+              <span class="w-4 h-4 rounded-full bg-[#eb001b] opacity-90"></span>
+              <span class="w-4 h-4 rounded-full bg-[#f79e1b] opacity-90"></span>
+            </span>
+            <span class="text-[13px] font-normal text-[#111318]">Mastercard</span>
+          </button>
+
+          <button type="button" data-brand="amex" class="brand-btn option-card rounded-2xl px-3.5 py-3 flex items-center gap-2.5 text-left cursor-pointer">
+            <span class="w-10 h-6 rounded bg-[#006fcf] text-white text-[8px] font-light flex items-center justify-center shrink-0 tracking-tighter">
+              AMEX
+            </span>
+            <span class="text-[13px] font-normal text-[#111318]">Amex</span>
+          </button>
+
+          <button type="button" data-brand="discover" class="brand-btn option-card active rounded-2xl px-3.5 py-3 flex items-center gap-2.5 text-left cursor-pointer">
+            <span class="w-10 h-6 rounded bg-[#1e2024] text-white text-[7px] font-light flex items-center justify-center shrink-0 relative overflow-hidden">
+              <span class="relative z-10">DISC<span class="text-[#ff6a00]">O</span>V</span>
+            </span>
+            <span class="text-[13px] font-normal text-[#111318]">Discover</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Cardholder & Billing Address -->
+      <form id="application-form" class="surface-card rounded-[24px] p-4 space-y-3.5 animate-fade-up" style="animation-delay: 0.18s;">
+        <h2 class="text-[13.5px] font-normal text-[#111318]">Cardholder &amp; Billing Address</h2>
+
+        <div>
+          <label for="input-name" class="block text-[11.5px] font-light text-slate-500 mb-1.5">Cardholder Name</label>
+          <input
+            id="input-name"
+            type="text"
+            value="Igbinedion Fortune Fortune"
+            placeholder="Full name on card"
+            class="form-input w-full rounded-xl px-3.5 py-2.5 text-[13.5px] font-light text-[#111318]"
+          />
+        </div>
+
+        <div>
+          <label for="input-street" class="block text-[11.5px] font-light text-slate-500 mb-1.5">Billing Street Address</label>
+          <input
+            id="input-street"
+            type="text"
+            value="Iyore Iyore"
+            placeholder="Street address"
+            class="form-input w-full rounded-xl px-3.5 py-2.5 text-[13.5px] font-light text-[#111318]"
+          />
+        </div>
+
+        <div class="grid grid-cols-2 gap-2.5">
+          <div>
+            <label for="input-city" class="block text-[11.5px] font-light text-slate-500 mb-1.5">City</label>
+            <input
+              id="input-city"
+              type="text"
+              placeholder="City"
+              class="form-input w-full rounded-xl px-3.5 py-2.5 text-[13.5px] font-light text-[#111318]"
+            />
+          </div>
+          <div>
+            <label for="input-zip" class="block text-[11.5px] font-light text-slate-500 mb-1.5">Postal / Zip Code</label>
+            <input
+              id="input-zip"
+              type="text"
+              placeholder="Zip / Postal"
+              class="form-input w-full rounded-xl px-3.5 py-2.5 text-[13.5px] font-light text-[#111318]"
+            />
+          </div>
+        </div>
+
+        <div>
+          <label for="input-country" class="block text-[11.5px] font-light text-slate-500 mb-1.5">Country</label>
+          <input
+            id="input-country"
+            type="text"
+            value="Nigeria"
+            placeholder="Country"
+            class="form-input w-full rounded-xl px-3.5 py-2.5 text-[13.5px] font-light text-[#111318]"
+          />
+        </div>
+
+        <button type="submit" class="w-full mt-2 rounded-full bg-[#0d0f14] hover:bg-[#1e222d] active:scale-[0.98] text-white text-[13.5px] font-light py-3.5 flex items-center justify-center gap-2 shadow-md transition-all cursor-pointer">
+          <span>Submit Card Application</span>
+          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M9 18l6-6-6-6"/>
+          </svg>
+        </button>
+      </form>
+
+    </div>
+
+    <!-- Bottom Navigation Bar (Cards Active) -->
+    <nav id="bottom-nav" class="bottom-nav-glass absolute bottom-5 left-3 right-3 rounded-[28px] px-2 py-2 flex items-center justify-around z-20">
+      <a href="index.html" class="nav-btn relative z-10 flex flex-col items-center gap-1 px-2.5 py-1.5 rounded-2xl text-[#374151] hover:text-[#2b7de9] transition-colors">
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="3" width="7" height="7" rx="1.5"/>
+          <rect x="14" y="3" width="7" height="7" rx="1.5"/>
+          <rect x="3" y="14" width="7" height="7" rx="1.5"/>
+          <rect x="14" y="14" width="7" height="7" rx="1.5"/>
+        </svg>
+        <span class="text-[11px] font-light leading-none">Overview</span>
+      </a>
+
+      <button type="button" onclick="showToast('Opening Transfer...')" class="nav-btn relative z-10 flex flex-col items-center gap-1 px-2.5 py-1.5 rounded-2xl text-[#374151] hover:text-[#2b7de9] transition-colors cursor-pointer">
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M22 2L11 13"/>
+          <path d="M22 2L15 22l-4-9-9-4 20-7z"/>
+        </svg>
+        <span class="text-[11px] font-light leading-none">Transfer</span>
+      </button>
+
+      <a href="nocards.html" class="nav-btn relative z-10 flex flex-col items-center gap-1 px-3.5 py-1.5 rounded-2xl bg-[#e9edf5] text-[#2b7de9] transition-colors">
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="5" width="18" height="14" rx="3"/>
+          <path d="M3 10h18"/>
+          <path d="M7 15h2"/>
+        </svg>
+        <span class="text-[11px] font-normal leading-none">Cards</span>
+      </a>
+
+      <button type="button" onclick="showToast('Opening Activity...')" class="nav-btn relative z-10 flex flex-col items-center gap-1 px-2.5 py-1.5 rounded-2xl text-[#374151] hover:text-[#2b7de9] transition-colors cursor-pointer">
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M7 8h11"/>
+          <path d="M15 5l3 3-3 3"/>
+          <path d="M17 16H6"/>
+          <path d="M9 13l-3 3 3 3"/>
+        </svg>
+        <span class="text-[11px] font-light leading-none">Activity</span>
+      </button>
+
+      <button type="button" onclick="showToast('Opening Services...')" class="nav-btn relative z-10 flex flex-col items-center gap-1 px-2.5 py-1.5 rounded-2xl text-[#374151] hover:text-[#2b7de9] transition-colors cursor-pointer">
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="3" width="18" height="18" rx="3"/>
+          <path d="M12 3v18"/>
+          <path d="M3 12h18"/>
+        </svg>
+        <span class="text-[11px] font-light leading-none">Services</span>
+      </button>
+    </nav>
+
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="fixed bottom-28 left-1/2 -translate-x-1/2 bg-[#111318] text-white text-[12.5px] font-light px-4 py-2 rounded-full shadow-lg opacity-0 pointer-events-none transition-all duration-300 translate-y-2 z-50">
+    Notification
+  </div>
+
+  <script>
+    // Block iOS Safari double-tap and pinch zoom gestures
+    let lastTouchEnd = 0;
+    document.addEventListener('touchend', (e) => {
+      const now = Date.now();
+      if (now - lastTouchEnd <= 300) {
+        e.preventDefault();
+      }
+      lastTouchEnd = now;
+    }, { passive: false });
+
+    document.addEventListener('gesturestart', (e) => e.preventDefault(), { passive: false });
+
+    const brandBadges = {
+      visa: '<span class="text-[11px] font-normal italic tracking-tight text-[#1a4fa0] px-0.5">VISA</span>',
+      mastercard: '<span class="flex items-center -space-x-1.5 px-0.5"><span class="w-3.5 h-3.5 rounded-full bg-[#eb001b] opacity-90"></span><span class="w-3.5 h-3.5 rounded-full bg-[#f79e1b] opacity-90"></span></span>',
+      amex: '<span class="text-[9px] font-light tracking-tight text-white bg-[#006fcf] px-1 py-0.5 rounded-[2px]">AMEX</span>',
+      discover: '<span class="text-[8.5px] font-light tracking-tight text-white bg-[#1e2024] px-1.5 py-0.5 rounded-[2px]">DISC<span class="text-[#ff6a00]">O</span>VER</span>'
+    };
+
+    const virtualCard = document.getElementById('virtual-card');
+    const previewTier = document.getElementById('preview-tier');
+    const previewFee = document.getElementById('preview-fee');
+    const previewBrandBadge = document.getElementById('preview-brand-badge');
+    const previewName = document.getElementById('preview-name');
+    const inputName = document.getElementById('input-name');
+
+    let selectedTier = 'Standard';
+    let selectedBrand = 'discover';
+
+    function updateBrandBadge(brand) {
+      selectedBrand = brand;
+      previewBrandBadge.innerHTML = brandBadges[brand] || brandBadges.discover;
+      if (brand === 'amex' || brand === 'discover') {
+        previewBrandBadge.classList.remove('bg-white/95');
+        previewBrandBadge.classList.add('bg-transparent', 'px-0');
+      } else {
+        previewBrandBadge.classList.add('bg-white/95');
+        previewBrandBadge.classList.remove('bg-transparent', 'px-0');
+      }
+    }
+
+    document.querySelectorAll('.tier-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.tier-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+
+        const tier = btn.dataset.tier;
+        selectedTier = btn.dataset.label.replace(' Tier', '');
+        previewTier.textContent = btn.dataset.label;
+        previewFee.textContent = `Fee: ${btn.dataset.fee}`;
+
+        virtualCard.classList.remove('tier-gold', 'tier-platinum', 'tier-black');
+        if (tier !== 'standard') {
+          virtualCard.classList.add(`tier-${tier}`);
+        }
+      });
+    });
+
+    document.querySelectorAll('.brand-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.brand-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        updateBrandBadge(btn.dataset.brand);
+      });
+    });
+
+    inputName.addEventListener('input', (e) => {
+      previewName.textContent = e.target.value.trim() || 'CARDHOLDER NAME';
+    });
+
+    document.getElementById('application-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      showToast(`${selectedTier} ${selectedBrand.toUpperCase()} card application submitted`);
+    });
+
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      toast.textContent = message;
+      toast.classList.remove('opacity-0', 'translate-y-2');
+      toast.classList.add('opacity-100', 'translate-y-0');
+      setTimeout(() => {
+        toast.classList.add('opacity-0', 'translate-y-2');
+        toast.classList.remove('opacity-100', 'translate-y-0');
+      }, 2200);
+    }
+
+    updateBrandBadge('discover');
+  </script>
+</body>
+</html>

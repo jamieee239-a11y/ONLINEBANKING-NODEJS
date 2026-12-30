@@ -65,10 +65,34 @@
     }
 
     .bottom-nav-glass {
-      background: rgba(255, 255, 255, 0.92);
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
-      box-shadow: 0 8px 30px rgba(15, 23, 42, 0.12), 0 0 0 1px rgba(15, 23, 42, 0.05);
+      position: relative;
+      background: linear-gradient(
+        135deg,
+        rgba(255, 255, 255, 0.72) 0%,
+        rgba(244, 247, 255, 0.56) 55%,
+        rgba(255, 255, 255, 0.68) 100%
+      );
+      backdrop-filter: blur(22px) saturate(165%);
+      -webkit-backdrop-filter: blur(22px) saturate(165%);
+      border: 1px solid rgba(255, 255, 255, 0.78);
+      box-shadow:
+        0 12px 32px rgba(15, 23, 42, 0.14),
+        0 2px 6px rgba(15, 23, 42, 0.06),
+        inset 0 1px 0 rgba(255, 255, 255, 0.9),
+        inset 0 -1px 0 rgba(255, 255, 255, 0.35);
+    }
+
+    .bottom-nav-glass::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      pointer-events: none;
+      background: radial-gradient(
+        120% 90% at 18% 0%,
+        rgba(255, 255, 255, 0.65) 0%,
+        rgba(255, 255, 255, 0) 60%
+      );
     }
 
     .action-card {
@@ -362,7 +386,7 @@
 
     <!-- Bottom Navigation Bar -->
     <nav id="bottom-nav" class="bottom-nav-glass absolute bottom-7 left-3 right-3 rounded-[26px] px-2 py-2.5 flex items-center justify-around z-20">
-      <button data-nav="overview" class="nav-btn flex flex-col items-center gap-1 px-2 py-1 text-[#2b7de9] transition-colors cursor-pointer">
+      <button data-nav="overview" class="nav-btn relative z-10 flex flex-col items-center gap-1 px-2 py-1 text-[#2b7de9] transition-colors cursor-pointer">
         <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
           <rect x="3" y="3" width="7" height="7" rx="1.5"/>
           <rect x="14" y="3" width="7" height="7" rx="1.5"/>
@@ -372,7 +396,7 @@
         <span class="text-[11px] font-medium leading-none">Overview</span>
       </button>
 
-      <button data-nav="transfer" class="nav-btn flex flex-col items-center gap-1 px-2 py-1 text-[#374151] hover:text-[#2b7de9] transition-colors cursor-pointer">
+      <button data-nav="transfer" class="nav-btn relative z-10 flex flex-col items-center gap-1 px-2 py-1 text-[#374151] hover:text-[#2b7de9] transition-colors cursor-pointer">
         <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
           <path d="M22 2L11 13"/>
           <path d="M22 2L15 22l-4-9-9-4 20-7z"/>
@@ -380,7 +404,7 @@
         <span class="text-[11px] font-normal leading-none">Transfer</span>
       </button>
 
-      <button data-nav="cards" class="nav-btn flex flex-col items-center gap-1 px-2 py-1 text-[#374151] hover:text-[#2b7de9] transition-colors cursor-pointer">
+      <button data-nav="cards" class="nav-btn relative z-10 flex flex-col items-center gap-1 px-2 py-1 text-[#374151] hover:text-[#2b7de9] transition-colors cursor-pointer">
         <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
           <rect x="2" y="5" width="20" height="14" rx="2.5"/>
           <path d="M2 10h20"/>
@@ -389,7 +413,7 @@
         <span class="text-[11px] font-normal leading-none">Cards</span>
       </button>
 
-      <button data-nav="activity" class="nav-btn flex flex-col items-center gap-1 px-2 py-1 text-[#374151] hover:text-[#2b7de9] transition-colors cursor-pointer">
+      <button data-nav="activity" class="nav-btn relative z-10 flex flex-col items-center gap-1 px-2 py-1 text-[#374151] hover:text-[#2b7de9] transition-colors cursor-pointer">
         <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
           <path d="M7 8h11"/>
           <path d="M15 5l3 3-3 3"/>
@@ -399,7 +423,7 @@
         <span class="text-[11px] font-normal leading-none">Activity</span>
       </button>
 
-      <button data-nav="services" class="nav-btn flex flex-col items-center gap-1 px-2 py-1 text-[#374151] hover:text-[#2b7de9] transition-colors cursor-pointer">
+      <button data-nav="services" class="nav-btn relative z-10 flex flex-col items-center gap-1 px-2 py-1 text-[#374151] hover:text-[#2b7de9] transition-colors cursor-pointer">
         <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
           <rect x="3" y="3" width="18" height="18" rx="3"/>
           <path d="M12 3v18"/>

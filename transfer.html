@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Transfer Money</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+    }
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+    .bottom-nav-glass {
+      position: relative;
+      background: linear-gradient(
+        130deg,
+        rgba(255, 255, 255, 0.62) 0%,
+        rgba(232, 238, 255, 0.42) 48%,
+        rgba(255, 255, 255, 0.58) 100%
+      );
+      backdrop-filter: blur(28px) saturate(195%) contrast(106%);
+      -webkit-backdrop-filter: blur(28px) saturate(195%) contrast(106%);
+      border: 1.5px solid rgba(255, 255, 255, 0.88);
+      box-shadow:
+        0 16px 40px rgba(11, 17, 49, 0.18),
+        0 4px 12px rgba(15, 23, 42, 0.08),
+        inset 0 1.5px 0 rgba(255, 255, 255, 0.96),
+        inset 0 -1.5px 0 rgba(214, 224, 255, 0.65);
+    }
+    .bottom-nav-glass::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      pointer-events: none;
+      background:
+        radial-gradient(110% 100% at 14% 0%, rgba(255, 255, 255, 0.82) 0%, rgba(255, 255, 255, 0) 62%),
+        radial-gradient(90% 120% at 88% 100%, rgba(165, 180, 217, 0.34) 0%, rgba(255, 255, 255, 0) 70%);
+    }
+  </style>
+</head>
+<body class="bg-slate-200 min-h-screen flex items-center justify-center p-0 sm:p-6">
+
+  <!-- Mobile Frame -->
+  <div class="relative w-full max-w-[400px] bg-[#f5f6fa] sm:rounded-[32px] overflow-hidden shadow-2xl flex flex-col h-screen sm:h-[844px]">
+
+    <!-- Scrollable Transfer Content -->
+    <div id="scroll-container" class="flex-1 overflow-y-auto no-scrollbar px-5 pt-5 pb-36">
+
+      <!-- Top Bar -->
+      <div class="flex items-center justify-between mb-5">
+        <div class="flex items-center gap-3">
+          <button onclick="showToast('Back to previous screen')" class="w-9 h-9 rounded-full hover:bg-slate-200/70 flex items-center justify-center text-[#111318] transition cursor-pointer" title="Back">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M15 18l-6-6 6-6"/>
+            </svg>
+          </button>
+          <h1 class="text-[19px] font-medium text-[#111318] tracking-tight">Transfer Money</h1>
+        </div>
+
+        <div class="flex items-center gap-2.5 relative">
+          <button onclick="toggleNotifications()" class="relative w-10 h-10 rounded-full bg-white border border-slate-200/80 flex items-center justify-center text-[#111318] shadow-xs hover:bg-slate-50 transition cursor-pointer" title="Notifications">
+            <svg class="w-[18px] h-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/>
+              <path d="M13.73 21a2 2 0 0 1-3.46 0"/>
+            </svg>
+            <span class="absolute top-2.5 right-2.5 w-1.5 h-1.5 rounded-full bg-[#2b7de9]"></span>
+          </button>
+          <div class="w-10 h-10 rounded-full overflow-hidden border border-slate-200 bg-gradient-to-br from-rose-500 to-fuchsia-700 flex items-center justify-center text-white text-[12px] font-medium shrink-0">
+            IG
+          </div>
+
+          <!-- Notifications Popover -->
+          <div id="notifications-popover" class="hidden absolute top-12 right-0 w-72 rounded-2xl bg-[#111524]/95 border border-white/15 backdrop-blur-xl p-3.5 shadow-2xl z-30 text-left text-white">
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-[12.5px] font-medium">Notifications</span>
+              <button onclick="toggleNotifications()" class="text-[11px] text-white/60 hover:text-white cursor-pointer">Close</button>
+            </div>
+            <div class="space-y-2 text-[12px] font-light text-white/80">
+              <div class="rounded-xl bg-white/5 px-3 py-2">
+                <div class="font-normal text-white">Wire Desk</div>
+                <div class="text-[11px] text-white/65 mt-0.5">SWIFT Priority cutoff is 4:00 PM EST.</div>
+              </div>
+              <div class="rounded-xl bg-white/5 px-3 py-2">
+                <div class="font-normal text-white">FX Rate Update</div>
+                <div class="text-[11px] text-white/65 mt-0.5">EUR/USD live quote ready.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Greeting -->
+      <div class="flex items-center gap-3.5 mb-5">
+        <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-rose-500 via-pink-600 to-indigo-700 flex items-center justify-center text-white font-medium text-[15px] shadow-sm shrink-0">
+          IG
+        </div>
+        <div>
+          <div class="text-[18px] font-medium text-[#111318] leading-snug">Afternoon, Igbinedion</div>
+          <div class="text-[13px] font-light text-slate-500">Savings Account</div>
+        </div>
+      </div>
+
+      <!-- Mode Segmented Control -->
+      <div class="bg-[#ebedf3] p-1.5 rounded-2xl grid grid-cols-3 gap-1 mb-5">
+        <button data-mode="international" class="mode-btn py-2.5 rounded-xl text-[13px] font-medium bg-white text-[#111318] shadow-xs transition cursor-pointer">International</button>
+        <button data-mode="domestic" class="mode-btn py-2.5 rounded-xl text-[13px] font-normal text-slate-600 hover:text-[#111318] transition cursor-pointer">Domestic</button>
+        <button data-mode="internal" class="mode-btn py-2.5 rounded-xl text-[13px] font-normal text-slate-600 hover:text-[#111318] transition cursor-pointer">Internal</button>
+      </div>
+
+      <!-- 4-Step Progress Bar -->
+      <div class="grid grid-cols-4 gap-2 mb-5">
+        <button onclick="setTransferStep(1)" class="step-btn text-left cursor-pointer">
+          <div class="flex items-baseline gap-1 text-[12px] truncate">
+            <span class="font-medium text-[#111318]">01</span>
+            <span class="step-label font-medium text-[#111318]">Amount</span>
+          </div>
+          <div class="step-line h-[2.5px] bg-[#111318] rounded-full mt-2 transition-all"></div>
+        </button>
+
+        <button onclick="setTransferStep(2)" class="step-btn text-left cursor-pointer">
+          <div class="flex items-baseline gap-1 text-[12px] truncate">
+            <span class="font-light text-slate-400">02</span>
+            <span class="step-label font-light text-slate-400">Beneficiary</span>
+          </div>
+          <div class="step-line h-[2px] bg-slate-200 rounded-full mt-2 transition-all"></div>
+        </button>
+
+        <button onclick="setTransferStep(3)" class="step-btn text-left cursor-pointer">
+          <div class="flex items-baseline gap-1 text-[12px] truncate">
+            <span class="font-light text-slate-400">03</span>
+            <span class="step-label font-light text-slate-400">Bank Rou...</span>
+          </div>
+          <div class="step-line h-[2px] bg-slate-200 rounded-full mt-2 transition-all"></div>
+        </button>
+
+        <button onclick="setTransferStep(4)" class="step-btn text-left cursor-pointer">
+          <div class="flex items-baseline gap-1 text-[12px] truncate">
+            <span class="font-light text-slate-400">04</span>
+            <span class="step-label font-light text-slate-400">Review &amp; ...</span>
+          </div>
+          <div class="step-line h-[2px] bg-slate-200 rounded-full mt-2 transition-all"></div>
+        </button>
+      </div>
+
+      <!-- Step 1 Content -->
+      <div id="step-1-panel" class="space-y-4">
+        <!-- Saved Beneficiaries Card -->
+        <div class="bg-white rounded-3xl p-5 border border-slate-200/70 shadow-2xs">
+          <div class="flex items-center justify-between mb-3">
+            <h2 class="text-[15px] font-medium text-[#111318]">Saved Beneficiaries</h2>
+            <button onclick="toggleBeneficiaryForm()" class="text-[13px] font-medium text-[#111318] hover:text-[#2b7de9] transition cursor-pointer">+ Add Beneficiary</button>
+          </div>
+          <div id="beneficiaries-container">
+            <p class="text-[13px] font-light text-slate-500 leading-relaxed">
+              No saved beneficiaries yet. Send a one-time transfer below or save a recipient for fast access.
+            </p>
+          </div>
+          <div id="add-beneficiary-form" class="hidden mt-3 pt-3 border-t border-slate-100 flex gap-2">
+            <input id="beneficiary-name-input" type="text" placeholder="Recipient name &amp; IBAN" class="flex-1 text-[13px] font-light bg-[#f5f6fa] rounded-xl px-3 py-2 focus:outline-none focus:ring-1 focus:ring-slate-300" />
+            <button onclick="saveBeneficiary()" class="px-3.5 py-2 rounded-xl bg-[#111318] text-white text-[12.5px] font-normal cursor-pointer">Save</button>
+          </div>
+        </div>
+
+        <!-- Debit Account Card -->
+        <div class="bg-white rounded-3xl p-5 border border-slate-200/70 shadow-2xs">
+          <div class="flex items-center justify-between mb-3.5">
+            <h2 class="text-[15px] font-medium text-[#111318]">Debit Account</h2>
+            <span class="text-[12px] font-light text-slate-500">Step 1 of 4</span>
+          </div>
+
+          <button onclick="cycleDebitAccount()" class="w-full flex items-center justify-between text-left group cursor-pointer">
+            <div class="flex items-center gap-3.5">
+              <div class="w-11 h-11 rounded-xl bg-[#f1f2f5] border border-slate-200/70 flex items-center justify-center text-[#3b3f46]">
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M21 12V7H5a2 2 0 0 1 0-4h14v4"/>
+                  <path d="M3 5v14a2 2 0 0 0 2 2h16v-5"/>
+                  <path d="M18 12a2 2 0 0 0 0 4h4v-4z"/>
+                </svg>
+              </div>
+              <div>
+                <div id="debit-account-name" class="text-[15px] font-medium text-[#111318]">Everyday Checking</div>
+                <div id="debit-account-avail" class="text-[13px] font-light text-slate-500 tabular-nums">€0.00 available</div>
+              </div>
+            </div>
+            <svg class="w-4 h-4 text-slate-400 group-hover:translate-x-0.5 transition" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M9 18l6-6-6-6"/>
+            </svg>
+          </button>
+        </div>
+
+        <!-- Wire Amount Card -->
+        <div class="bg-white rounded-3xl p-5 border border-slate-200/70 shadow-2xs">
+          <div class="flex items-center justify-between mb-4">
+            <h2 class="text-[15px] font-medium text-[#111318]">Wire Amount</h2>
+            <span id="wire-remaining" class="text-[12.5px] font-light text-slate-500 tabular-nums">Remaining: €0.00</span>
+          </div>
+
+          <div class="flex items-baseline justify-between gap-3 mb-5">
+            <div class="flex items-baseline gap-1.5 flex-1">
+              <span id="wire-symbol" class="text-[32px] font-normal text-[#111318] leading-none">€</span>
+              <input
+                id="wire-amount-input"
+                type="number"
+                min="0"
+                step="50"
+                placeholder="0.00"
+                oninput="updateWireSummary()"
+                class="w-full bg-transparent text-[34px] font-light text-[#111318] placeholder-slate-300 focus:outline-none tabular-nums leading-none"
+              />
+            </div>
+            <button onclick="cycleWireCurrency()" id="wire-currency-btn" class="text-[13px] font-medium text-[#111318] tracking-wide px-2.5 py-1 rounded-lg bg-[#f1f2f5] hover:bg-slate-200/70 transition cursor-pointer">
+              EUR
+            </button>
+          </div>
+
+          <!-- Preset Chips -->
+          <div class="grid grid-cols-4 gap-2 mb-5">
+            <button onclick="setWirePreset(50)" class="preset-chip py-2 rounded-xl text-[13px] font-normal text-slate-700 hover:bg-[#f1f2f5] transition tabular-nums cursor-pointer">€50</button>
+            <button onclick="setWirePreset(100)" class="preset-chip py-2 rounded-xl text-[13px] font-normal text-slate-700 hover:bg-[#f1f2f5] transition tabular-nums cursor-pointer">€100</button>
+            <button onclick="setWirePreset(250)" class="preset-chip py-2 rounded-xl text-[13px] font-normal text-slate-700 hover:bg-[#f1f2f5] transition tabular-nums cursor-pointer">€250</button>
+            <button onclick="setWirePreset(500)" class="preset-chip py-2 rounded-xl text-[13px] font-normal text-slate-700 hover:bg-[#f1f2f5] transition tabular-nums cursor-pointer">€500</button>
+          </div>
+
+          <!-- Fee & Speed Row -->
+          <div class="flex items-center justify-between text-[13px] font-light text-slate-500 mb-4 pt-3 border-t border-slate-100">
+            <span id="wire-fee-label" class="tabular-nums">Wire Fee: €0.00</span>
+            <span class="inline-flex items-center gap-1 text-[#111318] font-normal">
+              <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/>
+              </svg>
+              SWIFT Priority
+            </span>
+          </div>
+
+          <!-- Primary CTA -->
+          <button onclick="setTransferStep(2)" class="w-full py-3.5 rounded-2xl bg-[#0e1015] hover:bg-[#1d2230] active:scale-[0.99] text-white text-[14.5px] font-normal flex items-center justify-center gap-2 transition shadow-sm cursor-pointer">
+            <span>Continue to Beneficiary</span>
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M9 18l6-6-6-6"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Steps 2–4 Panel -->
+      <div id="step-other-panel" class="hidden bg-white rounded-3xl p-5 border border-slate-200/70 space-y-4">
+        <div id="step-other-content" class="text-[13.5px] font-light text-slate-600 space-y-3"></div>
+        <div class="flex gap-2 pt-2">
+          <button onclick="prevTransferStep()" class="flex-1 py-3 rounded-2xl bg-[#f1f2f5] text-[#111318] text-[13.5px] font-normal cursor-pointer">Back</button>
+          <button id="step-next-btn" onclick="nextTransferStep()" class="flex-1 py-3 rounded-2xl bg-[#0e1015] text-white text-[13.5px] font-normal cursor-pointer">Continue</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Language & Help Floating Controls -->
+    <div class="absolute bottom-24 left-4 z-20">
+      <button onclick="cycleLocale()" class="h-10 px-3 rounded-xl bg-white border border-slate-200/90 shadow-md flex items-center gap-2 text-[13px] font-medium text-[#111318] cursor-pointer">
+        <span id="locale-flag">🇺🇸</span>
+        <span id="locale-code">EN</span>
+        <span class="text-[10px] text-slate-500">^</span>
+      </button>
+    </div>
+
+    <button onclick="showToast('Wire support: 24/7 SWIFT desk')" class="absolute bottom-24 right-4 z-20 w-9 h-9 rounded-full bg-white border border-slate-200/90 shadow-md flex items-center justify-center text-[13px] font-medium text-[#111318] cursor-pointer" title="Help">
+      ?
+    </button>
+
+    <!-- Bottom Navigation Bar -->
+    <nav id="bottom-nav" class="bottom-nav-glass absolute bottom-7 left-3 right-3 rounded-[26px] px-2 py-2.5 flex items-center justify-around z-20">
+      <button data-nav="overview" class="nav-btn relative z-10 flex flex-col items-center gap-1 px-2 py-1 text-[#374151] hover:text-[#2b7de9] transition-colors cursor-pointer">
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/>
+          <rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>
+        </svg>
+        <span class="text-[11px] font-normal leading-none">Overview</span>
+      </button>
+
+      <button data-nav="transfer" class="nav-btn relative z-10 flex flex-col items-center gap-1 px-2 py-1 text-[#2b7de9] transition-colors cursor-pointer">
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M22 2L11 13"/><path d="M22 2L15 22l-4-9-9-4 20-7z"/>
+        </svg>
+        <span class="text-[11px] font-medium leading-none">Transfer</span>
+      </button>
+
+      <button data-nav="cards" class="nav-btn relative z-10 flex flex-col items-center gap-1 px-2 py-1 text-[#374151] hover:text-[#2b7de9] transition-colors cursor-pointer">
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="2" y="5" width="20" height="14" rx="2.5"/><path d="M2 10h20"/><path d="M6 15h4"/>
+        </svg>
+        <span class="text-[11px] font-normal leading-none">Cards</span>
+      </button>
+
+      <button data-nav="activity" class="nav-btn relative z-10 flex flex-col items-center gap-1 px-2 py-1 text-[#374151] hover:text-[#2b7de9] transition-colors cursor-pointer">
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M7 8h11"/><path d="M15 5l3 3-3 3"/><path d="M17 16H6"/><path d="M9 13l-3 3 3 3"/>
+        </svg>
+        <span class="text-[11px] font-normal leading-none">Activity</span>
+      </button>
+
+      <button data-nav="services" class="nav-btn relative z-10 flex flex-col items-center gap-1 px-2 py-1 text-[#374151] hover:text-[#2b7de9] transition-colors cursor-pointer">
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="3" width="18" height="18" rx="3"/><path d="M12 3v18"/><path d="M3 12h18"/>
+        </svg>
+        <span class="text-[11px] font-normal leading-none">Services</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="fixed bottom-28 left-1/2 -translate-x-1/2 bg-[#111318] text-white text-[13px] font-light px-4 py-2 rounded-full shadow-lg opacity-0 pointer-events-none transition-all duration-300 translate-y-2 z-30">
+    Notice
+  </div>
+
+  <script>
+    const debitAccounts = [
+      { name: 'Everyday Checking', amount: 0, symbol: '€', code: 'EUR' },
+      { name: 'USD Treasury', amount: 858000, symbol: '$', code: 'USD' },
+      { name: 'Euro Reserve', amount: 118400, symbol: '€', code: 'EUR' }
+    ];
+    const locales = [
+      { flag: '🇺🇸', code: 'EN' },
+      { flag: '🇩🇪', code: 'DE' },
+      { flag: '🇫🇷', code: 'FR' }
+    ];
+
+    let debitIdx = 0;
+    let localeIdx = 0;
+    let transferStep = 1;
+    const savedBeneficiaries = [];
+
+    function fmt(val, symbol) {
+      return symbol + Number(val || 0).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    }
+
+    function syncDebitUI() {
+      const acc = debitAccounts[debitIdx];
+      document.getElementById('debit-account-name').textContent = acc.name;
+      document.getElementById('debit-account-avail').textContent = `${fmt(acc.amount, acc.symbol)} available`;
+      document.getElementById('wire-symbol').textContent = acc.symbol;
+      document.getElementById('wire-currency-btn').textContent = acc.code;
+      document.querySelectorAll('.preset-chip').forEach((chip, i) => {
+        chip.textContent = `${acc.symbol}${[50, 100, 250, 500][i]}`;
+      });
+      updateWireSummary();
+    }
+
+    function cycleDebitAccount() {
+      debitIdx = (debitIdx + 1) % debitAccounts.length;
+      syncDebitUI();
+    }
+
+    function cycleWireCurrency() {
+      cycleDebitAccount();
+    }
+
+    function setWirePreset(val) {
+      document.getElementById('wire-amount-input').value = val;
+      updateWireSummary();
+    }
+
+    function updateWireSummary() {
+      const acc = debitAccounts[debitIdx];
+      const val = Math.max(0, parseFloat(document.getElementById('wire-amount-input').value || 0));
+      const rem = Math.max(0, acc.amount - val);
+      const fee = val > 0 ? 15 : 0;
+      document.getElementById('wire-remaining').textContent = `Remaining: ${fmt(rem, acc.symbol)}`;
+      document.getElementById('wire-fee-label').textContent = `Wire Fee: ${fmt(fee, acc.symbol)}`;
+    }
+
+    function toggleBeneficiaryForm() {
+      document.getElementById('add-beneficiary-form').classList.toggle('hidden');
+    }
+
+    function saveBeneficiary() {
+      const input = document.getElementById('beneficiary-name-input');
+      const val = input.value.trim();
+      if (!val) return;
+      savedBeneficiaries.push(val);
+      input.value = '';
+      toggleBeneficiaryForm();
+      document.getElementById('beneficiaries-container').innerHTML = savedBeneficiaries.map(b => `
+        <div class="text-[13px] font-normal text-[#111318] bg-[#f5f6fa] rounded-xl px-3 py-2 mb-1.5">${b}</div>
+      `).join('');
+    }
+
+    function setTransferStep(step) {
+      transferStep = step;
+      document.querySelectorAll('.step-btn').forEach((btn, idx) => {
+        const active = idx + 1 === step;
+        const label = btn.querySelector('.step-label');
+        const line = btn.querySelector('.step-line');
+        label.className = `step-label ${active ? 'font-medium text-[#111318]' : 'font-light text-slate-400'}`;
+        line.className = `step-line rounded-full mt-2 transition-all ${active ? 'h-[2.5px] bg-[#111318]' : 'h-[2px] bg-slate-200'}`;
+      });
+
+      const step1 = document.getElementById('step-1-panel');
+      const other = document.getElementById('step-other-panel');
+      const content = document.getElementById('step-other-content');
+      const nextBtn = document.getElementById('step-next-btn');
+
+      if (step === 1) {
+        step1.classList.remove('hidden');
+        other.classList.add('hidden');
+        return;
+      }
+
+      step1.classList.add('hidden');
+      other.classList.remove('hidden');
+      const acc = debitAccounts[debitIdx];
+      const amount = parseFloat(document.getElementById('wire-amount-input').value || 0);
+
+      if (step === 2) {
+        content.innerHTML = `<div class="font-medium text-[#111318]">Step 2 · Beneficiary Details</div><input type="text" placeholder="Full legal name" class="w-full bg-[#f5f6fa] rounded-xl px-3.5 py-2.5 text-[13px] focus:outline-none"/><input type="text" placeholder="IBAN / Account number" class="w-full bg-[#f5f6fa] rounded-xl px-3.5 py-2.5 text-[13px] focus:outline-none"/>`;
+        nextBtn.textContent = 'Continue';
+      } else if (step === 3) {
+        content.innerHTML = `<div class="font-medium text-[#111318]">Step 3 · Bank Routing</div><input type="text" placeholder="SWIFT / BIC code" class="w-full bg-[#f5f6fa] rounded-xl px-3.5 py-2.5 text-[13px] focus:outline-none"/><input type="text" placeholder="Bank name &amp; city" class="w-full bg-[#f5f6fa] rounded-xl px-3.5 py-2.5 text-[13px] focus:outline-none"/>`;
+        nextBtn.textContent = 'Review';
+      } else {
+        content.innerHTML = `<div class="font-medium text-[#111318]">Step 4 · Review &amp; Confirm</div><div class="bg-[#f5f6fa] rounded-2xl p-3.5 space-y-1.5"><div class="flex justify-between"><span>From</span><span class="text-[#111318]">${acc.name}</span></div><div class="flex justify-between"><span>Amount</span><span class="text-[#111318] tabular-nums">${fmt(amount, acc.symbol)}</span></div><div class="flex justify-between"><span>Route</span><span class="text-[#111318]">SWIFT Priority</span></div></div>`;
+        nextBtn.textContent = 'Send Wire';
+      }
+    }
+
+    function prevTransferStep() { setTransferStep(Math.max(1, transferStep - 1)); }
+    function nextTransferStep() {
+      if (transferStep < 4) setTransferStep(transferStep + 1);
+      else { showToast('Wire transfer queued'); setTransferStep(1); }
+    }
+
+    function cycleLocale() {
+      localeIdx = (localeIdx + 1) % locales.length;
+      document.getElementById('locale-flag').textContent = locales[localeIdx].flag;
+      document.getElementById('locale-code').textContent = locales[localeIdx].code;
+    }
+
+    function toggleNotifications() {
+      document.getElementById('notifications-popover').classList.toggle('hidden');
+    }
+
+    function showToast(text) {
+      const toast = document.getElementById('toast');
+      toast.textContent = text;
+      toast.classList.remove('opacity-0', 'translate-y-2');
+      toast.classList.add('opacity-100', 'translate-y-0');
+      setTimeout(() => {
+        toast.classList.add('opacity-0', 'translate-y-2');
+        toast.classList.remove('opacity-100', 'translate-y-0');
+      }, 1800);
+    }
+
+    document.querySelectorAll('.mode-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.mode-btn').forEach(b => {
+          b.className = 'mode-btn py-2.5 rounded-xl text-[13px] font-normal text-slate-600 hover:text-[#111318] transition cursor-pointer';
+        });
+        btn.className = 'mode-btn py-2.5 rounded-xl text-[13px] font-medium bg-white text-[#111318] shadow-xs transition cursor-pointer';
+      });
+    });
+
+    document.querySelectorAll('.nav-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.nav-btn').forEach(b => {
+          b.classList.remove('text-[#2b7de9]');
+          b.classList.add('text-[#374151]');
+          b.querySelector('span').className = 'text-[11px] font-normal leading-none';
+        });
+        btn.classList.remove('text-[#374151]');
+        btn.classList.add('text-[#2b7de9]');
+        btn.querySelector('span').className = 'text-[11px] font-medium leading-none';
+        showToast(`Switched to ${btn.dataset.nav}`);
+      });
+    });
+
+    syncDebitUI();
+  </script>
+</body>
+</html>

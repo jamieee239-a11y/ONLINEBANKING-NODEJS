@@ -62,7 +62,7 @@
       <!-- Top Bar -->
       <div class="flex items-center justify-between mb-5">
         <div class="flex items-center gap-3">
-          <button onclick="showToast('Back to previous screen')" class="w-9 h-9 rounded-full hover:bg-slate-200/70 flex items-center justify-center text-[#111318] transition cursor-pointer" title="Back">
+          <button onclick="setTransferStep(1)" class="w-9 h-9 rounded-full hover:bg-slate-200/70 flex items-center justify-center text-[#111318] transition cursor-pointer" title="Back">
             <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
               <path d="M15 18l-6-6 6-6"/>
             </svg>
@@ -70,35 +70,8 @@
           <h1 class="text-[19px] font-medium text-[#111318] tracking-tight">Transfer Money</h1>
         </div>
 
-        <div class="flex items-center gap-2.5 relative">
-          <button onclick="toggleNotifications()" class="relative w-10 h-10 rounded-full bg-white border border-slate-200/80 flex items-center justify-center text-[#111318] shadow-xs hover:bg-slate-50 transition cursor-pointer" title="Notifications">
-            <svg class="w-[18px] h-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/>
-              <path d="M13.73 21a2 2 0 0 1-3.46 0"/>
-            </svg>
-            <span class="absolute top-2.5 right-2.5 w-1.5 h-1.5 rounded-full bg-[#2b7de9]"></span>
-          </button>
-          <div class="w-10 h-10 rounded-full overflow-hidden border border-slate-200 bg-gradient-to-br from-rose-500 to-fuchsia-700 flex items-center justify-center text-white text-[12px] font-medium shrink-0">
-            IG
-          </div>
-
-          <!-- Notifications Popover -->
-          <div id="notifications-popover" class="hidden absolute top-12 right-0 w-72 rounded-2xl bg-[#111524]/95 border border-white/15 backdrop-blur-xl p-3.5 shadow-2xl z-30 text-left text-white">
-            <div class="flex items-center justify-between mb-2">
-              <span class="text-[12.5px] font-medium">Notifications</span>
-              <button onclick="toggleNotifications()" class="text-[11px] text-white/60 hover:text-white cursor-pointer">Close</button>
-            </div>
-            <div class="space-y-2 text-[12px] font-light text-white/80">
-              <div class="rounded-xl bg-white/5 px-3 py-2">
-                <div class="font-normal text-white">Wire Desk</div>
-                <div class="text-[11px] text-white/65 mt-0.5">SWIFT Priority cutoff is 4:00 PM EST.</div>
-              </div>
-              <div class="rounded-xl bg-white/5 px-3 py-2">
-                <div class="font-normal text-white">FX Rate Update</div>
-                <div class="text-[11px] text-white/65 mt-0.5">EUR/USD live quote ready.</div>
-              </div>
-            </div>
-          </div>
+        <div class="w-10 h-10 rounded-full overflow-hidden border border-slate-200 bg-gradient-to-br from-rose-500 to-fuchsia-700 flex items-center justify-center text-white text-[12px] font-medium shrink-0">
+          IG
         </div>
       </div>
 
@@ -265,16 +238,8 @@
       </div>
     </div>
 
-    <!-- Language & Help Floating Controls -->
-    <div class="absolute bottom-24 left-4 z-20">
-      <button onclick="cycleLocale()" class="h-10 px-3 rounded-xl bg-white border border-slate-200/90 shadow-md flex items-center gap-2 text-[13px] font-medium text-[#111318] cursor-pointer">
-        <span id="locale-flag">🇺🇸</span>
-        <span id="locale-code">EN</span>
-        <span class="text-[10px] text-slate-500">^</span>
-      </button>
-    </div>
-
-    <button onclick="showToast('Wire support: 24/7 SWIFT desk')" class="absolute bottom-24 right-4 z-20 w-9 h-9 rounded-full bg-white border border-slate-200/90 shadow-md flex items-center justify-center text-[13px] font-medium text-[#111318] cursor-pointer" title="Help">
+    <!-- Help Floating Control -->
+    <button onclick="toggleHelp()" class="absolute bottom-24 right-4 z-20 w-9 h-9 rounded-full bg-white border border-slate-200/90 shadow-md flex items-center justify-center text-[13px] font-medium text-[#111318] cursor-pointer" title="Help">
       ?
     </button>
 
@@ -304,7 +269,8 @@
 
       <button data-nav="activity" class="nav-btn relative z-10 flex flex-col items-center gap-1 px-2 py-1 text-[#374151] hover:text-[#2b7de9] transition-colors cursor-pointer">
         <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M7 8h11"/><path d="M15 5l3 3-3 3"/><path d="M17 16H6"/><path d="M9 13l-3 3 3 3"/>
+          <path d="M7 8h11"/><path d="M15 5l3 3-3 3"/>
+          <path d="M17 16H6"/><path d="M9 13l-3 3 3 3"/>
         </svg>
         <span class="text-[11px] font-normal leading-none">Activity</span>
       </button>
@@ -318,9 +284,13 @@
     </nav>
   </div>
 
-  <!-- Toast -->
-  <div id="toast" class="fixed bottom-28 left-1/2 -translate-x-1/2 bg-[#111318] text-white text-[13px] font-light px-4 py-2 rounded-full shadow-lg opacity-0 pointer-events-none transition-all duration-300 translate-y-2 z-30">
-    Notice
+  <!-- Help Sheet -->
+  <div id="help-sheet" class="hidden fixed bottom-28 right-6 w-64 rounded-2xl bg-[#111524]/95 border border-white/15 backdrop-blur-xl p-3.5 shadow-2xl z-30 text-white text-[12px] font-light">
+    <div class="flex items-center justify-between mb-1.5">
+      <span class="font-medium text-white">SWIFT Priority</span>
+      <button onclick="toggleHelp()" class="text-[11px] text-white/60 hover:text-white cursor-pointer">Close</button>
+    </div>
+    <p class="text-white/75 leading-relaxed">Same-day international wire cutoff is 4:00 PM EST.</p>
   </div>
 
   <script>
@@ -329,14 +299,8 @@
       { name: 'USD Treasury', amount: 858000, symbol: '$', code: 'USD' },
       { name: 'Euro Reserve', amount: 118400, symbol: '€', code: 'EUR' }
     ];
-    const locales = [
-      { flag: '🇺🇸', code: 'EN' },
-      { flag: '🇩🇪', code: 'DE' },
-      { flag: '🇫🇷', code: 'FR' }
-    ];
 
     let debitIdx = 0;
-    let localeIdx = 0;
     let transferStep = 1;
     const savedBeneficiaries = [];
 
@@ -436,28 +400,15 @@
     function prevTransferStep() { setTransferStep(Math.max(1, transferStep - 1)); }
     function nextTransferStep() {
       if (transferStep < 4) setTransferStep(transferStep + 1);
-      else { showToast('Wire transfer queued'); setTransferStep(1); }
+      else {
+        document.getElementById('wire-amount-input').value = '';
+        updateWireSummary();
+        setTransferStep(1);
+      }
     }
 
-    function cycleLocale() {
-      localeIdx = (localeIdx + 1) % locales.length;
-      document.getElementById('locale-flag').textContent = locales[localeIdx].flag;
-      document.getElementById('locale-code').textContent = locales[localeIdx].code;
-    }
-
-    function toggleNotifications() {
-      document.getElementById('notifications-popover').classList.toggle('hidden');
-    }
-
-    function showToast(text) {
-      const toast = document.getElementById('toast');
-      toast.textContent = text;
-      toast.classList.remove('opacity-0', 'translate-y-2');
-      toast.classList.add('opacity-100', 'translate-y-0');
-      setTimeout(() => {
-        toast.classList.add('opacity-0', 'translate-y-2');
-        toast.classList.remove('opacity-100', 'translate-y-0');
-      }, 1800);
+    function toggleHelp() {
+      document.getElementById('help-sheet').classList.toggle('hidden');
     }
 
     document.querySelectorAll('.mode-btn').forEach(btn => {
@@ -479,7 +430,6 @@
         btn.classList.remove('text-[#374151]');
         btn.classList.add('text-[#2b7de9]');
         btn.querySelector('span').className = 'text-[11px] font-medium leading-none';
-        showToast(`Switched to ${btn.dataset.nav}`);
       });
     });
 

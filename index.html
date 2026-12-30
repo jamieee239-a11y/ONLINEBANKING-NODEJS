@@ -12,9 +12,41 @@
     body {
       font-family: 'Inter', sans-serif;
     }
-    .hero-gradient {
-      background: linear-gradient(180deg, #0b1131 0%, #1c285d 38%, #5b6ca8 72%, #a5b4d9 100%);
+
+    /* Animated Color-Blending Hero & Fixed Header */
+    @keyframes colorBlend {
+      0% {
+        background-position: 0% 50%;
+      }
+      50% {
+        background-position: 100% 50%;
+      }
+      100% {
+        background-position: 0% 50%;
+      }
     }
+
+    .hero-gradient {
+      background: linear-gradient(160deg, #0b1131 0%, #1c285d 32%, #4a5c9e 64%, #7e92c8 85%, #a5b4d9 100%);
+      background-size: 200% 200%;
+      animation: colorBlend 12s ease-in-out infinite;
+    }
+
+    .fixed-header-bg {
+      background: linear-gradient(135deg, rgba(11, 17, 49, 0.94) 0%, rgba(28, 40, 93, 0.92) 50%, rgba(56, 72, 134, 0.9) 100%);
+      background-size: 200% 200%;
+      animation: colorBlend 12s ease-in-out infinite;
+      backdrop-filter: blur(20px) saturate(140%);
+      -webkit-backdrop-filter: blur(20px) saturate(140%);
+      transition: box-shadow 0.35s ease, border-color 0.35s ease, background-color 0.35s ease;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.0);
+    }
+
+    .fixed-header-bg.scrolled {
+      border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+      box-shadow: 0 12px 28px rgba(11, 17, 49, 0.28);
+    }
+
     .no-scrollbar::-webkit-scrollbar {
       display: none;
     }
@@ -110,127 +142,130 @@
   <!-- Mobile Frame -->
   <div class="relative w-full max-w-[400px] bg-white sm:rounded-[32px] overflow-hidden shadow-2xl flex flex-col h-screen sm:h-[844px]">
 
+    <!-- Fixed Top Header (Search + Actions + Account Tabs) -->
+    <header id="fixed-header" class="fixed-header-bg shrink-0 px-5 pt-5 pb-2.5 text-white z-30 relative">
+      <!-- Header Search + Messages + Notifications -->
+      <div class="relative flex items-center gap-2.5 mb-4 animate-fade-up">
+        <div class="flex-1 h-11 rounded-full bg-[#111524]/70 border border-white/10 px-4 flex items-center gap-2.5 backdrop-blur-md focus-within:border-white/30 transition">
+          <svg class="w-4 h-4 text-white/55 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="7"/>
+            <path d="M21 21l-4.35-4.35"/>
+          </svg>
+          <input
+            id="header-search"
+            type="text"
+            placeholder="Search"
+            class="w-full bg-transparent text-[14px] font-light text-white placeholder-white/55 focus:outline-none"
+          />
+          <button id="clear-search" onclick="clearSearch()" class="hidden text-white/50 hover:text-white text-xs cursor-pointer">✕</button>
+        </div>
+
+        <button onclick="togglePopover('messages')" class="relative w-11 h-11 rounded-full bg-[#111524]/70 border border-white/10 hover:bg-[#1a2036] flex items-center justify-center shrink-0 transition cursor-pointer" title="Messages">
+          <svg class="w-[18px] h-[18px] text-white/85" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+            <path d="M8 9h8"/>
+            <path d="M8 13h5"/>
+          </svg>
+        </button>
+
+        <button onclick="togglePopover('notifications')" class="relative w-11 h-11 rounded-full bg-[#111524]/70 border border-white/10 hover:bg-[#1a2036] flex items-center justify-center shrink-0 transition cursor-pointer" title="Notifications">
+          <svg class="w-[18px] h-[18px] text-white/85" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/>
+            <path d="M13.73 21a2 2 0 0 1-3.46 0"/>
+          </svg>
+          <span class="absolute top-2.5 right-3 w-1.5 h-1.5 rounded-full bg-[#60a5fa]"></span>
+        </button>
+
+        <!-- Messages / Notifications Popover -->
+        <div id="header-popover" class="hidden absolute top-13 right-0 w-72 rounded-2xl bg-[#111524]/95 border border-white/15 backdrop-blur-xl p-3.5 shadow-2xl z-50 text-left">
+          <div class="flex items-center justify-between mb-2.5">
+            <span id="popover-title" class="text-[12.5px] font-medium text-white">Notifications</span>
+            <button onclick="closePopover()" class="text-[11px] text-white/50 hover:text-white cursor-pointer">Close</button>
+          </div>
+          <div id="popover-body" class="space-y-2 text-[12px] font-light text-white/80"></div>
+        </div>
+      </div>
+
+      <!-- Account Tabs (Fixed) -->
+      <div class="flex items-start justify-between gap-2 pb-1 overflow-x-auto no-scrollbar animate-fade-up" style="animation-delay: 0.05s;" id="account-tabs">
+        <!-- USD Tab -->
+        <button data-tab="usd" class="tab-btn relative flex flex-col pb-2.5 min-w-[114px] cursor-pointer text-left transition-all duration-300 opacity-100">
+          <div class="flex items-center gap-2.5">
+            <div class="w-8 h-8 rounded-full overflow-hidden shrink-0 border border-white/10">
+              <svg viewBox="0 0 32 32" class="w-full h-full">
+                <rect width="32" height="32" fill="#B22234"/>
+                <path d="M0 4.5h32M0 9.5h32M0 14.5h32M0 19.5h32M0 24.5h32M0 29.5h32" stroke="#fff" stroke-width="2.4"/>
+                <rect width="15" height="16" fill="#3C3B6E"/>
+                <g fill="#fff">
+                  <circle cx="3" cy="3" r="0.9"/><circle cx="7.5" cy="3" r="0.9"/><circle cx="12" cy="3" r="0.9"/>
+                  <circle cx="5.2" cy="6" r="0.9"/><circle cx="9.8" cy="6" r="0.9"/>
+                  <circle cx="3" cy="9" r="0.9"/><circle cx="7.5" cy="9" r="0.9"/><circle cx="12" cy="9" r="0.9"/>
+                  <circle cx="5.2" cy="12" r="0.9"/><circle cx="9.8" cy="12" r="0.9"/>
+                </g>
+              </svg>
+            </div>
+            <div class="leading-tight">
+              <div class="text-[12px] text-white/75 font-light">USD</div>
+              <div class="text-[13px] font-normal tracking-tight tabular-nums">$858,000.00</div>
+            </div>
+          </div>
+          <div class="active-bar absolute bottom-0 left-0 right-0 h-[2px] bg-white rounded-full transition-all duration-300"></div>
+        </button>
+
+        <!-- Checking Tab -->
+        <button data-tab="checking" class="tab-btn relative flex flex-col pb-2.5 min-w-[114px] cursor-pointer text-left transition-all duration-300 opacity-70 hover:opacity-100">
+          <div class="flex items-center gap-2.5">
+            <div class="w-8 h-8 rounded-full bg-[#24499d] flex items-center justify-center shrink-0">
+              <span class="text-[#f7d046] font-normal text-lg leading-none">$</span>
+            </div>
+            <div class="leading-tight">
+              <div class="text-[12px] text-white/70 font-light">Checking</div>
+              <div class="text-[13px] font-normal tracking-tight text-white/90 tabular-nums">$42,850.00</div>
+            </div>
+          </div>
+          <div class="active-bar hidden absolute bottom-0 left-0 right-0 h-[2px] bg-white rounded-full transition-all duration-300"></div>
+        </button>
+
+        <!-- Euro Tab -->
+        <button data-tab="euro" class="tab-btn relative flex flex-col pb-2.5 min-w-[114px] cursor-pointer text-left transition-all duration-300 opacity-70 hover:opacity-100">
+          <div class="flex items-center gap-2.5">
+            <div class="w-8 h-8 rounded-full overflow-hidden shrink-0 border border-white/10 bg-[#003399] flex items-center justify-center">
+              <svg viewBox="0 0 32 32" class="w-full h-full">
+                <rect width="32" height="32" fill="#003399"/>
+                <g fill="#FFCC00" transform="translate(16,16)">
+                  <circle cx="0" cy="-9" r="1.2"/>
+                  <circle cx="4.5" cy="-7.8" r="1.2"/>
+                  <circle cx="7.8" cy="-4.5" r="1.2"/>
+                  <circle cx="9" cy="0" r="1.2"/>
+                  <circle cx="7.8" cy="4.5" r="1.2"/>
+                  <circle cx="4.5" cy="7.8" r="1.2"/>
+                  <circle cx="0" cy="9" r="1.2"/>
+                  <circle cx="-4.5" cy="7.8" r="1.2"/>
+                  <circle cx="-7.8" cy="4.5" r="1.2"/>
+                  <circle cx="-9" cy="0" r="1.2"/>
+                  <circle cx="-7.8" cy="-4.5" r="1.2"/>
+                  <circle cx="-4.5" cy="-7.8" r="1.2"/>
+                </g>
+              </svg>
+            </div>
+            <div class="leading-tight">
+              <div class="text-[12px] text-white/70 font-light">Euro</div>
+              <div class="text-[13px] font-normal tracking-tight text-white/90 tabular-nums">€118,400.00</div>
+            </div>
+          </div>
+          <div class="active-bar hidden absolute bottom-0 left-0 right-0 h-[2px] bg-white rounded-full transition-all duration-300"></div>
+        </button>
+      </div>
+    </header>
+
     <!-- Scrollable Content -->
     <div id="scroll-container" class="flex-1 overflow-y-auto no-scrollbar pb-32">
 
-      <!-- Top Gradient Section -->
+      <!-- Top Gradient Section (Scrolls smoothly beneath fixed header) -->
       <div class="hero-gradient px-5 pt-5 pb-8 text-white">
 
-        <!-- Header Search + Messages + Notifications -->
-        <div class="relative flex items-center gap-2.5 mb-5 animate-fade-up">
-          <div class="flex-1 h-11 rounded-full bg-[#111524]/75 border border-white/10 px-4 flex items-center gap-2.5 backdrop-blur-md focus-within:border-white/30 transition">
-            <svg class="w-4 h-4 text-white/55 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-              <circle cx="11" cy="11" r="7"/>
-              <path d="M21 21l-4.35-4.35"/>
-            </svg>
-            <input
-              id="header-search"
-              type="text"
-              placeholder="Search"
-              class="w-full bg-transparent text-[14px] font-light text-white placeholder-white/55 focus:outline-none"
-            />
-            <button id="clear-search" onclick="clearSearch()" class="hidden text-white/50 hover:text-white text-xs cursor-pointer">✕</button>
-          </div>
-
-          <button onclick="togglePopover('messages')" class="relative w-11 h-11 rounded-full bg-[#111524]/75 border border-white/10 hover:bg-[#1a2036] flex items-center justify-center shrink-0 transition cursor-pointer" title="Messages">
-            <svg class="w-[18px] h-[18px] text-white/85" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
-              <path d="M8 9h8"/>
-              <path d="M8 13h5"/>
-            </svg>
-          </button>
-
-          <button onclick="togglePopover('notifications')" class="relative w-11 h-11 rounded-full bg-[#111524]/75 border border-white/10 hover:bg-[#1a2036] flex items-center justify-center shrink-0 transition cursor-pointer" title="Notifications">
-            <svg class="w-[18px] h-[18px] text-white/85" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/>
-              <path d="M13.73 21a2 2 0 0 1-3.46 0"/>
-            </svg>
-            <span class="absolute top-2.5 right-3 w-1.5 h-1.5 rounded-full bg-[#60a5fa]"></span>
-          </button>
-
-          <!-- Messages / Notifications Popover -->
-          <div id="header-popover" class="hidden absolute top-13 right-0 w-72 rounded-2xl bg-[#111524]/95 border border-white/15 backdrop-blur-xl p-3.5 shadow-2xl z-30 text-left">
-            <div class="flex items-center justify-between mb-2.5">
-              <span id="popover-title" class="text-[12.5px] font-medium text-white">Notifications</span>
-              <button onclick="closePopover()" class="text-[11px] text-white/50 hover:text-white cursor-pointer">Close</button>
-            </div>
-            <div id="popover-body" class="space-y-2 text-[12px] font-light text-white/80"></div>
-          </div>
-        </div>
-
-        <!-- Account Tabs -->
-        <div class="flex items-start justify-between gap-2 pb-2 overflow-x-auto no-scrollbar animate-fade-up" style="animation-delay: 0.05s;" id="account-tabs">
-          <!-- USD Tab -->
-          <button data-tab="usd" class="tab-btn relative flex flex-col pb-3 min-w-[114px] cursor-pointer text-left transition-all duration-300 opacity-100">
-            <div class="flex items-center gap-2.5">
-              <div class="w-8 h-8 rounded-full overflow-hidden shrink-0 border border-white/10">
-                <svg viewBox="0 0 32 32" class="w-full h-full">
-                  <rect width="32" height="32" fill="#B22234"/>
-                  <path d="M0 4.5h32M0 9.5h32M0 14.5h32M0 19.5h32M0 24.5h32M0 29.5h32" stroke="#fff" stroke-width="2.4"/>
-                  <rect width="15" height="16" fill="#3C3B6E"/>
-                  <g fill="#fff">
-                    <circle cx="3" cy="3" r="0.9"/><circle cx="7.5" cy="3" r="0.9"/><circle cx="12" cy="3" r="0.9"/>
-                    <circle cx="5.2" cy="6" r="0.9"/><circle cx="9.8" cy="6" r="0.9"/>
-                    <circle cx="3" cy="9" r="0.9"/><circle cx="7.5" cy="9" r="0.9"/><circle cx="12" cy="9" r="0.9"/>
-                    <circle cx="5.2" cy="12" r="0.9"/><circle cx="9.8" cy="12" r="0.9"/>
-                  </g>
-                </svg>
-              </div>
-              <div class="leading-tight">
-                <div class="text-[12px] text-white/75 font-light">USD</div>
-                <div class="text-[13px] font-normal tracking-tight tabular-nums">$858,000.00</div>
-              </div>
-            </div>
-            <div class="active-bar absolute bottom-0 left-0 right-0 h-[2px] bg-white rounded-full transition-all duration-300"></div>
-          </button>
-
-          <!-- Checking Tab -->
-          <button data-tab="checking" class="tab-btn relative flex flex-col pb-3 min-w-[114px] cursor-pointer text-left transition-all duration-300 opacity-70 hover:opacity-100">
-            <div class="flex items-center gap-2.5">
-              <div class="w-8 h-8 rounded-full bg-[#24499d] flex items-center justify-center shrink-0">
-                <span class="text-[#f7d046] font-normal text-lg leading-none">$</span>
-              </div>
-              <div class="leading-tight">
-                <div class="text-[12px] text-white/70 font-light">Checking</div>
-                <div class="text-[13px] font-normal tracking-tight text-white/90 tabular-nums">$42,850.00</div>
-              </div>
-            </div>
-            <div class="active-bar hidden absolute bottom-0 left-0 right-0 h-[2px] bg-white rounded-full transition-all duration-300"></div>
-          </button>
-
-          <!-- Euro Tab -->
-          <button data-tab="euro" class="tab-btn relative flex flex-col pb-3 min-w-[114px] cursor-pointer text-left transition-all duration-300 opacity-70 hover:opacity-100">
-            <div class="flex items-center gap-2.5">
-              <div class="w-8 h-8 rounded-full overflow-hidden shrink-0 border border-white/10 bg-[#003399] flex items-center justify-center">
-                <svg viewBox="0 0 32 32" class="w-full h-full">
-                  <rect width="32" height="32" fill="#003399"/>
-                  <g fill="#FFCC00" transform="translate(16,16)">
-                    <circle cx="0" cy="-9" r="1.2"/>
-                    <circle cx="4.5" cy="-7.8" r="1.2"/>
-                    <circle cx="7.8" cy="-4.5" r="1.2"/>
-                    <circle cx="9" cy="0" r="1.2"/>
-                    <circle cx="7.8" cy="4.5" r="1.2"/>
-                    <circle cx="4.5" cy="7.8" r="1.2"/>
-                    <circle cx="0" cy="9" r="1.2"/>
-                    <circle cx="-4.5" cy="7.8" r="1.2"/>
-                    <circle cx="-7.8" cy="4.5" r="1.2"/>
-                    <circle cx="-9" cy="0" r="1.2"/>
-                    <circle cx="-7.8" cy="-4.5" r="1.2"/>
-                    <circle cx="-4.5" cy="-7.8" r="1.2"/>
-                  </g>
-                </svg>
-              </div>
-              <div class="leading-tight">
-                <div class="text-[12px] text-white/70 font-light">Euro</div>
-                <div class="text-[13px] font-normal tracking-tight text-white/90 tabular-nums">€118,400.00</div>
-              </div>
-            </div>
-            <div class="active-bar hidden absolute bottom-0 left-0 right-0 h-[2px] bg-white rounded-full transition-all duration-300"></div>
-          </button>
-        </div>
-
         <!-- Main Balance -->
-        <div class="mt-6 mb-5 animate-fade-up" style="animation-delay: 0.12s;">
+        <div class="mb-5 animate-fade-up" style="animation-delay: 0.12s;">
           <div id="balance-label" class="text-[12px] text-white/70 font-light mb-1.5 transition-opacity duration-300">USD Account Balance</div>
           <h1 id="main-balance" class="text-[38px] font-normal tracking-tight leading-none tabular-nums">$0.00</h1>
         </div>
@@ -516,6 +551,7 @@
     let searchQuery = '';
     let openPopoverType = null;
 
+    const fixedHeader = document.getElementById('fixed-header');
     const tabButtons = document.querySelectorAll('.tab-btn');
     const navButtons = document.querySelectorAll('.nav-btn');
     const scrollContainer = document.getElementById('scroll-container');
@@ -534,6 +570,11 @@
 
     let currentMainAmount = 0;
     const activeAnimations = new WeakMap();
+
+    // Smoothly blend fixed header elevation & border on scroll
+    scrollContainer.addEventListener('scroll', () => {
+      fixedHeader.classList.toggle('scrolled', scrollContainer.scrollTop > 10);
+    });
 
     function formatCurrency(val, symbol = '$') {
       return symbol + val.toLocaleString('en-US', {
@@ -747,4 +788,3 @@
 
 </body>
 </html>
-

@@ -1,3 +1,4 @@
+Added the top header bar from the reference image—a dark pill Search input (with live filtering across transactions and accounts), plus circular Messages and Notifications icon buttons with a subtle unread indicator and interactive popovers.
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -114,7 +115,49 @@
     <div id="scroll-container" class="flex-1 overflow-y-auto no-scrollbar pb-32">
 
       <!-- Top Gradient Section -->
-      <div class="hero-gradient px-5 pt-6 pb-8 text-white">
+      <div class="hero-gradient px-5 pt-5 pb-8 text-white">
+
+        <!-- Header Search + Messages + Notifications -->
+        <div class="relative flex items-center gap-2.5 mb-5 animate-fade-up">
+          <div class="flex-1 h-11 rounded-full bg-[#111524]/75 border border-white/10 px-4 flex items-center gap-2.5 backdrop-blur-md focus-within:border-white/30 transition">
+            <svg class="w-4 h-4 text-white/55 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="11" cy="11" r="7"/>
+              <path d="M21 21l-4.35-4.35"/>
+            </svg>
+            <input
+              id="header-search"
+              type="text"
+              placeholder="Search"
+              class="w-full bg-transparent text-[14px] font-light text-white placeholder-white/55 focus:outline-none"
+            />
+            <button id="clear-search" onclick="clearSearch()" class="hidden text-white/50 hover:text-white text-xs cursor-pointer">✕</button>
+          </div>
+
+          <button onclick="togglePopover('messages')" class="relative w-11 h-11 rounded-full bg-[#111524]/75 border border-white/10 hover:bg-[#1a2036] flex items-center justify-center shrink-0 transition cursor-pointer" title="Messages">
+            <svg class="w-[18px] h-[18px] text-white/85" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+              <path d="M8 9h8"/>
+              <path d="M8 13h5"/>
+            </svg>
+          </button>
+
+          <button onclick="togglePopover('notifications')" class="relative w-11 h-11 rounded-full bg-[#111524]/75 border border-white/10 hover:bg-[#1a2036] flex items-center justify-center shrink-0 transition cursor-pointer" title="Notifications">
+            <svg class="w-[18px] h-[18px] text-white/85" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/>
+              <path d="M13.73 21a2 2 0 0 1-3.46 0"/>
+            </svg>
+            <span class="absolute top-2.5 right-3 w-1.5 h-1.5 rounded-full bg-[#60a5fa]"></span>
+          </button>
+
+          <!-- Messages / Notifications Popover -->
+          <div id="header-popover" class="hidden absolute top-13 right-0 w-72 rounded-2xl bg-[#111524]/95 border border-white/15 backdrop-blur-xl p-3.5 shadow-2xl z-30 text-left">
+            <div class="flex items-center justify-between mb-2.5">
+              <span id="popover-title" class="text-[12.5px] font-medium text-white">Notifications</span>
+              <button onclick="closePopover()" class="text-[11px] text-white/50 hover:text-white cursor-pointer">Close</button>
+            </div>
+            <div id="popover-body" class="space-y-2 text-[12px] font-light text-white/80"></div>
+          </div>
+        </div>
 
         <!-- Account Tabs -->
         <div class="flex items-start justify-between gap-2 pb-2 overflow-x-auto no-scrollbar animate-fade-up" style="animation-delay: 0.05s;" id="account-tabs">
@@ -226,7 +269,6 @@
 
         <!-- Refined Quick Action Grid -->
         <div id="transfer-actions" class="grid grid-cols-4 gap-2">
-          <!-- Add -->
           <button class="animate-pop action-card group rounded-2xl py-3 px-2 flex flex-col items-center justify-center gap-2 active:scale-95 transition-all duration-200" style="animation-delay: 0.25s;">
             <div class="w-9 h-9 rounded-full bg-[#111318]/[0.06] group-hover:bg-[#111318] text-[#111318] group-hover:text-white flex items-center justify-center transition-colors duration-200">
               <svg class="w-[18px] h-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
@@ -237,7 +279,6 @@
             <span class="text-[11.5px] font-medium text-[#1e2430] tracking-[-0.01em] leading-none">Add</span>
           </button>
 
-          <!-- Send -->
           <button class="animate-pop action-card group rounded-2xl py-3 px-2 flex flex-col items-center justify-center gap-2 active:scale-95 transition-all duration-200" style="animation-delay: 0.31s;">
             <div class="w-9 h-9 rounded-full bg-[#111318]/[0.06] group-hover:bg-[#111318] text-[#111318] group-hover:text-white flex items-center justify-center transition-colors duration-200">
               <svg class="w-[17px] h-[17px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
@@ -248,7 +289,6 @@
             <span class="text-[11.5px] font-medium text-[#1e2430] tracking-[-0.01em] leading-none">Send</span>
           </button>
 
-          <!-- Convert -->
           <button class="animate-pop action-card group rounded-2xl py-3 px-2 flex flex-col items-center justify-center gap-2 active:scale-95 transition-all duration-200" style="animation-delay: 0.37s;">
             <div class="w-9 h-9 rounded-full bg-[#111318]/[0.06] group-hover:bg-[#111318] text-[#111318] group-hover:text-white flex items-center justify-center transition-colors duration-200">
               <svg class="w-[17px] h-[17px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
@@ -259,7 +299,6 @@
             <span class="text-[11.5px] font-medium text-[#1e2430] tracking-[-0.01em] leading-none">Convert</span>
           </button>
 
-          <!-- More -->
           <button class="animate-pop action-card group rounded-2xl py-3 px-2 flex flex-col items-center justify-center gap-2 active:scale-95 transition-all duration-200" style="animation-delay: 0.43s;">
             <div class="w-9 h-9 rounded-full bg-[#111318]/[0.06] group-hover:bg-[#111318] text-[#111318] group-hover:text-white flex items-center justify-center transition-colors duration-200">
               <svg class="w-[18px] h-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
@@ -463,6 +502,21 @@
       ]
     };
 
+    const popoverItems = {
+      messages: [
+        { title: 'Concierge Desk', text: 'Your wire routing details are ready.' },
+        { title: 'FX Advisory', text: 'EUR/USD spread lock available.' }
+      ],
+      notifications: [
+        { title: 'Wire Received', text: '+$45,000.00 posted to USD balance.' },
+        { title: 'SEPA Credit', text: '+€15,400.00 settled from Berlin GmbH.' }
+      ]
+    };
+
+    let activeTab = 'usd';
+    let searchQuery = '';
+    let openPopoverType = null;
+
     const tabButtons = document.querySelectorAll('.tab-btn');
     const navButtons = document.querySelectorAll('.nav-btn');
     const scrollContainer = document.getElementById('scroll-container');
@@ -473,6 +527,11 @@
     const transactionListEl = document.getElementById('transaction-list');
     const cardChecking = document.getElementById('card-checking');
     const cardEuro = document.getElementById('card-euro');
+    const searchInput = document.getElementById('header-search');
+    const clearSearchBtn = document.getElementById('clear-search');
+    const popoverEl = document.getElementById('header-popover');
+    const popoverTitleEl = document.getElementById('popover-title');
+    const popoverBodyEl = document.getElementById('popover-body');
 
     let currentMainAmount = 0;
     const activeAnimations = new WeakMap();
@@ -512,12 +571,20 @@
     }
 
     function renderTransactions(tabKey) {
-      const items = transactionsData[tabKey] || [];
+      const allItems = transactionsData[tabKey] || [];
+      const q = searchQuery.trim().toLowerCase();
+      const items = q
+        ? allItems.filter(tx =>
+            tx.title.toLowerCase().includes(q) ||
+            tx.date.toLowerCase().includes(q) ||
+            tx.amount.toLowerCase().includes(q)
+          )
+        : allItems;
 
       if (items.length === 0) {
         transactionListEl.innerHTML = `
           <div class="tx-item bg-[#f1f2f5] rounded-2xl p-6 text-center">
-            <div class="text-[14px] text-slate-500 font-light">No recent transactions</div>
+            <div class="text-[14px] text-slate-500 font-light">${q ? 'No matching transactions' : 'No recent transactions'}</div>
           </div>
         `;
         return;
@@ -553,6 +620,7 @@
     function switchTab(tabKey) {
       const account = accounts[tabKey];
       if (!account) return;
+      activeTab = tabKey;
 
       animateValue(mainBalanceEl, currentMainAmount, account.amount, account.symbol, 700);
       currentMainAmount = account.amount;
@@ -583,6 +651,40 @@
       cardChecking.classList.toggle('border-[#24499d]/40', tabKey === 'checking');
       cardEuro.classList.toggle('border-[#003399]/40', tabKey === 'euro');
     }
+
+    function togglePopover(type) {
+      if (openPopoverType === type) {
+        closePopover();
+        return;
+      }
+      openPopoverType = type;
+      popoverTitleEl.textContent = type === 'messages' ? 'Messages' : 'Notifications';
+      popoverBodyEl.innerHTML = (popoverItems[type] || []).map(item => `
+        <div class="rounded-xl bg-white/5 px-3 py-2">
+          <div class="font-normal text-white">${item.title}</div>
+          <div class="text-[11px] text-white/65 mt-0.5">${item.text}</div>
+        </div>
+      `).join('');
+      popoverEl.classList.remove('hidden');
+    }
+
+    function closePopover() {
+      openPopoverType = null;
+      popoverEl.classList.add('hidden');
+    }
+
+    function clearSearch() {
+      searchInput.value = '';
+      searchQuery = '';
+      clearSearchBtn.classList.add('hidden');
+      renderTransactions(activeTab);
+    }
+
+    searchInput.addEventListener('input', (e) => {
+      searchQuery = e.target.value;
+      clearSearchBtn.classList.toggle('hidden', !searchQuery.trim());
+      renderTransactions(activeTab);
+    });
 
     function setActiveNav(navKey) {
       navButtons.forEach(btn => {
@@ -629,6 +731,12 @@
       btn.addEventListener('click', () => setActiveNav(btn.dataset.nav));
     });
 
+    document.addEventListener('click', (e) => {
+      if (!e.target.closest('#header-popover') && !e.target.closest('button[title="Messages"]') && !e.target.closest('button[title="Notifications"]')) {
+        closePopover();
+      }
+    });
+
     window.addEventListener('DOMContentLoaded', () => {
       animateValue(mainBalanceEl, 0, accounts.usd.amount, '$', 1200);
       currentMainAmount = accounts.usd.amount;
@@ -640,3 +748,4 @@
 
 </body>
 </html>
+

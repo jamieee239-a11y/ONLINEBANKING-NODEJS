@@ -112,10 +112,10 @@
           Apply for a virtual Visa or Mastercard debit card to shop online, track spending in real time, and freeze or fund your card with one tap.
         </p>
 
-        <button onclick="openApplyModal()" class="inline-flex items-center justify-center gap-2 rounded-full bg-[#0d0f14] hover:bg-[#1e222d] active:scale-[0.97] text-white text-[13.5px] font-light px-6 py-3.5 shadow-md transition-all cursor-pointer">
+        <a href="card-application.html" class="inline-flex items-center justify-center gap-2 rounded-full bg-[#0d0f14] hover:bg-[#1e222d] active:scale-[0.97] text-white text-[13.5px] font-light px-6 py-3.5 shadow-md transition-all">
           <span class="text-[15px] leading-none font-light">+</span>
           <span>Apply for Virtual Card</span>
-        </button>
+        </a>
       </section>
 
       <!-- Subtle Feature Highlights -->
@@ -185,37 +185,6 @@
       </button>
     </nav>
 
-    <!-- Apply Virtual Card Modal -->
-    <div id="apply-modal" class="hidden fixed inset-0 bg-[#0b1131]/45 backdrop-blur-xs flex items-end sm:items-center justify-center p-4 z-40">
-      <div class="w-full max-w-[368px] bg-white rounded-3xl p-5 shadow-2xl animate-pop">
-        <div class="flex items-center justify-between mb-4">
-          <h3 class="text-[15.5px] font-normal text-[#111318]">Apply for Virtual Card</h3>
-          <button onclick="closeApplyModal()" class="text-slate-400 hover:text-slate-700 text-sm cursor-pointer">✕</button>
-        </div>
-
-        <div class="space-y-2.5 mb-5">
-          <label class="flex items-center justify-between p-3 rounded-2xl border border-slate-200 cursor-pointer hover:bg-slate-50">
-            <div>
-              <div class="text-[13.5px] font-normal text-[#111318]">Visa Virtual Debit</div>
-              <div class="text-[11.5px] font-light text-slate-500">Linked to USD Balance</div>
-            </div>
-            <input type="radio" name="network" value="Visa" checked class="accent-[#111318]" />
-          </label>
-          <label class="flex items-center justify-between p-3 rounded-2xl border border-slate-200 cursor-pointer hover:bg-slate-50">
-            <div>
-              <div class="text-[13.5px] font-normal text-[#111318]">Mastercard Virtual Debit</div>
-              <div class="text-[11.5px] font-light text-slate-500">Linked to Euro Account</div>
-            </div>
-            <input type="radio" name="network" value="Mastercard" class="accent-[#111318]" />
-          </label>
-        </div>
-
-        <button onclick="submitApplication()" class="w-full rounded-full bg-[#0d0f14] hover:bg-[#1e222d] text-white text-[13.5px] font-light py-3 transition cursor-pointer">
-          Submit Application
-        </button>
-      </div>
-    </div>
-
   </div>
 
   <!-- Toast -->
@@ -235,20 +204,6 @@
     }, { passive: false });
 
     document.addEventListener('gesturestart', (e) => e.preventDefault(), { passive: false });
-
-    function openApplyModal() {
-      document.getElementById('apply-modal').classList.remove('hidden');
-    }
-
-    function closeApplyModal() {
-      document.getElementById('apply-modal').classList.add('hidden');
-    }
-
-    function submitApplication() {
-      const selected = document.querySelector('input[name="network"]:checked')?.value || 'Visa';
-      closeApplyModal();
-      showToast(`${selected} virtual card application submitted`);
-    }
 
     function showToast(message) {
       const toast = document.getElementById('toast');

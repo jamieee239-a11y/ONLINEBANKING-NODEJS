@@ -1,1094 +1,620 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-    <title>Crest Banking — Your own Personal Banker</title>
-    <!-- Optional Tailwind CDN (non-blocking; full CSS fallback is built-in below) -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&family=Playfair+Display:ital,wght@0,400;0,500;1,400;1,500&display=swap" rel="stylesheet">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mobile Banking UI</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+    }
+    .hero-gradient {
+      background: linear-gradient(180deg, #0b1131 0%, #1c285d 38%, #5b6ca8 72%, #a5b4d9 100%);
+    }
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
 
-    <script>
-        if (window.tailwind) {
-            tailwind.config = {
-                theme: {
-                    extend: {
-                        fontFamily: {
-                            serif: ['"Playfair Display"', 'Georgia', 'serif'],
-                            sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
-                        },
-                        colors: {
-                            crest: {
-                                forest: '#123B1D',
-                                forestHover: '#0D2C15',
-                                lime: '#B6F038',
-                                stone: '#F2F3F0',
-                                stoneHover: '#E5E8E0',
-                                ink: '#111613',
-                                muted: '#5A635D',
-                                border: '#DCE1D9',
-                            }
-                        }
-                    }
-                }
-            };
-        }
-    </script>
+    @keyframes fadeSlideUp {
+      from {
+        opacity: 0;
+        transform: translateY(14px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
 
-    <style>
-        :root {
-            --crest-forest: #123B1D;
-            --crest-forest-hover: #0D2C15;
-            --crest-lime: #B6F038;
-            --crest-stone: #F2F3F0;
-            --crest-stone-hover: #E5E8E0;
-            --crest-ink: #111613;
-            --crest-muted: #5A635D;
-            --crest-border: #DCE1D9;
-        }
+    @keyframes fadeInScale {
+      from {
+        opacity: 0;
+        transform: scale(0.96);
+      }
+      to {
+        opacity: 1;
+        transform: scale(1);
+      }
+    }
 
-        /* Lock zoom while keeping vertical scroll and horizontal swipe working */
-        html, body {
-            touch-action: manipulation;
-            -webkit-text-size-adjust: 100%;
-            margin: 0;
-            padding: 0;
-        }
+    .animate-fade-up {
+      opacity: 0;
+      animation: fadeSlideUp 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
 
-        body {
-            background-color: #FFFFFF;
-            color: var(--crest-ink);
-            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-            font-weight: 300;
-            min-height: 100vh;
-            display: flex;
-            flex-direction: column;
-            overflow-x: hidden;
-            position: relative;
-        }
+    .animate-pop {
+      opacity: 0;
+      animation: fadeInScale 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
 
-        .hidden { display: none !important; }
-        .flex { display: flex; }
-        .grid { display: grid; }
-        .sr-only {
-            position: absolute;
-            width: 1px;
-            height: 1px;
-            overflow: hidden;
-            clip: rect(0, 0, 0, 0);
-            white-space: nowrap;
-        }
+    .tx-item {
+      opacity: 0;
+      animation: fadeSlideUp 0.4s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
 
-        /* Subtle background floating stone rounded squares */
-        .bg-shapes {
-            position: fixed;
-            inset: 0;
-            overflow: hidden;
-            pointer-events: none;
-            z-index: 0;
-            contain: layout style paint;
-        }
-        .bg-aura {
-            position: absolute;
-            border-radius: 9999px;
-            filter: blur(56px);
-            will-change: transform, opacity;
-            transform: translate3d(0, 0, 0);
-        }
-        .aura-lime {
-            width: min(56vw, 34rem);
-            height: min(56vw, 34rem);
-            top: -12%;
-            left: -10%;
-            background: radial-gradient(circle, rgba(182, 240, 56, 0.16) 0%, rgba(182, 240, 56, 0) 70%);
-            animation: auraDriftLime 28s ease-in-out infinite;
-        }
-        .aura-forest {
-            width: min(62vw, 38rem);
-            height: min(62vw, 38rem);
-            bottom: -18%;
-            right: -14%;
-            background: radial-gradient(circle, rgba(18, 59, 29, 0.11) 0%, rgba(18, 59, 29, 0) 72%);
-            animation: auraDriftForest 32s ease-in-out infinite;
-        }
-        .bg-ribbon {
-            position: absolute;
-            width: 155%;
-            height: 1px;
-            left: -28%;
-            background: linear-gradient(90deg, transparent 0%, rgba(18, 59, 29, 0.14) 35%, rgba(182, 240, 56, 0.35) 55%, transparent 100%);
-            will-change: transform;
-            transform: translate3d(0, 0, 0) rotate(-11deg);
-        }
-        .ribbon-1 {
-            top: 24%;
-            animation: ribbonGlideOne 26s linear infinite;
-        }
-        .ribbon-2 {
-            top: 68%;
-            opacity: 0.72;
-            animation: ribbonGlideTwo 34s linear infinite reverse;
-        }
-        .bg-shape {
-            position: absolute;
-            background: linear-gradient(155deg, rgba(242, 243, 240, 0.94) 0%, rgba(242, 243, 240, 0.62) 100%);
-            border: 1px solid rgba(18, 59, 29, 0.08);
-            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.75);
-            backdrop-filter: blur(6px);
-            border-radius: 3rem;
-            opacity: 0.88;
-            will-change: transform;
-            transform: translate3d(0, 0, 0);
-        }
-        .shape-a {
-            width: 18rem;
-            height: 18rem;
-            top: -3.5rem;
-            right: 8%;
-            animation: driftA 20s ease-in-out infinite;
-        }
-        .shape-b {
-            width: 15rem;
-            height: 15rem;
-            top: 34%;
-            left: -4rem;
-            animation: driftB 24s ease-in-out infinite;
-        }
-        .shape-c {
-            width: 16rem;
-            height: 16rem;
-            bottom: 8%;
-            right: 6%;
-            animation: driftC 22s ease-in-out infinite;
-        }
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
 
-        @keyframes auraDriftLime {
-            0%, 100% { transform: translate3d(0, 0, 0) scale(1); opacity: 0.75; }
-            50% { transform: translate3d(32px, 24px, 0) scale(1.08); opacity: 1; }
-        }
-        @keyframes auraDriftForest {
-            0%, 100% { transform: translate3d(0, 0, 0) scale(1); opacity: 0.68; }
-            50% { transform: translate3d(-28px, -22px, 0) scale(1.06); opacity: 0.92; }
-        }
-        @keyframes ribbonGlideOne {
-            0% { transform: translate3d(-6%, -12px, 0) rotate(-11deg); }
-            50% { transform: translate3d(6%, 10px, 0) rotate(-11deg); }
-            100% { transform: translate3d(-6%, -12px, 0) rotate(-11deg); }
-        }
-        @keyframes ribbonGlideTwo {
-            0% { transform: translate3d(5%, 10px, 0) rotate(-11deg); }
-            50% { transform: translate3d(-5%, -10px, 0) rotate(-11deg); }
-            100% { transform: translate3d(5%, 10px, 0) rotate(-11deg); }
-        }
-        @keyframes driftA {
-            0%, 100% { transform: translate3d(0, 0, 0) rotate(16deg); }
-            50% { transform: translate3d(-14px, 18px, 0) rotate(20deg); }
-        }
-        @keyframes driftB {
-            0%, 100% { transform: translate3d(0, 0, 0) rotate(-14deg); }
-            50% { transform: translate3d(16px, -14px, 0) rotate(-10deg); }
-        }
-        @keyframes driftC {
-            0%, 100% { transform: translate3d(0, 0, 0) rotate(22deg); }
-            50% { transform: translate3d(-12px, -16px, 0) rotate(17deg); }
-        }
+    .bottom-nav-glass {
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      box-shadow: 0 8px 30px rgba(15, 23, 42, 0.12), 0 0 0 1px rgba(15, 23, 42, 0.05);
+    }
 
-        @media (prefers-reduced-motion: reduce) {
-            .bg-aura,
-            .bg-ribbon,
-            .bg-shape,
-            .onboarding-view,
-            .auth-form,
-            .dashboard-view,
-            .slider-track,
-            .slider-dot,
-            .pill-btn,
-            .toast {
-                animation: none !important;
-                transition: none !important;
-            }
-            .aura-lime { transform: translate3d(0, 0, 0); opacity: 0.65; }
-            .aura-forest { transform: translate3d(0, 0, 0); opacity: 0.58; }
-            .ribbon-1 { transform: translate3d(0, 0, 0) rotate(-11deg); opacity: 0.55; }
-            .ribbon-2 { transform: translate3d(0, 0, 0) rotate(-11deg); opacity: 0.4; }
-            .shape-a { transform: translate3d(0, 0, 0) rotate(16deg); }
-            .shape-b { transform: translate3d(0, 0, 0) rotate(-14deg); }
-            .shape-c { transform: translate3d(0, 0, 0) rotate(22deg); }
-        }
-
-        /* Header */
-        .site-header {
-            position: relative;
-            z-index: 20;
-            width: 100%;
-            max-width: 72rem;
-            margin: 0 auto;
-            padding: 1.5rem 1.75rem;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            box-sizing: border-box;
-        }
-        .brand-btn {
-            background: transparent;
-            border: none;
-            padding: 0;
-            cursor: pointer;
-            display: inline-flex;
-            align-items: center;
-            gap: 0.55rem;
-            font-family: 'Playfair Display', Georgia, 'Times New Roman', serif;
-            font-style: italic;
-            font-weight: 500;
-            font-size: 2.15rem;
-            line-height: 1;
-            color: var(--crest-forest);
-            letter-spacing: -0.01em;
-            transition: transform 0.16s ease, opacity 0.16s ease;
-        }
-        .brand-btn:hover {
-            opacity: 0.88;
-            transform: translateY(-0.5px);
-        }
-        .brand-crest-mark {
-            width: 2.05rem;
-            height: 2.05rem;
-            border-radius: 0.72rem;
-            background: var(--crest-forest);
-            color: var(--crest-lime);
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            flex-shrink: 0;
-            box-shadow: 0 3px 10px rgba(18, 59, 29, 0.1);
-            border: 1px solid rgba(182, 240, 56, 0.25);
-        }
-
-        /* Main container */
-        .site-main {
-            position: relative;
-            z-index: 10;
-            flex: 1;
-            display: flex;
-            flex-direction: column;
-            width: 100%;
-            padding: 0 1.25rem;
-            box-sizing: border-box;
-        }
-
-        /* Onboarding view */
-        .onboarding-view {
-            flex: 1;
-            width: 100%;
-            max-width: 24rem;
-            margin: 0 auto;
-            display: flex;
-            flex-direction: column;
-            justify-content: flex-end;
-            align-items: center;
-            text-align: center;
-            padding: 1rem 0 3.25rem;
-            animation: fadeUp 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-        }
-
-        /* Arrow-free slider */
-        .slider-wrap {
-            width: 100%;
-            max-width: 22.25rem;
-            margin-bottom: 2.25rem;
-            user-select: none;
-            touch-action: pan-y;
-        }
-        .slider-viewport {
-            overflow: hidden;
-            border-radius: 2rem;
-            background: rgba(242, 243, 240, 0.92);
-            border: 1px solid var(--crest-border);
-            box-shadow: 0 6px 24px rgba(17, 22, 19, 0.04);
-        }
-        .slider-track {
-            display: flex;
-            width: 100%;
-            transition: transform 0.42s cubic-bezier(0.16, 1, 0.3, 1);
-        }
-        .slide-card {
-            width: 100%;
-            flex-shrink: 0;
-            padding: 1.65rem 1.5rem;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            text-align: center;
-            cursor: pointer;
-            box-sizing: border-box;
-        }
-        .slide-icon {
-            width: 3.35rem;
-            height: 3.35rem;
-            border-radius: 1rem;
-            background: var(--crest-lime);
-            color: var(--crest-ink);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            margin-bottom: 0.95rem;
-            box-shadow: 0 2px 8px rgba(182, 240, 56, 0.16);
-        }
-        .slide-title {
-            font-size: 1rem;
-            font-weight: 400;
-            color: var(--crest-ink);
-            margin: 0 0 0.25rem;
-        }
-        .slide-desc {
-            font-size: 0.82rem;
-            font-weight: 300;
-            color: var(--crest-muted);
-            margin: 0;
-            max-width: 15rem;
-            line-height: 1.4;
-        }
-        .slider-dots {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 0.5rem;
-            margin-top: 0.95rem;
-        }
-        .slider-dot {
-            height: 0.5rem;
-            width: 0.5rem;
-            border-radius: 9999px;
-            border: none;
-            padding: 0;
-            background: var(--crest-border);
-            cursor: pointer;
-            transition: all 0.28s ease;
-        }
-        .slider-dot.is-active {
-            width: 1.5rem;
-            background: var(--crest-forest);
-        }
-
-        /* Headline */
-        .hero-headline {
-            font-family: 'Playfair Display', Georgia, serif;
-            font-weight: 400;
-            font-size: clamp(2.65rem, 8vw, 3.35rem);
-            line-height: 1.05;
-            letter-spacing: -0.015em;
-            color: var(--crest-ink);
-            margin: 0 0 2.15rem;
-        }
-
-        /* Pill buttons */
-        .auth-buttons {
-            width: 100%;
-            max-width: 22.5rem;
-            display: flex;
-            flex-direction: column;
-            gap: 0.75rem;
-        }
-        .pill-btn {
-            width: 100%;
-            height: 3.375rem;
-            border-radius: 9999px;
-            border: none;
-            font-family: inherit;
-            font-size: 0.95rem;
-            font-weight: 400;
-            cursor: pointer;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            gap: 0.5rem;
-            transition: transform 0.14s ease, background-color 0.2s ease;
-            box-sizing: border-box;
-        }
-        .pill-btn:active { transform: scale(0.98); }
-        .btn-primary {
-            background: var(--crest-forest);
-            color: #FFFFFF;
-            box-shadow: 0 3px 10px rgba(18, 59, 29, 0.09);
-        }
-        .btn-primary:hover { background: var(--crest-forest-hover); }
-        .btn-secondary {
-            background: var(--crest-stone);
-            color: var(--crest-forest);
-            border: 1px solid rgba(220, 225, 217, 0.85);
-        }
-        .btn-secondary:hover { background: var(--crest-stone-hover); }
-
-        /* Inline Auth Form */
-        .auth-form {
-            width: 100%;
-            max-width: 22.5rem;
-            flex-direction: column;
-            gap: 0.75rem;
-            text-align: left;
-            animation: fadeUp 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-        }
-        .auth-input {
-            width: 100%;
-            height: 3.25rem;
-            padding: 0 1.25rem;
-            border-radius: 9999px;
-            border: 1px solid rgba(220, 225, 217, 0.9);
-            background: rgba(242, 243, 240, 0.8);
-            color: var(--crest-ink);
-            font-family: inherit;
-            font-size: 0.88rem;
-            font-weight: 300;
-            outline: none;
-            box-sizing: border-box;
-        }
-        .auth-input:focus {
-            background: #FFFFFF;
-            border-color: rgba(18, 59, 29, 0.55);
-        }
-        .auth-meta {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            padding: 0.25rem 0.5rem 0;
-            font-size: 0.8rem;
-            font-weight: 300;
-            color: var(--crest-muted);
-        }
-        .auth-meta button {
-            background: transparent;
-            border: none;
-            font: inherit;
-            cursor: pointer;
-            padding: 0;
-        }
-        .auth-switch {
-            color: var(--crest-forest);
-            font-weight: 400;
-            text-decoration: underline;
-            text-underline-offset: 2px;
-        }
-
-        /* 4-Step Sign Up Wizard */
-        .wizard-progress {
-            display: grid;
-            grid-template-columns: repeat(4, 1fr);
-            gap: 0.4rem;
-            margin-bottom: 0.65rem;
-        }
-        .wizard-step-bar {
-            height: 0.28rem;
-            border-radius: 9999px;
-            background: rgba(220, 225, 217, 0.9);
-            overflow: hidden;
-            transition: background-color 0.25s ease;
-        }
-        .wizard-step-bar.is-done,
-        .wizard-step-bar.is-active {
-            background: var(--crest-forest);
-        }
-        .wizard-header {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            font-size: 0.76rem;
-            color: var(--crest-muted);
-            margin-bottom: 0.35rem;
-        }
-        .wizard-step-title {
-            font-weight: 500;
-            color: var(--crest-forest);
-        }
-        .wizard-pane {
-            display: flex;
-            flex-direction: column;
-            gap: 0.65rem;
-        }
-        .auth-select {
-            width: 100%;
-            height: 3.25rem;
-            padding: 0 1.15rem;
-            border-radius: 9999px;
-            border: 1px solid rgba(220, 225, 217, 0.9);
-            background: rgba(242, 243, 240, 0.8);
-            color: var(--crest-ink);
-            font-family: inherit;
-            font-size: 0.86rem;
-            font-weight: 300;
-            outline: none;
-            box-sizing: border-box;
-        }
-        .auth-select:focus {
-            background: #FFFFFF;
-            border-color: rgba(18, 59, 29, 0.55);
-        }
-        .phone-row {
-            display: grid;
-            grid-template-columns: 6.4rem 1fr;
-            gap: 0.5rem;
-        }
-        .account-type-grid {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 0.45rem;
-        }
-        .type-chip {
-            padding: 0.65rem 0.75rem;
-            border-radius: 1rem;
-            border: 1px solid rgba(220, 225, 217, 0.95);
-            background: rgba(242, 243, 240, 0.75);
-            color: var(--crest-ink);
-            font-family: inherit;
-            font-size: 0.78rem;
-            font-weight: 400;
-            cursor: pointer;
-            text-align: left;
-            transition: all 0.16s ease;
-        }
-        .type-chip.is-selected {
-            background: var(--crest-forest);
-            color: #FFFFFF;
-            border-color: var(--crest-forest);
-        }
-        .pin-row {
-            display: grid;
-            grid-template-columns: repeat(4, 1fr);
-            gap: 0.5rem;
-        }
-        .pin-input {
-            width: 100%;
-            height: 3.15rem;
-            text-align: center;
-            border-radius: 1rem;
-            border: 1px solid rgba(220, 225, 217, 0.95);
-            background: rgba(242, 243, 240, 0.85);
-            color: var(--crest-ink);
-            font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-            font-size: 1.05rem;
-            outline: none;
-            box-sizing: border-box;
-        }
-        .pin-input:focus {
-            background: #FFFFFF;
-            border-color: rgba(18, 59, 29, 0.65);
-        }
-        .password-wrap {
-            position: relative;
-            display: flex;
-            align-items: center;
-        }
-        .password-toggle {
-            position: absolute;
-            right: 1rem;
-            background: transparent;
-            border: none;
-            color: var(--crest-muted);
-            font-size: 0.74rem;
-            cursor: pointer;
-            padding: 0.25rem 0.35rem;
-        }
-        .password-hint {
-            font-size: 0.73rem;
-            color: var(--crest-muted);
-            padding: 0 0.4rem;
-            margin: 0;
-        }
-        .wizard-error {
-            font-size: 0.76rem;
-            color: #8A1C1C;
-            background: rgba(138, 28, 28, 0.08);
-            border: 1px solid rgba(138, 28, 28, 0.2);
-            border-radius: 0.9rem;
-            padding: 0.5rem 0.8rem;
-        }
-        .wizard-actions {
-            display: flex;
-            gap: 0.55rem;
-            margin-top: 0.2rem;
-        }
-        .auth-status {
-            font-size: 0.8rem;
-            color: var(--crest-forest);
-            background: rgba(182, 240, 56, 0.22);
-            border: 1px solid rgba(182, 240, 56, 0.55);
-            border-radius: 1rem;
-            padding: 0.65rem 0.9rem;
-            text-align: center;
-        }
-
-        @keyframes fadeUp {
-            from { opacity: 0; transform: translateY(10px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-    </style>
+    .action-card {
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      box-shadow: 0 4px 14px rgba(11, 17, 49, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.7);
+    }
+    .action-card:hover {
+      background: rgba(255, 255, 255, 0.98);
+      box-shadow: 0 8px 20px rgba(11, 17, 49, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+    }
+  </style>
 </head>
-<body>
-    <!-- Subtle floating stone rounded squares -->
-    <div class="bg-shapes" aria-hidden="true">
-        <div class="bg-aura aura-lime"></div>
-        <div class="bg-aura aura-forest"></div>
-        <div class="bg-ribbon ribbon-1"></div>
-        <div class="bg-ribbon ribbon-2"></div>
-        <div class="bg-shape shape-a"></div>
-        <div class="bg-shape shape-b"></div>
-        <div class="bg-shape shape-c"></div>
-    </div>
+<body class="bg-slate-200 min-h-screen flex items-center justify-center p-0 sm:p-6">
 
-    <!-- Header -->
-    <header class="site-header">
-        <button type="button" class="brand-btn" data-action="navigate-onboarding" aria-label="Crest Banking home">
-            <span class="brand-crest-mark" aria-hidden="true">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
-                    <path d="M12 2.75L19.5 6.1V11.8C19.5 16.55 16.32 20.15 12 21.5C7.68 20.15 4.5 16.55 4.5 11.8V6.1L12 2.75Z" fill="currentColor" fill-opacity="0.14" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>
-                    <path d="M8.5 13.5L12 8.2L15.5 13.5H8.5Z" fill="currentColor"/>
-                    <path d="M8.2 15.6H15.8" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+  <!-- Mobile Frame -->
+  <div class="relative w-full max-w-[400px] bg-white sm:rounded-[32px] overflow-hidden shadow-2xl flex flex-col h-screen sm:h-[844px]">
+
+    <!-- Scrollable Content -->
+    <div id="scroll-container" class="flex-1 overflow-y-auto no-scrollbar pb-28">
+
+      <!-- Top Gradient Section -->
+      <div class="hero-gradient px-5 pt-6 pb-8 text-white">
+
+        <!-- Account Tabs -->
+        <div class="flex items-start justify-between gap-2 pb-2 overflow-x-auto no-scrollbar animate-fade-up" style="animation-delay: 0.05s;" id="account-tabs">
+          <!-- USD Tab -->
+          <button data-tab="usd" class="tab-btn relative flex flex-col pb-3 min-w-[114px] cursor-pointer text-left transition-all duration-300 opacity-100">
+            <div class="flex items-center gap-2.5">
+              <div class="w-8 h-8 rounded-full overflow-hidden shrink-0 border border-white/10">
+                <svg viewBox="0 0 32 32" class="w-full h-full">
+                  <rect width="32" height="32" fill="#B22234"/>
+                  <path d="M0 4.5h32M0 9.5h32M0 14.5h32M0 19.5h32M0 24.5h32M0 29.5h32" stroke="#fff" stroke-width="2.4"/>
+                  <rect width="15" height="16" fill="#3C3B6E"/>
+                  <g fill="#fff">
+                    <circle cx="3" cy="3" r="0.9"/><circle cx="7.5" cy="3" r="0.9"/><circle cx="12" cy="3" r="0.9"/>
+                    <circle cx="5.2" cy="6" r="0.9"/><circle cx="9.8" cy="6" r="0.9"/>
+                    <circle cx="3" cy="9" r="0.9"/><circle cx="7.5" cy="9" r="0.9"/><circle cx="12" cy="9" r="0.9"/>
+                    <circle cx="5.2" cy="12" r="0.9"/><circle cx="9.8" cy="12" r="0.9"/>
+                  </g>
                 </svg>
-            </span>
-            <span>crest</span>
-        </button>
-    </header>
+              </div>
+              <div class="leading-tight">
+                <div class="text-[12px] text-white/75 font-light">USD</div>
+                <div class="text-[13px] font-normal tracking-tight tabular-nums">$858,000.00</div>
+              </div>
+            </div>
+            <div class="active-bar absolute bottom-0 left-0 right-0 h-[2px] bg-white rounded-full transition-all duration-300"></div>
+          </button>
 
-    <!-- Main -->
-    <main class="site-main">
-        <!-- Onboarding View -->
-        <section id="view-onboarding" class="onboarding-view" aria-label="Onboarding">
-            <h1 class="hero-headline">Your own<br>Personal Banker</h1>
+          <!-- Checking Tab -->
+          <button data-tab="checking" class="tab-btn relative flex flex-col pb-3 min-w-[114px] cursor-pointer text-left transition-all duration-300 opacity-70 hover:opacity-100">
+            <div class="flex items-center gap-2.5">
+              <div class="w-8 h-8 rounded-full bg-[#24499d] flex items-center justify-center shrink-0">
+                <span class="text-[#f7d046] font-normal text-lg leading-none">$</span>
+              </div>
+              <div class="leading-tight">
+                <div class="text-[12px] text-white/70 font-light">Checking</div>
+                <div class="text-[13px] font-normal tracking-tight text-white/90 tabular-nums">$42,850.00</div>
+              </div>
+            </div>
+            <div class="active-bar hidden absolute bottom-0 left-0 right-0 h-[2px] bg-white rounded-full transition-all duration-300"></div>
+          </button>
 
-            <!-- Bottom-anchored auth buttons (nothing underneath) -->
-            <div id="auth-buttons" class="auth-buttons">
-                <button type="button" class="pill-btn btn-primary" data-action="open-login">Log In</button>
-                <button type="button" class="pill-btn btn-secondary" data-action="open-signup">Sign Up</button>
+          <!-- Euro Tab -->
+          <button data-tab="euro" class="tab-btn relative flex flex-col pb-3 min-w-[114px] cursor-pointer text-left transition-all duration-300 opacity-70 hover:opacity-100">
+            <div class="flex items-center gap-2.5">
+              <div class="w-8 h-8 rounded-full overflow-hidden shrink-0 border border-white/10 bg-[#003399] flex items-center justify-center">
+                <svg viewBox="0 0 32 32" class="w-full h-full">
+                  <rect width="32" height="32" fill="#003399"/>
+                  <g fill="#FFCC00" transform="translate(16,16)">
+                    <circle cx="0" cy="-9" r="1.2"/>
+                    <circle cx="4.5" cy="-7.8" r="1.2"/>
+                    <circle cx="7.8" cy="-4.5" r="1.2"/>
+                    <circle cx="9" cy="0" r="1.2"/>
+                    <circle cx="7.8" cy="4.5" r="1.2"/>
+                    <circle cx="4.5" cy="7.8" r="1.2"/>
+                    <circle cx="0" cy="9" r="1.2"/>
+                    <circle cx="-4.5" cy="7.8" r="1.2"/>
+                    <circle cx="-7.8" cy="4.5" r="1.2"/>
+                    <circle cx="-9" cy="0" r="1.2"/>
+                    <circle cx="-7.8" cy="-4.5" r="1.2"/>
+                    <circle cx="-4.5" cy="-7.8" r="1.2"/>
+                  </g>
+                </svg>
+              </div>
+              <div class="leading-tight">
+                <div class="text-[12px] text-white/70 font-light">Euro</div>
+                <div class="text-[13px] font-normal tracking-tight text-white/90 tabular-nums">€118,400.00</div>
+              </div>
+            </div>
+            <div class="active-bar hidden absolute bottom-0 left-0 right-0 h-[2px] bg-white rounded-full transition-all duration-300"></div>
+          </button>
+        </div>
+
+        <!-- Main Balance -->
+        <div class="mt-6 mb-5 animate-fade-up" style="animation-delay: 0.12s;">
+          <div id="balance-label" class="text-[12px] text-white/70 font-light mb-1.5 transition-opacity duration-300">USD Account Balance</div>
+          <h1 id="main-balance" class="text-[38px] font-normal tracking-tight leading-none tabular-nums">$0.00</h1>
+        </div>
+
+        <!-- Card Strip -->
+        <div id="cards-strip" class="flex items-center gap-2.5 mb-6 animate-fade-up" style="animation-delay: 0.2s;">
+          <button class="w-[78px] h-[54px] rounded-xl bg-[#0e1015] p-2 flex flex-col justify-between text-left relative overflow-hidden shadow-md hover:brightness-110 hover:-translate-y-0.5 active:scale-95 transition-all duration-200">
+            <div class="flex items-center justify-between w-full">
+              <div class="w-3.5 h-2.5 rounded-[2px] bg-white/90"></div>
+              <span class="text-[8px] text-white/80 leading-none">✦</span>
+            </div>
+            <div class="flex items-center justify-between w-full">
+              <span class="text-[9px] text-white/90 font-light leading-none">Add card</span>
+              <div class="flex items-center -space-x-1.5">
+                <span class="w-3 h-3 rounded-full bg-[#eb001b] opacity-90"></span>
+                <span class="w-3 h-3 rounded-full bg-[#f79e1b] opacity-90"></span>
+              </div>
+            </div>
+          </button>
+
+          <button class="w-[78px] h-[54px] rounded-xl bg-white/95 p-2 flex flex-col justify-between text-left shadow-md hover:bg-white hover:-translate-y-0.5 active:scale-95 transition-all duration-200">
+            <div class="flex items-center justify-between w-full">
+              <div class="w-3.5 h-2.5 rounded-[2px] bg-slate-300"></div>
+              <span class="text-[9px] font-medium italic text-[#1e4999] tracking-tight leading-none">DEBIT</span>
+            </div>
+            <span class="text-[10px] text-slate-700 font-normal leading-none">Virtual</span>
+          </button>
+
+          <button class="w-11 h-11 rounded-full bg-white/15 hover:bg-white/25 active:scale-95 backdrop-blur-sm flex items-center justify-center transition-all duration-200 ml-0.5">
+            <svg class="w-5 h-5 text-white/80" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
+              <path d="M12 5v14M5 12h14"/>
+            </svg>
+          </button>
+        </div>
+
+        <!-- Refined Quick Action Grid -->
+        <div id="transfer-actions" class="grid grid-cols-4 gap-2">
+          <!-- Add -->
+          <button class="animate-pop action-card group rounded-2xl py-3 px-2 flex flex-col items-center justify-center gap-2 active:scale-95 transition-all duration-200" style="animation-delay: 0.25s;">
+            <div class="w-9 h-9 rounded-full bg-[#111318]/[0.06] group-hover:bg-[#111318] text-[#111318] group-hover:text-white flex items-center justify-center transition-colors duration-200">
+              <svg class="w-[18px] h-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 5v14"/>
+                <path d="M5 12h14"/>
+              </svg>
+            </div>
+            <span class="text-[11.5px] font-medium text-[#1e2430] tracking-[-0.01em] leading-none">Add</span>
+          </button>
+
+          <!-- Send -->
+          <button class="animate-pop action-card group rounded-2xl py-3 px-2 flex flex-col items-center justify-center gap-2 active:scale-95 transition-all duration-200" style="animation-delay: 0.31s;">
+            <div class="w-9 h-9 rounded-full bg-[#111318]/[0.06] group-hover:bg-[#111318] text-[#111318] group-hover:text-white flex items-center justify-center transition-colors duration-200">
+              <svg class="w-[17px] h-[17px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M7 17L17 7"/>
+                <path d="M9 7h8v8"/>
+              </svg>
+            </div>
+            <span class="text-[11.5px] font-medium text-[#1e2430] tracking-[-0.01em] leading-none">Send</span>
+          </button>
+
+          <!-- Convert -->
+          <button class="animate-pop action-card group rounded-2xl py-3 px-2 flex flex-col items-center justify-center gap-2 active:scale-95 transition-all duration-200" style="animation-delay: 0.37s;">
+            <div class="w-9 h-9 rounded-full bg-[#111318]/[0.06] group-hover:bg-[#111318] text-[#111318] group-hover:text-white flex items-center justify-center transition-colors duration-200">
+              <svg class="w-[17px] h-[17px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M7 10h10l-3-3"/>
+                <path d="M17 14H7l3 3"/>
+              </svg>
+            </div>
+            <span class="text-[11.5px] font-medium text-[#1e2430] tracking-[-0.01em] leading-none">Convert</span>
+          </button>
+
+          <!-- More -->
+          <button class="animate-pop action-card group rounded-2xl py-3 px-2 flex flex-col items-center justify-center gap-2 active:scale-95 transition-all duration-200" style="animation-delay: 0.43s;">
+            <div class="w-9 h-9 rounded-full bg-[#111318]/[0.06] group-hover:bg-[#111318] text-[#111318] group-hover:text-white flex items-center justify-center transition-colors duration-200">
+              <svg class="w-[18px] h-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="5" cy="12" r="1.2" fill="currentColor"/>
+                <circle cx="12" cy="12" r="1.2" fill="currentColor"/>
+                <circle cx="19" cy="12" r="1.2" fill="currentColor"/>
+              </svg>
+            </div>
+            <span class="text-[11.5px] font-medium text-[#1e2430] tracking-[-0.01em] leading-none">More</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Bottom White Sheet -->
+      <div class="bg-[#f8f9fb] -mt-5 rounded-t-[26px] px-5 pt-6 pb-8 animate-fade-up" style="animation-delay: 0.3s;">
+        <!-- My Accounts Header -->
+        <div class="flex items-center justify-between mb-4">
+          <h2 class="text-[17px] font-medium text-[#111318]">My Accounts</h2>
+          <button class="text-[13px] font-normal text-[#111318] hover:underline">See all</button>
+        </div>
+
+        <!-- Accounts Grid -->
+        <div class="grid grid-cols-2 gap-3 mb-4">
+          <!-- Checking Card -->
+          <div onclick="switchTab('checking')" id="card-checking" class="account-card bg-[#f1f2f5] rounded-2xl p-4 flex flex-col justify-between min-h-[164px] cursor-pointer hover:bg-[#e9ebef] active:scale-[0.98] transition-all duration-200 border border-transparent">
+            <div class="flex items-start justify-between">
+              <div class="w-11 h-11 rounded-full bg-[#e6e8ec] flex items-center justify-center text-[#3b3f46]">
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M21 12V7H5a2 2 0 0 1 0-4h14v4"/>
+                  <path d="M3 5v14a2 2 0 0 0 2 2h16v-5"/>
+                  <path d="M18 12a2 2 0 0 0 0 4h4v-4z"/>
+                </svg>
+              </div>
+              <button onclick="copyText(event, '1003393822')" class="text-slate-500 hover:text-slate-800 p-1 transition" title="Copy account number">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="9" y="9" width="11" height="11" rx="2"/>
+                  <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+                </svg>
+              </button>
             </div>
 
-            <!-- Inline Log In / Sign Up Form -->
-            <form id="auth-form" class="auth-form hidden" novalidate>
-                <!-- Streamlined Log In Pane -->
-                <div id="login-pane" class="wizard-pane">
-                    <div>
-                        <label for="login-email-input" class="sr-only">Email address</label>
-                        <input id="login-email-input" class="auth-input" type="email" placeholder="alex@crestbanking.com">
-                    </div>
+            <div class="mt-4">
+              <div class="text-[13px] text-slate-500 font-light">Checking (USD)</div>
+              <div id="checking-card-balance" class="text-[18px] font-medium text-[#111318] tracking-tight mt-0.5 tabular-nums">$0.00</div>
+            </div>
 
-                    <div class="password-wrap">
-                        <label for="login-password-input" class="sr-only">Password</label>
-                        <input id="login-password-input" class="auth-input" type="password" placeholder="Password" style="padding-right:4.2rem;">
-                        <button type="button" class="password-toggle" data-toggle-password="login-password-input">Show</button>
-                    </div>
+            <div class="flex items-center justify-between mt-4 text-slate-500">
+              <span class="text-[12px] font-light tracking-wide">1003393822</span>
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M9 18l6-6-6-6"/>
+              </svg>
+            </div>
+          </div>
 
-                    <button id="login-submit-btn" type="submit" class="pill-btn btn-primary">Log In</button>
-                </div>
+          <!-- Euro Card -->
+          <div onclick="switchTab('euro')" id="card-euro" class="account-card bg-[#f1f2f5] rounded-2xl p-4 flex flex-col justify-between min-h-[164px] cursor-pointer hover:bg-[#e9ebef] active:scale-[0.98] transition-all duration-200 border border-transparent">
+            <div class="flex items-start justify-between">
+              <div class="w-11 h-11 rounded-full bg-[#e6e8ec] flex items-center justify-center text-[#003399] font-normal text-lg">
+                €
+              </div>
+              <button onclick="copyText(event, 'DE89 3704 0044 0532')" class="text-slate-500 hover:text-slate-800 p-1 transition" title="Copy IBAN">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="9" y="9" width="11" height="11" rx="2"/>
+                  <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+                </svg>
+              </button>
+            </div>
 
-                <!-- 4-Step Sign Up Wizard -->
-                <div id="signup-wizard" class="wizard-pane hidden">
-                    <div class="wizard-header">
-                        <span id="wizard-step-label" class="wizard-step-title">1. Personal</span>
-                        <span id="wizard-step-count">Step 1 of 4</span>
-                    </div>
-                    <div class="wizard-progress" aria-hidden="true">
-                        <div class="wizard-step-bar is-active" data-bar="0"></div>
-                        <div class="wizard-step-bar" data-bar="1"></div>
-                        <div class="wizard-step-bar" data-bar="2"></div>
-                        <div class="wizard-step-bar" data-bar="3"></div>
-                    </div>
+            <div class="mt-4">
+              <div class="text-[13px] text-slate-500 font-light">Euro Account</div>
+              <div id="euro-card-balance" class="text-[18px] font-medium text-[#111318] tracking-tight mt-0.5 tabular-nums">€0.00</div>
+            </div>
 
-                    <!-- Step 1: Personal -->
-                    <div class="wizard-pane" data-step="0">
-                        <input id="first-name-input" class="auth-input" type="text" placeholder="First name">
-                        <input id="second-name-input" class="auth-input" type="text" placeholder="Second name (last name)">
-                        <input id="middle-name-input" class="auth-input" type="text" placeholder="Middle name (optional)">
-                        <input id="username-input" class="auth-input" type="text" placeholder="Username (e.g. alex_crest)">
-                    </div>
+            <div class="flex items-center justify-between mt-4 text-slate-500">
+              <span class="text-[11px] font-light tracking-wide">DE89 3704...</span>
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M9 18l6-6-6-6"/>
+              </svg>
+            </div>
+          </div>
+        </div>
 
-                    <!-- Step 2: Contact -->
-                    <div class="wizard-pane hidden" data-step="1">
-                        <input id="signup-email-input" class="auth-input" type="email" placeholder="Email address">
-                        <select id="country-select" class="auth-select" aria-label="Country">
-                            <option value="United States" data-dial="+1" selected>United States (+1)</option>
-                            <option value="United Kingdom" data-dial="+44">United Kingdom (+44)</option>
-                            <option value="Canada" data-dial="+1">Canada (+1)</option>
-                            <option value="Nigeria" data-dial="+234">Nigeria (+234)</option>
-                            <option value="Germany" data-dial="+49">Germany (+49)</option>
-                            <option value="France" data-dial="+33">France (+33)</option>
-                            <option value="Japan" data-dial="+81">Japan (+81)</option>
-                        </select>
-                        <div class="phone-row">
-                            <input id="dial-code-input" class="auth-input" type="text" value="+1" readonly aria-label="Dial code" style="text-align:center;padding:0 0.6rem;">
-                            <input id="phone-input" class="auth-input" type="tel" inputmode="tel" placeholder="Phone number">
-                        </div>
-                    </div>
+        <!-- Loan Balance Card -->
+        <div id="services-section" class="bg-[#eceef2] rounded-2xl p-4 flex items-center justify-between cursor-pointer hover:bg-[#e4e6eb] transition mb-6">
+          <div class="flex items-center gap-3.5">
+            <div class="w-11 h-11 rounded-full bg-[#e0e3e8] flex items-center justify-center text-[#4a4f57] shrink-0">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M3 21h18"/>
+                <path d="M5 21V7l7-4 7 4v14"/>
+                <path d="M9 21v-8M15 21v-8M12 21v-8"/>
+                <path d="M2 7h20"/>
+              </svg>
+            </div>
+            <div>
+              <div class="text-[15px] font-normal text-[#111318]">Loan Balance</div>
+              <div class="text-[12.5px] text-slate-500 font-light">No active loan balance</div>
+            </div>
+          </div>
 
-                    <!-- Step 3: Account -->
-                    <div class="wizard-pane hidden" data-step="2">
-                        <label for="currency-select" class="sr-only">Currency</label>
-                        <select id="currency-select" class="auth-select" aria-label="Currency">
-                            <option value="USD" selected>USD — US Dollar ($)</option>
-                            <option value="EUR">EUR — Euro (€)</option>
-                            <option value="GBP">GBP — British Pound (£)</option>
-                            <option value="CAD">CAD — Canadian Dollar (CA$)</option>
-                            <option value="NGN">NGN — Nigerian Naira (₦)</option>
-                            <option value="JPY">JPY — Japanese Yen (¥)</option>
-                        </select>
+          <div class="flex items-center gap-1.5">
+            <span class="text-[15px] font-medium text-[#111318] tabular-nums">$0.00</span>
+            <svg class="w-4 h-4 text-slate-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M9 18l6-6-6-6"/>
+            </svg>
+          </div>
+        </div>
 
-                        <label for="account-type-select" class="sr-only">Account type</label>
-                        <select id="account-type-select" class="auth-select" aria-label="Account type">
-                            <option value="Checking" selected>Checking</option>
-                            <option value="High-Yield Savings">High-Yield Savings</option>
-                            <option value="Joint Account">Joint Account</option>
-                            <option value="Business Account">Business Account</option>
-                        </select>
+        <!-- Transaction History Section -->
+        <div id="activity-section">
+          <div class="flex items-center justify-between mb-3">
+            <h2 class="text-[17px] font-medium text-[#111318]">Transaction History</h2>
+            <button class="text-[13px] font-normal text-[#111318] hover:underline">See all</button>
+          </div>
 
-                        <label for="pin-digit-1" style="font-size:0.78rem;font-weight:400;color:var(--crest-muted);padding:0.15rem 0.35rem 0;">Set transaction pin</label>
-                        <div class="pin-row" role="group" aria-label="Set transaction pin">
-                            <input id="pin-digit-1" class="pin-input" type="password" inputmode="numeric" maxlength="1" data-pin-index="0" aria-label="Transaction PIN digit 1">
-                            <input id="pin-digit-2" class="pin-input" type="password" inputmode="numeric" maxlength="1" data-pin-index="1" aria-label="Transaction PIN digit 2">
-                            <input id="pin-digit-3" class="pin-input" type="password" inputmode="numeric" maxlength="1" data-pin-index="2" aria-label="Transaction PIN digit 3">
-                            <input id="pin-digit-4" class="pin-input" type="password" inputmode="numeric" maxlength="1" data-pin-index="3" aria-label="Transaction PIN digit 4">
-                        </div>
-                    </div>
+          <div id="transaction-list" class="space-y-2.5">
+            <!-- Populated dynamically via JS -->
+          </div>
+        </div>
+      </div>
 
-                    <!-- Step 4: Security -->
-                    <div class="wizard-pane hidden" data-step="3">
-                        <div class="password-wrap">
-                            <label for="signup-password-input" class="sr-only">Password</label>
-                            <input id="signup-password-input" class="auth-input" type="password" placeholder="Create password (8+ chars)" style="padding-right:4.2rem;">
-                            <button type="button" class="password-toggle" data-toggle-password="signup-password-input">Show</button>
-                        </div>
-                        <div class="password-wrap">
-                            <label for="confirm-password-input" class="sr-only">Confirm password</label>
-                            <input id="confirm-password-input" class="auth-input" type="password" placeholder="Confirm password" style="padding-right:4.2rem;">
-                            <button type="button" class="password-toggle" data-toggle-password="confirm-password-input">Show</button>
-                        </div>
-                        <p id="password-hint" class="password-hint">Use at least 8 characters with a number.</p>
-                    </div>
+    </div>
 
-                    <div id="wizard-error" class="wizard-error hidden" role="alert"></div>
+    <!-- Bottom Navigation Bar -->
+    <nav id="bottom-nav" class="bottom-nav-glass absolute bottom-3 left-3 right-3 rounded-[26px] px-2 py-2.5 flex items-center justify-around z-20">
+      <button data-nav="overview" class="nav-btn flex flex-col items-center gap-1 px-2 py-1 text-[#2b7de9] transition-colors cursor-pointer">
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="3" width="7" height="7" rx="1.5"/>
+          <rect x="14" y="3" width="7" height="7" rx="1.5"/>
+          <rect x="3" y="14" width="7" height="7" rx="1.5"/>
+          <rect x="14" y="14" width="7" height="7" rx="1.5"/>
+        </svg>
+        <span class="text-[11px] font-medium leading-none">Overview</span>
+      </button>
 
-                    <div class="wizard-actions">
-                        <button id="wizard-prev-btn" type="button" class="pill-btn btn-secondary" data-action="wizard-prev">Back</button>
-                        <button id="wizard-next-btn" type="button" class="pill-btn btn-primary" data-action="wizard-next">Continue</button>
-                        <button id="wizard-submit-btn" type="submit" class="pill-btn btn-primary hidden" data-action="wizard-submit">Create Account</button>
-                    </div>
-                </div>
+      <button data-nav="transfer" class="nav-btn flex flex-col items-center gap-1 px-2 py-1 text-[#374151] hover:text-[#2b7de9] transition-colors cursor-pointer">
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M22 2L11 13"/>
+          <path d="M22 2L15 22l-4-9-9-4 20-7z"/>
+        </svg>
+        <span class="text-[11px] font-normal leading-none">Transfer</span>
+      </button>
 
-                <div id="auth-status" class="auth-status hidden" role="status" aria-live="polite"></div>
+      <button data-nav="cards" class="nav-btn flex flex-col items-center gap-1 px-2 py-1 text-[#374151] hover:text-[#2b7de9] transition-colors cursor-pointer">
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="2" y="5" width="20" height="14" rx="2.5"/>
+          <path d="M2 10h20"/>
+          <path d="M6 15h4"/>
+        </svg>
+        <span class="text-[11px] font-normal leading-none">Cards</span>
+      </button>
 
-                <div class="auth-meta">
-                    <button type="button" data-action="cancel-auth">← Cancel</button>
-                    <button id="auth-switch-btn" type="button" class="auth-switch" data-action="toggle-auth-mode">Create an account</button>
-                </div>
-            </form>
-        </section>
-    </main>
+      <button data-nav="activity" class="nav-btn flex flex-col items-center gap-1 px-2 py-1 text-[#374151] hover:text-[#2b7de9] transition-colors cursor-pointer">
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M7 8h11"/>
+          <path d="M15 5l3 3-3 3"/>
+          <path d="M17 16H6"/>
+          <path d="M9 13l-3 3 3 3"/>
+        </svg>
+        <span class="text-[11px] font-normal leading-none">Activity</span>
+      </button>
 
-    <script>
-        (function () {
-            // Prevent pinch-to-zoom and double-tap zoom while preserving vertical scroll
-            let lastTouchEnd = 0;
-            document.addEventListener('touchend', function (e) {
-                const now = Date.now();
-                if (now - lastTouchEnd <= 300) {
-                    e.preventDefault();
-                }
-                lastTouchEnd = now;
-            }, { passive: false });
+      <button data-nav="services" class="nav-btn flex flex-col items-center gap-1 px-2 py-1 text-[#374151] hover:text-[#2b7de9] transition-colors cursor-pointer">
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="3" width="18" height="18" rx="3"/>
+          <path d="M12 3v18"/>
+          <path d="M3 12h18"/>
+        </svg>
+        <span class="text-[11px] font-normal leading-none">Services</span>
+      </button>
+    </nav>
 
-            document.addEventListener('gesturestart', function (e) {
-                e.preventDefault();
-            }, { passive: false });
+  </div>
 
-            // Auth & 4-step Sign Up wizard state
-            let currentMode = 'login';
-            let signupStep = 0;
-            const stepMeta = [
-                { title: '1. Personal', count: 'Step 1 of 4' },
-                { title: '2. Contact', count: 'Step 2 of 4' },
-                { title: '3. Account', count: 'Step 3 of 4' },
-                { title: '4. Security', count: 'Step 4 of 4' }
-            ];
+  <!-- Subtle Copy Toast -->
+  <div id="toast" class="fixed bottom-24 left-1/2 -translate-x-1/2 bg-[#111318] text-white text-[13px] font-light px-4 py-2 rounded-full shadow-lg opacity-0 pointer-events-none transition-all duration-300 translate-y-2 z-30">
+    Copied to clipboard
+  </div>
 
-            function setAuthStatus(message) {
-                const statusEl = document.getElementById('auth-status');
-                if (!statusEl) return;
-                if (message) {
-                    statusEl.textContent = message;
-                    statusEl.classList.remove('hidden');
-                } else {
-                    statusEl.textContent = '';
-                    statusEl.classList.add('hidden');
-                }
-            }
+  <script>
+    const accounts = {
+      usd: { label: 'USD Account Balance', amount: 858000.00, symbol: '$' },
+      checking: { label: 'Checking Account Balance', amount: 42850.00, symbol: '$' },
+      euro: { label: 'Euro Account Balance', amount: 118400.00, symbol: '€' }
+    };
 
-            function setWizardError(message) {
-                const errEl = document.getElementById('wizard-error');
-                if (!errEl) return;
-                if (message) {
-                    errEl.textContent = message;
-                    errEl.classList.remove('hidden');
-                } else {
-                    errEl.textContent = '';
-                    errEl.classList.add('hidden');
-                }
-            }
+    const transactionsData = {
+      usd: [
+        { title: 'Wire Transfer Received', date: 'Dec 28, 2026 · 10:42 AM', amount: '+$45,000.00', type: 'credit' },
+        { title: 'Converted to EUR', date: 'Dec 24, 2026 · 2:15 PM', amount: '-$10,800.00', type: 'debit' },
+        { title: 'Direct Deposit · Payroll', date: 'Dec 15, 2026 · 8:00 AM', amount: '+$12,500.00', type: 'credit' }
+      ],
+      checking: [
+        { title: 'Delta Air Lines', date: 'Dec 26, 2026 · 3:18 PM', amount: '-$1,240.00', type: 'debit' },
+        { title: 'Apple Store', date: 'Dec 19, 2026 · 1:54 PM', amount: '-$3,499.00', type: 'debit' },
+        { title: 'Client Invoice #408', date: 'Dec 14, 2026 · 11:20 AM', amount: '+$8,200.00', type: 'credit' }
+      ],
+      euro: [
+        { title: 'SEPA Transfer · Berlin GmbH', date: 'Dec 27, 2026 · 9:10 AM', amount: '+€15,400.00', type: 'credit' },
+        { title: 'Converted from USD', date: 'Dec 24, 2026 · 2:15 PM', amount: '+€10,000.00', type: 'credit' },
+        { title: 'Lufthansa Airlines', date: 'Dec 18, 2026 · 6:42 PM', amount: '-€680.00', type: 'debit' }
+      ]
+    };
 
-            function renderSignupStep() {
-                setWizardError('');
-                document.querySelectorAll('#signup-wizard .wizard-pane[data-step]').forEach(function (pane) {
-                    const idx = Number(pane.getAttribute('data-step'));
-                    pane.classList.toggle('hidden', idx !== signupStep);
-                });
-                document.querySelectorAll('.wizard-step-bar').forEach(function (bar) {
-                    const idx = Number(bar.getAttribute('data-bar'));
-                    bar.classList.toggle('is-active', idx === signupStep);
-                    bar.classList.toggle('is-done', idx < signupStep);
-                });
-                const label = document.getElementById('wizard-step-label');
-                const count = document.getElementById('wizard-step-count');
-                if (label) label.textContent = stepMeta[signupStep].title;
-                if (count) count.textContent = stepMeta[signupStep].count;
+    const tabButtons = document.querySelectorAll('.tab-btn');
+    const navButtons = document.querySelectorAll('.nav-btn');
+    const scrollContainer = document.getElementById('scroll-container');
+    const mainBalanceEl = document.getElementById('main-balance');
+    const balanceLabelEl = document.getElementById('balance-label');
+    const checkingCardBalanceEl = document.getElementById('checking-card-balance');
+    const euroCardBalanceEl = document.getElementById('euro-card-balance');
+    const transactionListEl = document.getElementById('transaction-list');
+    const cardChecking = document.getElementById('card-checking');
+    const cardEuro = document.getElementById('card-euro');
 
-                const prevBtn = document.getElementById('wizard-prev-btn');
-                const nextBtn = document.getElementById('wizard-next-btn');
-                const submitBtn = document.getElementById('wizard-submit-btn');
-                if (prevBtn) prevBtn.textContent = signupStep === 0 ? 'Cancel' : 'Back';
-                const isLast = signupStep === stepMeta.length - 1;
-                if (nextBtn) nextBtn.classList.toggle('hidden', isLast);
-                if (submitBtn) submitBtn.classList.toggle('hidden', !isLast);
-            }
+    let currentMainAmount = 0;
+    const activeAnimations = new WeakMap();
 
-            function validateSignupStep(step) {
-                if (step === 0) {
-                    const first = (document.getElementById('first-name-input') || {}).value || '';
-                    const second = (document.getElementById('second-name-input') || {}).value || '';
-                    const username = (document.getElementById('username-input') || {}).value || '';
-                    if (!first.trim() || !second.trim() || !username.trim()) {
-                        setWizardError('Enter first name, second name, and username.');
-                        return false;
-                    }
-                } else if (step === 1) {
-                    const email = (document.getElementById('signup-email-input') || {}).value || '';
-                    const phone = (document.getElementById('phone-input') || {}).value || '';
-                    if (!email.trim() || email.indexOf('@') === -1 || phone.replace(/\D/g, '').length < 6) {
-                        setWizardError('Enter a valid email address and phone number.');
-                        return false;
-                    }
-                } else if (step === 2) {
-                    const pin = Array.from(document.querySelectorAll('.pin-input')).map(function (el) { return el.value; }).join('');
-                    if (!/^\d{4}$/.test(pin)) {
-                        setWizardError('Enter a 4-digit numeric transaction PIN.');
-                        return false;
-                    }
-                }
-                setWizardError('');
-                return true;
-            }
+    function formatCurrency(val, symbol = '$') {
+      return symbol + val.toLocaleString('en-US', {
+        minimumFractionDigits: 2,
+        maximumFractionDigits: 2
+      });
+    }
 
-            function goSignupStep(delta) {
-                setAuthStatus('');
-                if (delta > 0) {
-                    if (!validateSignupStep(signupStep)) return;
-                    if (signupStep < stepMeta.length - 1) {
-                        signupStep += 1;
-                        renderSignupStep();
-                    }
-                    return;
-                }
-                if (signupStep === 0) {
-                    closeAuthForm();
-                    return;
-                }
-                signupStep -= 1;
-                renderSignupStep();
-            }
+    function animateValue(el, start, end, symbol = '$', duration = 850) {
+      if (activeAnimations.has(el)) {
+        cancelAnimationFrame(activeAnimations.get(el));
+      }
 
-            function syncDialCode() {
-                const select = document.getElementById('country-select');
-                const dialInput = document.getElementById('dial-code-input');
-                if (!select || !dialInput) return;
-                const opt = select.options[select.selectedIndex];
-                dialInput.value = (opt && opt.getAttribute('data-dial')) || '+1';
-            }
+      const startTime = performance.now();
 
-            function togglePasswordVisibility(inputId, btn) {
-                const input = document.getElementById(inputId);
-                if (!input) return;
-                const hidden = input.type === 'password';
-                input.type = hidden ? 'text' : 'password';
-                if (btn) btn.textContent = hidden ? 'Hide' : 'Show';
-            }
+      function tick(now) {
+        const elapsed = now - startTime;
+        const progress = Math.min(elapsed / duration, 1);
+        const eased = progress === 1 ? 1 : 1 - Math.pow(2, -10 * progress);
+        const current = start + (end - start) * eased;
 
-            function updatePasswordHint() {
-                const pwEl = document.getElementById('signup-password-input');
-                const confirmEl = document.getElementById('confirm-password-input');
-                const hint = document.getElementById('password-hint');
-                if (!pwEl || !confirmEl || !hint) return;
-                const pw = pwEl.value;
-                const confirmPw = confirmEl.value;
-                if (!pw) {
-                    hint.textContent = 'Use at least 8 characters with a number.';
-                    return;
-                }
-                if (pw.length < 8 || !/\d/.test(pw)) {
-                    hint.textContent = 'Needs 8+ characters and at least one number.';
-                    return;
-                }
-                if (confirmPw && pw !== confirmPw) {
-                    hint.textContent = 'Passwords do not match yet.';
-                    return;
-                }
-                hint.textContent = 'Strong password ready.';
-            }
+        el.textContent = formatCurrency(current, symbol);
 
-            function setAuthMode(mode) {
-                currentMode = mode;
-                setAuthStatus('');
-                const loginPane = document.getElementById('login-pane');
-                const wizardPane = document.getElementById('signup-wizard');
-                const switchBtn = document.getElementById('auth-switch-btn');
+        if (progress < 1) {
+          const id = requestAnimationFrame(tick);
+          activeAnimations.set(el, id);
+        } else {
+          activeAnimations.delete(el);
+        }
+      }
 
-                if (mode === 'signup') {
-                    if (loginPane) loginPane.classList.add('hidden');
-                    if (wizardPane) wizardPane.classList.remove('hidden');
-                    signupStep = 0;
-                    renderSignupStep();
-                    if (switchBtn) switchBtn.textContent = 'Already have an account? Log In';
-                } else {
-                    if (wizardPane) wizardPane.classList.add('hidden');
-                    if (loginPane) loginPane.classList.remove('hidden');
-                    setWizardError('');
-                    if (switchBtn) switchBtn.textContent = 'Create an account';
-                }
-            }
+      const id = requestAnimationFrame(tick);
+      activeAnimations.set(el, id);
+    }
 
-            function openAuthForm(mode) {
-                setAuthMode(mode || 'login');
-                const buttons = document.getElementById('auth-buttons');
-                const form = document.getElementById('auth-form');
-                if (buttons) buttons.classList.add('hidden');
-                if (form) {
-                    form.classList.remove('hidden');
-                    form.classList.add('flex');
-                }
-            }
+    function renderTransactions(tabKey) {
+      const items = transactionsData[tabKey] || [];
 
-            function closeAuthForm() {
-                const buttons = document.getElementById('auth-buttons');
-                const form = document.getElementById('auth-form');
-                if (form) {
-                    form.classList.add('hidden');
-                    form.classList.remove('flex');
-                }
-                if (buttons) buttons.classList.remove('hidden');
-                setWizardError('');
-                setAuthStatus('');
-            }
+      if (items.length === 0) {
+        transactionListEl.innerHTML = `
+          <div class="tx-item bg-[#f1f2f5] rounded-2xl p-6 text-center">
+            <div class="text-[14px] text-slate-500 font-light">No recent transactions</div>
+          </div>
+        `;
+        return;
+      }
 
-            function toggleAuthMode() {
-                setAuthMode(currentMode === 'login' ? 'signup' : 'login');
-            }
+      transactionListEl.innerHTML = items.map((tx, index) => {
+        const isCredit = tx.type === 'credit';
+        const iconBg = isCredit ? 'bg-[#e3f3ea] text-[#1a8a49]' : 'bg-[#e6e8ec] text-[#3b3f46]';
+        const amountColor = isCredit ? 'text-[#1a8a49]' : 'text-[#111318]';
+        const arrowPath = isCredit
+          ? '<path d="M12 5v14M5 12l7 7 7-7"/>'
+          : '<path d="M12 19V5M5 12l7-7 7 7"/>';
 
-            function handleLoginSubmit(e) {
-                if (e && e.preventDefault) e.preventDefault();
-                const email = ((document.getElementById('login-email-input') || {}).value || '').trim() || 'alex@crestbanking.com';
-                const pw = ((document.getElementById('login-password-input') || {}).value || '');
-                if (!pw) {
-                    setAuthStatus('Enter your password to log in.');
-                    return;
-                }
-                setAuthStatus('Log in validated for ' + email + '.');
-            }
+        return `
+          <div class="tx-item bg-[#f1f2f5] rounded-2xl p-3.5 flex items-center justify-between hover:bg-[#e9ebef] active:scale-[0.99] transition-colors cursor-pointer" style="animation-delay: ${index * 60}ms;">
+            <div class="flex items-center gap-3">
+              <div class="w-10 h-10 rounded-full ${iconBg} flex items-center justify-center shrink-0">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                  ${arrowPath}
+                </svg>
+              </div>
+              <div>
+                <div class="text-[14px] font-normal text-[#111318]">${tx.title}</div>
+                <div class="text-[11.5px] font-light text-slate-500">${tx.date}</div>
+              </div>
+            </div>
+            <div class="text-[14px] font-medium ${amountColor} tracking-tight tabular-nums">${tx.amount}</div>
+          </div>
+        `;
+      }).join('');
+    }
 
-            function handleSignupSubmit(e) {
-                if (e && e.preventDefault) e.preventDefault();
-                if (!validateSignupStep(0) || !validateSignupStep(1) || !validateSignupStep(2)) return;
-                const pw = ((document.getElementById('signup-password-input') || {}).value || '');
-                const confirmPw = ((document.getElementById('confirm-password-input') || {}).value || '');
-                if (pw.length < 8 || !/\d/.test(pw)) {
-                    setWizardError('Password must be 8+ characters and include a number.');
-                    return;
-                }
-                if (pw !== confirmPw) {
-                    setWizardError('Passwords do not match.');
-                    return;
-                }
-                const first = ((document.getElementById('first-name-input') || {}).value || '').trim();
-                const second = ((document.getElementById('second-name-input') || {}).value || '').trim();
-                const currency = (document.getElementById('currency-select') || {}).value || 'USD';
-                const accountType = (document.getElementById('account-type-select') || {}).value || 'Checking';
-                setAuthStatus('Registration complete for ' + first + ' ' + second + ' (' + accountType + ', ' + currency + ').');
-            }
+    function switchTab(tabKey) {
+      const account = accounts[tabKey];
+      if (!account) return;
 
-            function handleAuthSubmit(e) {
-                if (e && e.preventDefault) e.preventDefault();
-                if (currentMode === 'signup') {
-                    handleSignupSubmit(e);
-                } else {
-                    handleLoginSubmit(e);
-                }
-            }
+      animateValue(mainBalanceEl, currentMainAmount, account.amount, account.symbol, 700);
+      currentMainAmount = account.amount;
 
-            // Event delegation & direct bindings
-            document.addEventListener('click', function (e) {
-                const actionEl = e.target.closest('[data-action]');
-                if (actionEl) {
-                    const action = actionEl.getAttribute('data-action');
-                    if (action === 'navigate-onboarding') closeAuthForm();
-                    else if (action === 'open-login') openAuthForm('login');
-                    else if (action === 'open-signup') openAuthForm('signup');
-                    else if (action === 'cancel-auth') closeAuthForm();
-                    else if (action === 'toggle-auth-mode') toggleAuthMode();
-                    else if (action === 'wizard-prev') goSignupStep(-1);
-                    else if (action === 'wizard-next') goSignupStep(1);
-                    else if (action === 'wizard-submit') handleSignupSubmit(e);
-                    return;
-                }
+      balanceLabelEl.style.opacity = '0';
+      setTimeout(() => {
+        balanceLabelEl.textContent = account.label;
+        balanceLabelEl.style.opacity = '1';
+      }, 120);
 
-                const togglePwBtn = e.target.closest('[data-toggle-password]');
-                if (togglePwBtn) {
-                    togglePasswordVisibility(togglePwBtn.getAttribute('data-toggle-password'), togglePwBtn);
-                }
-            });
+      renderTransactions(tabKey);
 
-            const loginBtn = document.querySelector('[data-action="open-login"]');
-            const signupBtn = document.querySelector('[data-action="open-signup"]');
-            const prevBtn = document.getElementById('wizard-prev-btn');
-            const nextBtn = document.getElementById('wizard-next-btn');
-            const submitBtn = document.getElementById('wizard-submit-btn');
-            if (loginBtn) loginBtn.addEventListener('click', function () { openAuthForm('login'); });
-            if (signupBtn) signupBtn.addEventListener('click', function () { openAuthForm('signup'); });
-            if (prevBtn) prevBtn.addEventListener('click', function () { goSignupStep(-1); });
-            if (nextBtn) nextBtn.addEventListener('click', function () { goSignupStep(1); });
-            if (submitBtn) submitBtn.addEventListener('click', handleSignupSubmit);
+      tabButtons.forEach(btn => {
+        const isActive = btn.dataset.tab === tabKey;
+        const bar = btn.querySelector('.active-bar');
 
-            const authForm = document.getElementById('auth-form');
-            if (authForm) authForm.addEventListener('submit', handleAuthSubmit);
+        if (isActive) {
+          btn.classList.remove('opacity-70');
+          btn.classList.add('opacity-100');
+          bar.classList.remove('hidden');
+        } else {
+          btn.classList.remove('opacity-100');
+          btn.classList.add('opacity-70');
+          bar.classList.add('hidden');
+        }
+      });
 
-            const countrySelect = document.getElementById('country-select');
-            if (countrySelect) countrySelect.addEventListener('change', syncDialCode);
+      cardChecking.classList.toggle('border-[#24499d]/40', tabKey === 'checking');
+      cardEuro.classList.toggle('border-[#003399]/40', tabKey === 'euro');
+    }
 
-            const signupPw = document.getElementById('signup-password-input');
-            const confirmPw = document.getElementById('confirm-password-input');
-            if (signupPw) signupPw.addEventListener('input', updatePasswordHint);
-            if (confirmPw) confirmPw.addEventListener('input', updatePasswordHint);
+    function setActiveNav(navKey) {
+      navButtons.forEach(btn => {
+        const isActive = btn.dataset.nav === navKey;
+        const label = btn.querySelector('span');
 
-            const pinInputs = Array.from(document.querySelectorAll('.pin-input'));
-            pinInputs.forEach(function (input, index) {
-                input.addEventListener('input', function () {
-                    input.value = input.value.replace(/\D/g, '').slice(0, 1);
-                    if (input.value && index < pinInputs.length - 1) {
-                        pinInputs[index + 1].focus();
-                    }
-                });
-                input.addEventListener('keydown', function (event) {
-                    if (event.key === 'Backspace' && !input.value && index > 0) {
-                        pinInputs[index - 1].focus();
-                    }
-                });
-            });
+        btn.classList.toggle('text-[#2b7de9]', isActive);
+        btn.classList.toggle('text-[#374151]', !isActive);
+        label.classList.toggle('font-medium', isActive);
+        label.classList.toggle('font-normal', !isActive);
+      });
 
-            syncDialCode();
-        })();
-    </script>
+      if (navKey === 'overview') {
+        scrollContainer.scrollTo({ top: 0, behavior: 'smooth' });
+      } else if (navKey === 'transfer') {
+        document.getElementById('transfer-actions')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      } else if (navKey === 'cards') {
+        document.getElementById('cards-strip')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      } else if (navKey === 'activity') {
+        document.getElementById('activity-section')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      } else if (navKey === 'services') {
+        document.getElementById('services-section')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }
+    }
+
+    function copyText(e, text) {
+      e.stopPropagation();
+      navigator.clipboard?.writeText(text);
+      const toast = document.getElementById('toast');
+      toast.textContent = `Copied: ${text}`;
+      toast.classList.remove('opacity-0', 'translate-y-2');
+      toast.classList.add('opacity-100', 'translate-y-0');
+      setTimeout(() => {
+        toast.classList.add('opacity-0', 'translate-y-2');
+        toast.classList.remove('opacity-100', 'translate-y-0');
+      }, 1800);
+    }
+
+    tabButtons.forEach(btn => {
+      btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+    });
+
+    navButtons.forEach(btn => {
+      btn.addEventListener('click', () => setActiveNav(btn.dataset.nav));
+    });
+
+    window.addEventListener('DOMContentLoaded', () => {
+      animateValue(mainBalanceEl, 0, accounts.usd.amount, '$', 1200);
+      currentMainAmount = accounts.usd.amount;
+      animateValue(checkingCardBalanceEl, 0, accounts.checking.amount, '$', 1100);
+      animateValue(euroCardBalanceEl, 0, accounts.euro.amount, '€', 1100);
+      renderTransactions('usd');
+    });
+  </script>
+
 </body>
 </html>
